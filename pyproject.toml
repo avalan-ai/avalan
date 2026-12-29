@@ -242,7 +242,7 @@ keep-runtime-typing = false
 convention = "pep257"
 
 [tool.poetry]
-version = "1.5.11"
+version = "1.6.0"
 
 [tool.poetry.group.test]
 optional = true
