@@ -3676,6 +3676,15 @@ class CLI:
             help="URL prefix for OpenAI endpoints (defaults to /v1)",
         )
         parser.add_argument(
+            "--a2a-bearer-env",
+            action="append",
+            metavar="TENANT:USER=ENV_VAR",
+            help=(
+                "Bind an A2A caller to a bearer token environment variable."
+                " Repeat for additional callers."
+            ),
+        )
+        parser.add_argument(
             "--a2a-prefix",
             default="/a2a",
             type=str,

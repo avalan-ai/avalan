@@ -80,6 +80,7 @@ from avalan.interaction.a2a_continuation import (
     project_a2a_input_resolution,
 )
 from avalan.interaction.error import InputValidationError
+from avalan.server import A2AAuthentication
 from avalan.server.a2a.router import install_a2a_routes
 from avalan.tool.a2a import A2ACallTool
 
@@ -89,6 +90,9 @@ import input_interaction_test as server_support  # noqa: E402
 
 _NOW = datetime(2026, 7, 24, 12, 0, tzinfo=UTC)
 _OWNER = PrincipalScope(user_id=UserId("a2a-owner"))
+_AUTHENTICATION = A2AAuthentication(
+    namespace="test", principal_resolver=server_support._PrincipalResolver()
+)
 _A2A_HEADERS = {
     "A2A-Version": "1.0",
     "A2A-Extensions": A2A_INPUT_EXTENSION_URI,
@@ -249,6 +253,7 @@ async def _server(
     install_a2a_routes(
         app,
         prefix="/a2a",
+        a2a_authentication=_AUTHENTICATION,
         name="run",
         description="Run the test agent.",
         input_extension_required=input_extension_required,
@@ -558,6 +563,22 @@ async def _correlation_observation() -> dict[str, object]:
             )
             task = stored.json()
             assert isinstance(task, dict)
+            other_headers = {**_A2A_HEADERS, "Authorization": "Bearer other"}
+            other_page = await client.get("/a2a/tasks", headers=other_headers)
+            assert other_page.json()["tasks"] == []
+            foreign_cancel = await client.post(
+                f"/a2a/tasks/{task_id}:cancel", headers=other_headers
+            )
+            assert foreign_cancel.status_code == 404
+            assert request_id not in foreign_cancel.text
+            plain_page = await client.get(
+                "/a2a/tasks",
+                headers={
+                    "A2A-Version": "1.0",
+                    "Authorization": "Bearer owner",
+                },
+            )
+            _assert_no_input_extension(plain_page.json()["tasks"][0])
             probes = {
                 "task": (
                     _send_envelope(
@@ -594,14 +615,14 @@ async def _correlation_observation() -> dict[str, object]:
                 ),
                 "principal": (
                     _send_envelope(
-                        rpc_id="rpc-wrong-principal",
-                        message_id="message-wrong-principal",
+                        rpc_id="rpc-correlation-valid",
+                        message_id="message-correlation-valid",
                         task_id=task_id,
                         context_id=context_id,
                         request_id=request_id,
                         method="SendMessage",
                     ),
-                    {**_A2A_HEADERS, "Authorization": "Bearer other"},
+                    other_headers,
                 ),
                 "branch": (
                     _send_envelope(
@@ -653,6 +674,11 @@ async def _correlation_observation() -> dict[str, object]:
                     method="SendMessage",
                 ),
             )
+            # Denials must leave the task and owner's replay IDs untouched.
+            unchanged = await client.get(
+                f"/a2a/tasks/{task_id}", headers=_A2A_HEADERS
+            )
+            assert unchanged.json() == task
             completion = await client.post(
                 "/a2a",
                 headers=_A2A_HEADERS,
@@ -745,6 +771,7 @@ async def _isolation_observation() -> dict[str, object]:
     install_a2a_routes(
         auth_app,
         prefix="/a2a",
+        a2a_authentication=_AUTHENTICATION,
         name="run",
         description="Run the test agent.",
     )
@@ -874,26 +901,14 @@ def test_requirement_input_n_082() -> None:
     assert isinstance(wrong_task, dict)
     assert wrong_task.get("code") == -32001
     principal_status, principal_body = failures["principal"]
-    assert principal_status == 403
-    principal_error = principal_body.get("error")
-    assert isinstance(principal_error, dict)
-    principal_data = principal_error.get("data")
-    assert isinstance(principal_data, dict)
-    assert principal_data.get("code") == "avalan.input.unauthorized"
+    assert principal_status == failures["task"][0]
+    assert principal_body["error"] == wrong_task
     authentication = cast(
         tuple[int, str | None, Mapping[str, object]],
         observation["authentication"],
     )
     assert authentication[:2] == (401, "Bearer")
-    authentication_error = authentication[2].get("error")
-    assert isinstance(authentication_error, dict)
-    assert authentication_error.get("code") == -32602
-    authentication_data = authentication_error.get("data")
-    assert isinstance(authentication_data, dict)
-    assert (
-        authentication_data.get("code")
-        == "avalan.input.authentication_required"
-    )
+    assert authentication[2] == {"detail": "Authentication required"}
     completion = cast(tuple[dict[str, object], ...], observation["completion"])
     assert tuple(
         _state_from_update(_status_update(event))
@@ -912,6 +927,7 @@ def test_requirement_input_n_083() -> None:
         install_a2a_routes(
             app,
             prefix="/a2a",
+            a2a_authentication=_AUTHENTICATION,
             name="run",
             description="Run the test agent.",
         )
@@ -934,6 +950,7 @@ def test_requirement_input_n_083() -> None:
         activated = TestClient(app).post(
             "/a2a",
             headers={
+                "Authorization": "Bearer owner",
                 "A2A-Version": "1.0",
                 "A2A-Extensions": A2A_INPUT_EXTENSION_URI,
             },
@@ -943,6 +960,7 @@ def test_requirement_input_n_083() -> None:
         optional = TestClient(app).post(
             "/a2a",
             headers={
+                "Authorization": "Bearer owner",
                 "A2A-Version": "1.0",
                 "A2A-Extensions": "urn:example:unsupported",
             },
@@ -952,13 +970,14 @@ def test_requirement_input_n_083() -> None:
         install_a2a_routes(
             required_app,
             prefix="/a2a",
+            a2a_authentication=_AUTHENTICATION,
             name="run",
             description="Run the test agent.",
             input_extension_required=True,
         )
         required = TestClient(required_app).post(
             "/a2a",
-            headers={"A2A-Version": "1.0"},
+            headers={"A2A-Version": "1.0", "Authorization": "Bearer owner"},
             json=rpc_body,
         )
         assert required.status_code == 400

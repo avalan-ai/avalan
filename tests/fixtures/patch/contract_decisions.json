@@ -1225,7 +1225,7 @@
       },
       {
         "path": "src/avalan/cli/__main__.py",
-        "source_sha256": "a74476f013076b1ae36c2196978be3dcab948b601abf94da5d3e77eaf49d8062"
+        "source_sha256": "74cc1ee46c33c78f8bfb752fdb681b9dac27706dfcc519d0d5f0b58454599cb7"
       },
       {
         "path": "src/avalan/cli/_stream_presenter.py",
@@ -1237,7 +1237,7 @@
       },
       {
         "path": "src/avalan/cli/commands/agent.py",
-        "source_sha256": "d97a89f0eb606a51dbe1364594904226ec9e0982782c0964cef2e27e17474b72"
+        "source_sha256": "1a5c983ac80590a702410281ef9d6fc68a69ab6bf792291438698661e2ced920"
       },
       {
         "path": "src/avalan/cli/commands/cache.py",
@@ -2249,7 +2249,7 @@
       },
       {
         "path": "src/avalan/patch/sandbox_commit.py",
-        "source_sha256": "d5d5a1f1081da93e92074b3e18078341b5d0d9bf9a86cabdc677e8e5d1715122"
+        "source_sha256": "6820c18d2bd052a59a8b6c6311000f81096e50260d2385f5dc17e9e668cad430"
       },
       {
         "path": "src/avalan/patch/sandbox_wire.py",
@@ -2301,7 +2301,7 @@
       },
       {
         "path": "src/avalan/server/__init__.py",
-        "source_sha256": "fece0ed20d3fabf00a432f3d838460bd7a4fccbaa734e4ea4445a4aca7a4601e"
+        "source_sha256": "504722ceeac5234b24cba6996846390ca93a5b6fc73f41eff9c28d0b887826c1"
       },
       {
         "path": "src/avalan/server/a2a/__init__.py",
@@ -2309,7 +2309,11 @@
       },
       {
         "path": "src/avalan/server/a2a/router.py",
-        "source_sha256": "60a6881996fef40112e89ca604dce6cc9527641d0a22fff9c00c4ec2b580d469"
+        "source_sha256": "c37617c6e3af730bfa7dc63c07084f8d7dbe589f86d38b67a46569a26f9bc377"
+      },
+      {
+        "path": "src/avalan/server/a2a_auth.py",
+        "source_sha256": "553a5d4fda5be946c56c2eaadc3adccacf630d749a79913b815677060e83f193"
       },
       {
         "path": "src/avalan/server/authority.py",
@@ -3491,7 +3495,7 @@
     "coverage_exclusions": [
       {
         "path": "tests/fixtures/input/coverage_exclusions_current.json",
-        "source_sha256": "c0f5ff7bea3b215601cb2d05d5b6e68de9fb47859ee55d5694c248a8bd07909a"
+        "source_sha256": "8978658f9b94919042bb74c219ccf7804457b8141f46cfda55fc83b0da14754a"
       }
     ],
     "public_tools": [
@@ -3537,6 +3541,6 @@
       "sandbox"
     ]
   },
-  "inventory_sha256": "d9db955a80eb5c908df1391eabfc27a9f274460e605b48fdca66bac02b773d72",
-  "record_sha256": "1f6de24253c40c78277beeef78b36cfbcd68632e12a3c4f848e5ad81191a4785"
+  "inventory_sha256": "1beb82f6240fc992d360bb0630f20328b6dfa759f7015e39d0f0d3ecec7882cc",
+  "record_sha256": "744a8a8b20c32edb5b52ddc4025772e9c435b09baa3c9c217c250ec9001d68f7"
 }

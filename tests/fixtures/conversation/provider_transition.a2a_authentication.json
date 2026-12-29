@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "feature": "conversation_continuity",
+  "change": "a2a_authentication",
+  "kind": "reviewed_provider_source_transition",
+  "reviewed_by": "a2a-authentication-review",
+  "reason": "Require explicit A2A selection and forward authentication configuration during agent server registration. Preserve the existing conversation dispatch and OpenAI defaults.",
+  "transitions": [
+    {
+      "path": "src/avalan/server/__init__.py",
+      "from_size": 19999,
+      "from_sha256": "fece0ed20d3fabf00a432f3d838460bd7a4fccbaa734e4ea4445a4aca7a4601e",
+      "to_size": 19926,
+      "to_sha256": "504722ceeac5234b24cba6996846390ca93a5b6fc73f41eff9c28d0b887826c1"
+    }
+  ],
+  "evidence_node_ids": [
+    "tests/server/server_protocols_test.py::TestNormalizeProtocols::test_defaults_never_expose_a2a",
+    "tests/server/agents_server_http_test.py::AgentsServerHttpTestCase::test_agents_server_custom_a2a_prefix"
+  ],
+  "canonical_sha256": "da945382965fde0eaf017be6cfeba35ba81f18c4b3719f7d58a8001089e97557"
+}

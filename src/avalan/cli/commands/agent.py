@@ -72,7 +72,7 @@ from ...sdk import (
     _unwrap_interaction_runtime,
     create_attached_input_runtime,
 )
-from ...server import agents_server
+from ...server import A2AAuthentication, agents_server
 from ...server.entities import (
     ServerOutputRedactionChannel,
     ServerOutputRedactionProtocol,
@@ -2847,6 +2847,13 @@ async def agent_serve(
         "allow_credentials": args.cors_credentials,
         "protocols": protocols,
     }
+    bindings = getattr(args, "a2a_bearer_env", None)
+    if bindings:
+        if protocols is None or "a2a" not in protocols:
+            raise ValueError("--a2a-bearer-env requires protocol a2a")
+        server_kwargs["a2a_authentication"] = A2AAuthentication.from_env(
+            bindings
+        )
     if output_redaction_settings is not None:
         server_kwargs["output_redaction_settings"] = output_redaction_settings
     server = agents_server(**server_kwargs)

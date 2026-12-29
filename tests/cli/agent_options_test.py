@@ -189,6 +189,24 @@ class AgentParserOptionsTestCase(TestCase):
         )
         self.assertEqual(args.protocol, ["openai:responses", "mcp"])
 
+    def test_serve_parser_bearer_bindings(self) -> None:
+        args = self.parser.parse_args(
+            [
+                "agent",
+                "serve",
+                "spec.toml",
+                "--protocol",
+                "a2a",
+                "--a2a-bearer-env",
+                "org:alice=FIRST",
+                "--a2a-bearer-env",
+                "org:bob=SECOND",
+            ]
+        )
+        self.assertEqual(
+            args.a2a_bearer_env, ["org:alice=FIRST", "org:bob=SECOND"]
+        )
+
     def test_serve_parser_server_output_redaction_options(self) -> None:
         args = self.parser.parse_args(
             [
@@ -485,10 +503,25 @@ class AgentServeForwardOptionsTestCase(IsolatedAsyncioTestCase):
         self.assertEqual(settings.protocols, frozenset({"mcp"}))
         self.assertEqual(settings.channels, frozenset({"reasoning"}))
 
+    async def test_agent_serve_rejects_unselected_bearer_bindings(
+        self,
+    ) -> None:
+        args = self._make_args(
+            specifications_file="spec.toml",
+            protocol=["mcp"],
+            a2a_bearer_env=["org:alice=FIRST"],
+        )
+        with self.assertRaisesRegex(ValueError, "requires protocol a2a"):
+            await agent_cmds.agent_serve(
+                args, MagicMock(), MagicMock(), "srv", "v"
+            )
+
+    @patch.dict("os.environ", {"FIRST": "test-secret"})
     async def test_agent_serve_protocols_forwarded(self) -> None:
         args = self._make_args(
             specifications_file="spec.toml",
             protocol=["openai:responses", "a2a"],
+            a2a_bearer_env=["org:alice=FIRST"],
         )
         hub = MagicMock()
         logger = MagicMock(spec=Logger)
@@ -499,6 +532,10 @@ class AgentServeForwardOptionsTestCase(IsolatedAsyncioTestCase):
         ) as srv_patch:
             await agent_cmds.agent_serve(args, hub, logger, "name", "v")
 
+        self.assertEqual(
+            srv_patch.call_args.kwargs["a2a_authentication"].namespace,
+            "avalan.env",
+        )
         expected_protocols = {
             "openai": {"responses"},
             "a2a": set(),

@@ -27,6 +27,7 @@ from avalan.interaction.entities import (
     PrincipalScope,
     QuestionId,
     ResolutionStatus,
+    TenantId,
     TextAnswer,
     TextQuestion,
     UserId,
@@ -54,6 +55,7 @@ from avalan.server.a2a.router import (
     AvalanA2AAgentExecutor,
     install_a2a_routes,
 )
+from avalan.server.a2a_auth import A2AAuthentication, A2AIdentity
 from avalan.server.container_policy import RemoteContainerRequestPolicy
 from avalan.server.entities import (
     ContentFile,
@@ -68,6 +70,15 @@ from avalan.server.interaction import (
     configure_server_interactions,
 )
 
+_TEST_ACTOR = InteractionActor(
+    principal=PrincipalScope(
+        user_id=UserId("owner"), tenant_id=TenantId("tenant-a")
+    )
+)
+_TEST_AUTH = A2AAuthentication(
+    namespace="test", principal_resolver=AsyncMock(return_value=_TEST_ACTOR)
+)
+_TEST_HEADERS = {"Authorization": "Bearer owner"}
 _MODEL_VISIBLE_REDACTION_SETTINGS = ServerOutputRedactionSettings(enabled=True)
 
 
@@ -113,6 +124,7 @@ def test_install_a2a_routes_mounts_v1_sdk_routes() -> None:
     install_a2a_routes(
         app,
         prefix="/a2a",
+        a2a_authentication=_TEST_AUTH,
         name="run",
         description="Run the test agent.",
     )
@@ -132,6 +144,7 @@ def test_agent_card_requires_live_active_interaction_configuration() -> None:
     install_a2a_routes(
         dormant_app,
         prefix="/a2a",
+        a2a_authentication=_TEST_AUTH,
         name="run",
         description="Run the test agent.",
     )
@@ -140,6 +153,7 @@ def test_agent_card_requires_live_active_interaction_configuration() -> None:
     install_a2a_routes(
         active_app,
         prefix="/a2a",
+        a2a_authentication=_TEST_AUTH,
         name="run",
         description="Run the test agent.",
     )
@@ -167,11 +181,12 @@ async def test_a2a_input_capability_updates_at_request_time(
     install_a2a_routes(
         app,
         prefix="/a2a",
+        a2a_authentication=_TEST_AUTH,
         name="run",
         description="Run the test agent.",
         input_extension_required=True,
     )
-    client = TestClient(app)
+    client = TestClient(app, headers=_TEST_HEADERS)
     rpc_body = {
         "jsonrpc": "2.0",
         "id": "dynamic-capability",
@@ -246,20 +261,65 @@ async def test_rollback_keeps_existing_a2a_resolution_enabled() -> None:
     )
     actor = InteractionActor(principal=PrincipalScope(user_id=UserId("owner")))
     principal_resolver = cast(AsyncMock, configuration.principal_resolver)
-    principal_resolver.return_value = actor
     configure_server_interactions(app, configuration)
     executor = AvalanA2AAgentExecutor(app)
-    request = object()
     context = SimpleNamespace(
         requested_extensions=(A2A_INPUT_EXTENSION_URI,),
-        state={a2a_router._A2A_HTTP_REQUEST_STATE_KEY: request},
+        state={a2a_router._A2A_IDENTITY_KEY: A2AIdentity(actor, "owner")},
     )
 
     try:
         assert await executor._activated_actor(context) is actor
-        principal_resolver.assert_awaited_once_with(request)
+        context.state.clear()
+        with pytest.raises(
+            Exception, match="Structured input contract result"
+        ):
+            await executor._activated_actor(context)
+        principal_resolver.assert_not_awaited()
     finally:
         await close_server_interactions(app)
+
+
+@pytest.mark.anyio
+async def test_input_authentication_error_preserves_bearer_challenge() -> None:
+    """Preserve the HTTP challenge on a downstream interaction denial."""
+    helpers = pytest.importorskip(
+        "a2a.server.request_handlers.response_helpers"
+    )
+
+    async def denied(request: object) -> JSONResponse:
+        return JSONResponse(
+            helpers.build_error_response(
+                "rpc", a2a_router._a2a_authentication_required()
+            )
+        )
+
+    result = await a2a_router._validated_a2a_endpoint(denied, jsonrpc=True)(
+        _BodyRequest(b"{}")
+    )
+    assert result.status_code == 401
+    assert result.headers["WWW-Authenticate"] == "Bearer"
+
+
+@pytest.mark.anyio
+async def test_follow_up_ignores_another_owners_pending_state() -> None:
+    """Do not inspect a different principal's pending context or replay IDs."""
+    executor = AvalanA2AAgentExecutor(FastAPI())
+    other = PrincipalScope(user_id=UserId("other"))
+    pending = MagicMock(spec=a2a_router._A2APendingInput)
+    executor._pending[(other, "task")] = pending
+    context = SimpleNamespace(
+        state={
+            a2a_router._A2A_IDENTITY_KEY: A2AIdentity(_TEST_ACTOR, "owner")
+        },
+        requested_extensions=(),
+    )
+    params = SimpleNamespace(
+        message=SimpleNamespace(task_id="task", context_id="mismatch")
+    )
+    assert await executor.prepare_follow_up(params, context) is None
+    assert executor._pending == {(other, "task"): pending}
+    assert pending.mock_calls == []
 
 
 @pytest.mark.anyio
@@ -326,6 +386,7 @@ def test_agent_card_rejects_uninstalled_configuration_shape() -> None:
     install_a2a_routes(
         impostor_app,
         prefix="/a2a",
+        a2a_authentication=_TEST_AUTH,
         name="run",
         description=None,
     )
@@ -390,6 +451,9 @@ async def test_request_handler_scrubs_cancel_and_subscribe_projections(
         yield subscribe_projection
 
     delegate = SimpleNamespace(
+        task_store=SimpleNamespace(
+            get=AsyncMock(return_value=cancel_projection)
+        ),
         on_cancel_task=AsyncMock(return_value=cancel_projection),
         on_subscribe_to_task=subscribe,
     )
@@ -399,10 +463,14 @@ async def test_request_handler_scrubs_cancel_and_subscribe_projections(
         requested_extensions=((A2A_INPUT_EXTENSION_URI,) if activated else ())
     )
 
-    cancel_result = await handler.on_cancel_task(object(), context)
+    cancel_result = await handler.on_cancel_task(
+        SimpleNamespace(id="task"), context
+    )
     results = [
         result
-        async for result in handler.on_subscribe_to_task(object(), context)
+        async for result in handler.on_subscribe_to_task(
+            SimpleNamespace(id="task"), context
+        )
     ]
 
     assert cancel_result is cancel_projection
@@ -417,10 +485,11 @@ def test_a2a_route_rejects_invalid_raw_base64_before_sdk_parse() -> None:
     install_a2a_routes(
         app,
         prefix="/a2a",
+        a2a_authentication=_TEST_AUTH,
         name="run",
         description="Run the test agent.",
     )
-    client = TestClient(app)
+    client = TestClient(app, headers=_TEST_HEADERS)
 
     response = client.post(
         "/a2a",
@@ -459,10 +528,11 @@ def test_a2a_tenant_jsonrpc_route_rejects_invalid_raw_base64() -> None:
     install_a2a_routes(
         app,
         prefix="/a2a",
+        a2a_authentication=_TEST_AUTH,
         name="run",
         description="Run the test agent.",
     )
-    client = TestClient(app)
+    client = TestClient(app, headers=_TEST_HEADERS)
 
     response = client.post(
         "/tenant-a/a2a",
@@ -500,10 +570,11 @@ def test_a2a_jsonrpc_route_rejects_empty_part_before_sdk_parse() -> None:
     install_a2a_routes(
         app,
         prefix="/a2a",
+        a2a_authentication=_TEST_AUTH,
         name="run",
         description="Run the test agent.",
     )
-    client = TestClient(app)
+    client = TestClient(app, headers=_TEST_HEADERS)
 
     response = client.post(
         "/a2a",
@@ -538,10 +609,11 @@ def test_a2a_tenant_rest_route_rejects_invalid_raw_base64() -> None:
     install_a2a_routes(
         app,
         prefix="/a2a",
+        a2a_authentication=_TEST_AUTH,
         name="run",
         description="Run the test agent.",
     )
-    client = TestClient(app)
+    client = TestClient(app, headers=_TEST_HEADERS)
 
     response = client.post(
         "/tenant-a/a2a/message:send",
@@ -574,6 +646,7 @@ def test_agent_card_uses_v1_supported_interfaces() -> None:
     install_a2a_routes(
         app,
         prefix="/a2a",
+        a2a_authentication=_TEST_AUTH,
         name="run",
         description="Run the test agent.",
     )
@@ -650,6 +723,7 @@ def test_install_a2a_routes_reports_missing_sdk(monkeypatch) -> None:
         install_a2a_routes(
             FastAPI(),
             prefix="/a2a",
+            a2a_authentication=_TEST_AUTH,
             name="run",
             description=None,
         )
@@ -1194,19 +1268,12 @@ async def test_chat_request_rejects_invalid_a2a_oneof_and_raw_base64() -> None:
 
 
 def test_a2a_helper_edge_cases(monkeypatch) -> None:
-    route_without_endpoint = SimpleNamespace()
     message_without_sequence = SimpleNamespace(parts="not-parts")
     message_without_role = SimpleNamespace()
     enum_role_message = SimpleNamespace(role=SimpleNamespace(name="ROLE_USER"))
     value_role_message = SimpleNamespace(role=SimpleNamespace(value=1))
     object_role_message = SimpleNamespace(role=SimpleNamespace())
 
-    assert (
-        a2a_router._validated_a2a_route(
-            route_without_endpoint, route_class=object
-        )
-        is route_without_endpoint
-    )
     assert a2a_router._a2a_message_parts(None) == []
     assert a2a_router._a2a_message_parts(message_without_sequence) == []
     assert a2a_router._is_user_a2a_message(message_without_role) is True
@@ -2711,6 +2778,9 @@ async def test_executor_cancel_and_exception_paths(
 
     with pytest.raises(RuntimeError, match="broken"):
         await executor.execute(context, event_queue)
+    context.state = {
+        a2a_router._A2A_IDENTITY_KEY: A2AIdentity(_TEST_ACTOR, "owner")
+    }
     await executor.cancel(context, event_queue)
 
     async def cancel_orchestrate(*args: object, **kwargs: object):
@@ -2804,7 +2874,9 @@ async def test_a2a_input_helper_negative_branches(
         cast(Any, executor),
     )
     assert request_handler.forwarded == "value"
-    stream = request_handler.on_message_send_stream(object(), object())
+    stream = request_handler.on_message_send_stream(
+        SimpleNamespace(message=SimpleNamespace(task_id="")), object()
+    )
     assert [value async for value in stream] == ["replay"]
 
     response = a2a_router._required_extension_response(None, jsonrpc=False)
@@ -2844,7 +2916,12 @@ async def test_request_handler_returns_prepared_follow_up_replay() -> None:
         SimpleNamespace(prepare_follow_up=prepare_follow_up),
     )
 
-    assert await handler.on_message_send(object(), object()) == "replay"
+    assert (
+        await handler.on_message_send(
+            SimpleNamespace(message=SimpleNamespace(task_id="")), object()
+        )
+        == "replay"
+    )
 
 
 @pytest.mark.anyio
@@ -2896,6 +2973,7 @@ async def test_follow_up_rejects_ambiguous_and_stale_inputs(
         executor = AvalanA2AAgentExecutor(FastAPI())
         actor = SimpleNamespace(principal="owner")
         pending = SimpleNamespace(
+            key=(actor.principal, "task-1"),
             context_id="context-1",
             actor=actor,
             seen_message_ids=set() if seen is None else seen,
@@ -2907,7 +2985,7 @@ async def test_follow_up_rejects_ambiguous_and_stale_inputs(
             ),
             continuation_claimed=False,
         )
-        executor._pending["task-1"] = pending
+        executor._pending[pending.key] = pending
         message = SimpleNamespace(
             task_id="task-1",
             message_id=message_id,
@@ -3015,7 +3093,7 @@ async def test_executor_cancel_settles_and_cleans_pending_input(
         handler=cast(Any, MagicMock()),
         updater=MagicMock(),
     )
-    executor._pending["task-1"] = pending
+    executor._pending[pending.key] = pending
     authorize = AsyncMock()
     applied_request = SimpleNamespace(request_id="request-1")
     apply_resolution = AsyncMock(
@@ -3077,7 +3155,7 @@ async def test_executor_cancel_keeps_pending_when_settlement_fails(
         handler=cast(Any, MagicMock()),
         updater=MagicMock(),
     )
-    executor._pending["task-1"] = pending
+    executor._pending[pending.key] = pending
     cleanup = AsyncMock()
     monkeypatch.setattr(executor, "_actor", AsyncMock(return_value=None))
     with pytest.raises(Exception, match="Structured input contract result"):
@@ -3102,7 +3180,7 @@ async def test_executor_cancel_keeps_pending_when_settlement_fails(
         )
 
     cleanup.assert_not_awaited()
-    assert executor._pending == {"task-1": pending}
+    assert executor._pending == {pending.key: pending}
     assert queue.events == []
 
 
@@ -3128,7 +3206,7 @@ async def test_executor_cancel_removes_terminal_pending_after_cleanup_failure(
         handler=cast(Any, MagicMock()),
         updater=MagicMock(),
     )
-    executor._pending["task-1"] = pending
+    executor._pending[pending.key] = pending
     cleanup = AsyncMock(side_effect=RuntimeError("cleanup failed"))
     monkeypatch.setattr(executor, "_actor", AsyncMock(return_value=actor))
     monkeypatch.setattr(executor, "_authorize_resolution", AsyncMock())
@@ -3187,7 +3265,7 @@ async def test_resume_pending_aborts_before_cleanup_on_stream_failure(
         handler=cast(Any, MagicMock()),
         updater=MagicMock(),
     )
-    executor._pending["task-1"] = pending
+    executor._pending[pending.key] = pending
     cleanup = AsyncMock(side_effect=RuntimeError("cleanup failed"))
     monkeypatch.setattr(a2a_router, "cleanup_stream_sources", cleanup)
     updater = _FakeUpdater()
@@ -3221,9 +3299,11 @@ async def test_pending_publish_and_successor_failures(
     monkeypatch: pytest.MonkeyPatch,
     fake_a2a_imports: Any,
 ) -> None:
-    pending = SimpleNamespace(task_id="task-1")
+    pending = SimpleNamespace(
+        task_id="task-1", key=(_TEST_ACTOR.principal, "task-1")
+    )
     executor = AvalanA2AAgentExecutor(FastAPI())
-    executor._pending["task-1"] = object()
+    executor._pending[pending.key] = object()
     with pytest.raises(RuntimeError, match="already has pending"):
         await executor._publish_pending(
             cast(Any, pending),
@@ -3234,7 +3314,7 @@ async def test_pending_publish_and_successor_failures(
     for previous in (None, object()):
         executor = AvalanA2AAgentExecutor(FastAPI())
         if previous is not None:
-            executor._pending["task-1"] = cast(Any, previous)
+            executor._pending[pending.key] = cast(Any, previous)
         monkeypatch.setattr(
             executor,
             "_emit_pending_status",
@@ -3247,7 +3327,7 @@ async def test_pending_publish_and_successor_failures(
                 object(),
                 previous=cast(Any, previous),
             )
-        assert executor._pending.get("task-1") is previous
+        assert executor._pending.get(pending.key) is previous
 
     async def one(item: object) -> AsyncIterator[object]:
         yield item
@@ -3265,6 +3345,7 @@ async def test_pending_publish_and_successor_failures(
     ):
         executor = AvalanA2AAgentExecutor(FastAPI())
         continuation = SimpleNamespace(
+            key=pending.key,
             task_id="task-1",
             request=current,
             response=object(),
@@ -3279,7 +3360,7 @@ async def test_pending_publish_and_successor_failures(
                 request=AsyncMock(return_value=handler_request)
             ),
         )
-        executor._pending["task-1"] = cast(Any, continuation)
+        executor._pending[continuation.key] = cast(Any, continuation)
         with pytest.raises(StreamValidationError, match=message):
             await executor._continue_pending(
                 cast(Any, continuation),
@@ -3385,7 +3466,7 @@ async def test_interaction_service_negative_branches(
 
     for state in (
         {},
-        {a2a_router._A2A_HTTP_REQUEST_STATE_KEY: object()},
+        {a2a_router._A2A_IDENTITY_KEY: object()},
     ):
         assert await executor._actor(SimpleNamespace(state=state)) is None
 
@@ -3477,7 +3558,7 @@ async def test_auto_resume_failure_logs_and_cleans_pending(
     with pytest.raises(CancelledError):
         await executor._auto_resume_pending(pending)
     pending.handler = handler
-    executor._pending[pending.task_id] = pending
+    executor._pending[pending.key] = pending
     monkeypatch.setattr(
         executor,
         "_terminal_interaction",

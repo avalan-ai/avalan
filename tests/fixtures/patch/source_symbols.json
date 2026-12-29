@@ -63,7 +63,7 @@
       "path": "src/avalan/server/__init__.py",
       "symbol": "agents_server",
       "artifact_class": "server",
-      "source_sha256": "fece0ed20d3fabf00a432f3d838460bd7a4fccbaa734e4ea4445a4aca7a4601e"
+      "source_sha256": "504722ceeac5234b24cba6996846390ca93a5b6fc73f41eff9c28d0b887826c1"
     },
     {
       "id": "PATCH-SYM-010",
@@ -266,7 +266,7 @@
       "path": "src/avalan/patch/sandbox_commit.py",
       "symbol": "SandboxPatchRuntimeBinder",
       "artifact_class": "patch_sandbox_target",
-      "source_sha256": "d5d5a1f1081da93e92074b3e18078341b5d0d9bf9a86cabdc677e8e5d1715122"
+      "source_sha256": "6820c18d2bd052a59a8b6c6311000f81096e50260d2385f5dc17e9e668cad430"
     },
     {
       "id": "PATCH-SYM-039",
@@ -371,14 +371,14 @@
       "path": "src/avalan/cli/__main__.py",
       "symbol": "CLI._add_agent_settings_arguments",
       "artifact_class": "agent_cli_inline_compaction",
-      "source_sha256": "a74476f013076b1ae36c2196978be3dcab948b601abf94da5d3e77eaf49d8062"
+      "source_sha256": "74cc1ee46c33c78f8bfb752fdb681b9dac27706dfcc519d0d5f0b58454599cb7"
     },
     {
       "id": "PATCH-SYM-054",
       "path": "src/avalan/cli/commands/agent.py",
       "symbol": "_agent_compaction_policy",
       "artifact_class": "agent_cli_inline_compaction",
-      "source_sha256": "d97a89f0eb606a51dbe1364594904226ec9e0982782c0964cef2e27e17474b72"
+      "source_sha256": "1a5c983ac80590a702410281ef9d6fc68a69ab6bf792291438698661e2ced920"
     },
     {
       "id": "PATCH-SYM-055",
@@ -402,5 +402,5 @@
       "source_sha256": "ee1e0ec7aa67e8bbcaf36d1545947a1846368a7660b7d6fdfb2f465701b9e420"
     }
   ],
-  "inventory_sha256": "f47e7d5eebdceb395f4637f85fb3ccb9a99df6115b96c8c6b408fca62657693c"
+  "inventory_sha256": "04a30409108e57e3e3b5ff14e40f979b1040a67b814ab1bdc1a57c0a3b428cd4"
 }

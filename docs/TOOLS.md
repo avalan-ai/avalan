@@ -349,24 +349,43 @@ control.
 
 ## A2A: Agent-to-Agent Calls
 
-A2A is the right boundary when the remote capability is itself an agent with
-task, status, artifact, tool-call, and intermediate-output events. Enable
-`a2a.call` in the caller agent:
+Use `a2a.call` to delegate work to another agent. The caller can receive
+task status, artifacts, tool calls and intermediate output. To call a
+protected agent, supply the credential in trusted client settings and
+restrict the destination to the intended agent before sending requests.
+Never put the token in a prompt or tool argument.
 
-```sh
-echo "Ask the remote PDF agent for the invoice number and total." \
-  | avalan agent run \
-      --engine-uri "ai://env:OPENAI_API_KEY@openai/gpt-4o-mini" \
-      --tool "a2a.call" \
-      --input-file docs/examples/playground/invoice.pdf \
-      --developer 'Call `a2a.call` with uri `http://127.0.0.1:9017/a2a`, name `run`, and arguments {"input_string":"Return the invoice number and total."}.'
+```python
+from os import environ
+
+from httpx import URL, Request
+
+from avalan.tool.context import A2AToolSettings, ToolSettingsContext
+
+
+async def authenticate_invoice_agent(request: Request) -> None:
+    if request.url != URL("http://127.0.0.1:9017/a2a"):
+        raise ValueError("Untrusted A2A destination")
+    request.headers["Authorization"] = f"Bearer {environ['INVOICE_AGENT_TOKEN']}"
+
+
+tool_settings = ToolSettingsContext(
+    a2a=A2AToolSettings(
+        client_params={"event_hooks": {"request": [authenticate_invoice_agent]}},
+    ),
+)
 ```
 
-Serve the remote agent with A2A enabled:
+Pass `tool_settings` to the caller's loader and enable `a2a.call`.
+The HTTPX hook checks the exact JSON-RPC URL before adding credentials.
+Replace the loopback URL with the trusted HTTPS endpoint for a remote agent.
+On the server, bind that token to the caller's stable tenant and user.
+Set `INVOICE_AGENT_TOKEN` in both processes through your secret manager.
 
 ```sh
 avalan agent serve \
   --protocol a2a \
+  --a2a-bearer-env billing:extractor=INVOICE_AGENT_TOKEN \
   --a2a-name run \
   --a2a-description "Extract facts from attached PDFs." \
   --engine-uri "ai://env:OPENAI_API_KEY@openai/gpt-4o-mini" \
@@ -387,6 +406,74 @@ status, artifacts, and a remote agent card.
 network trust decisions: pin or allowlist remote agents in the application
 layer, and confirm delegations that can trigger external actions or expose
 files.
+
+### A2A authentication and migration
+
+Installing the `a2a` extra no longer exposes routes. The default server
+selects OpenAI and MCP. To use A2A, select it explicitly with `--protocol a2a`
+or in `[serve].protocols` and configure authentication. CLI protocol flags
+replace the list from TOML. Include each protocol you intend to serve.
+
+Use `--a2a-bearer-env TENANT:USER=ENV_VAR` with `agent serve` or `agent proxy`.
+Repeat it for additional credentials. The server reads each variable at
+startup. Empty, malformed and duplicate tokens stop startup. Issue distinct
+credentials and user IDs for callers that need separate tasks. Two tokens
+bound to the same tenant and user grant the same access during rotation.
+Use HTTPS outside loopback.
+
+```sh
+avalan agent serve agent.toml --protocol a2a \
+    --a2a-bearer-env billing:extractor=INVOICE_AGENT_TOKEN \
+    --a2a-bearer-env billing:reviewer=REVIEW_AGENT_TOKEN
+```
+
+In Python, pass `protocols={"a2a": set()}` and `a2a_authentication` to
+`avalan.server.agents_server` or `register_agent_endpoints`. Direct calls
+to `install_a2a_routes` require the same authentication configuration.
+
+```python
+from avalan.server import A2AAuthentication
+from avalan.server.a2a import install_a2a_routes
+
+authentication = A2AAuthentication.from_env([
+    "billing:extractor=INVOICE_AGENT_TOKEN",
+    "billing:reviewer=REVIEW_AGENT_TOKEN",
+])
+install_a2a_routes(
+    app,  # Existing Avalan FastAPI app with an orchestrator
+    prefix="/a2a",
+    name="run",
+    description="Extract invoice details.",
+    a2a_authentication=authentication,
+)
+```
+
+For an existing identity provider, use
+`A2AAuthentication(namespace="company", principal_resolver=resolve)`.
+The async resolver receives a FastAPI `Request` with one Bearer credential.
+Verify it with the trusted issuer and return an `InteractionActor` with a
+stable `PrincipalScope.user_id` and the verified tenant, or `None` for
+invalid credentials. Do not derive identity from request content, display
+names or unverified headers. The namespace, tenant, user and any supplied
+participant and session IDs determine task ownership. Changing any of
+them creates a separate scope. If you enable structured input, reuse the
+same resolver and retain the interaction authorizer.
+
+Only `GET /.well-known/agent-card.json` is public. Its description and
+skills are public too. It advertises HTTP Bearer authentication. For REST,
+JSON-RPC and streams, send `A2A-Version: 1.0` and `Authorization: Bearer TOKEN`.
+An omitted tenant uses the verified scope. A tenant in the route, query or
+request parameters must match it. Missing or invalid credentials return
+HTTP 401, a tenant mismatch returns 403 and a resolver outage returns 503.
+A foreign task looks missing (REST 404 or JSON-RPC error `-32001`).
+
+Before upgrading an exposed instance, restrict traffic or select only the
+other required protocols. Drain active work before restart. Each server
+process owns its in-memory tasks and loses them on restart. Anonymous
+tasks have no verified owner and cannot be transferred. Keep requests
+for a task on the same process. Before reopening traffic, create a task
+as one caller and verify the other caller cannot list, read, subscribe to,
+resume or cancel it. Verify the owner can still read and cancel live work.
 
 ## Serving Agents over MCP and A2A
 
@@ -409,6 +496,7 @@ avalan agent serve agent.toml \
     --protocol openai:responses,completion \
     --protocol mcp \
     --protocol a2a \
+    --a2a-bearer-env billing:extractor=INVOICE_AGENT_TOKEN \
     --mcp-name run \
     --a2a-name run
 ```

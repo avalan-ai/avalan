@@ -3,6 +3,7 @@ from collections.abc import AsyncIterator, Sequence
 from contextlib import AsyncExitStack
 from importlib import import_module
 from logging import getLogger
+from os import environ
 from typing import Any, cast
 from unittest import IsolatedAsyncioTestCase, TestCase
 from unittest.mock import AsyncMock, MagicMock, patch
@@ -31,6 +32,7 @@ from avalan.model.stream import (
     StreamItemKind,
     StreamTerminalOutcome,
 )
+from avalan.server import A2AAuthentication
 from avalan.server.entities import (
     ChatCompletionRequest,
     ContentFile,
@@ -42,6 +44,12 @@ from avalan.tool.a2a import A2ACallTool, A2AToolSet
 from avalan.tool.manager import ToolManager
 from avalan.tool.shell.settings import ShellToolSettings
 from avalan.tool.shell.toolset import ShellToolSet
+
+
+def _test_authentication() -> A2AAuthentication:
+    """Issue the in-process tool client a credential for one user."""
+    with patch.dict(environ, {"A2A_TEST_TOKEN": "tool-token"}):
+        return A2AAuthentication.from_env(["test:caller=A2A_TEST_TOKEN"])
 
 
 class _FakeSdkClient:
@@ -713,6 +721,7 @@ class A2ACallToolHttpE2ETestCase(IsolatedAsyncioTestCase):
 
         a2a_router.install_a2a_routes(
             app,
+            a2a_authentication=_test_authentication(),
             prefix="/a2a",
             name="run",
             description="Run the test agent.",
@@ -723,6 +732,7 @@ class A2ACallToolHttpE2ETestCase(IsolatedAsyncioTestCase):
                 tool = A2ACallTool(
                     client_params={
                         "transport": ASGITransport(app=app),
+                        "headers": {"Authorization": "Bearer tool-token"},
                         "base_url": "http://testserver",
                     },
                     call_params={"request_id": "req-1"},
@@ -779,6 +789,7 @@ class A2ACallToolHttpE2ETestCase(IsolatedAsyncioTestCase):
 
         a2a_router.install_a2a_routes(
             app,
+            a2a_authentication=_test_authentication(),
             prefix="/a2a",
             name="run",
             description="Run the test agent.",
@@ -807,6 +818,7 @@ class A2ACallToolHttpE2ETestCase(IsolatedAsyncioTestCase):
                 tool = A2ACallTool(
                     client_params={
                         "transport": ASGITransport(app=app),
+                        "headers": {"Authorization": "Bearer tool-token"},
                         "base_url": "http://testserver",
                     },
                     call_params={"request_id": "req-1"},
@@ -873,6 +885,7 @@ class A2ACallToolHttpE2ETestCase(IsolatedAsyncioTestCase):
 
         a2a_router.install_a2a_routes(
             app,
+            a2a_authentication=_test_authentication(),
             prefix="/a2a",
             name="run",
             description="Run the pipeline agent.",
@@ -883,6 +896,7 @@ class A2ACallToolHttpE2ETestCase(IsolatedAsyncioTestCase):
                 tool = A2ACallTool(
                     client_params={
                         "transport": ASGITransport(app=app),
+                        "headers": {"Authorization": "Bearer tool-token"},
                         "base_url": "http://testserver",
                     },
                     call_params={"request_id": "req-1"},
@@ -945,6 +959,7 @@ class A2ACallToolHttpE2ETestCase(IsolatedAsyncioTestCase):
 
         a2a_router.install_a2a_routes(
             app,
+            a2a_authentication=_test_authentication(),
             prefix="/a2a",
             name="run",
             description="Run the default-denied agent.",
@@ -955,6 +970,7 @@ class A2ACallToolHttpE2ETestCase(IsolatedAsyncioTestCase):
                 tool = A2ACallTool(
                     client_params={
                         "transport": ASGITransport(app=app),
+                        "headers": {"Authorization": "Bearer tool-token"},
                         "base_url": "http://testserver",
                     },
                     call_params={"request_id": "req-1"},
