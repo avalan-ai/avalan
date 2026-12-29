@@ -2321,7 +2321,7 @@
       "scope": "integration_hunk",
       "symbols": [
         "_assert_openai_call_transport_policy",
-        "_phase15_provider_source_sha256",
+        "_current_provider_source_sha256",
         "test_no_production_conversation_dispatch_or_advertisement",
         "test_phase0_source_integrity_rejects_reviewed_semantic_bypasses"
       ],
@@ -4239,5 +4239,5 @@
       "source_sha256": "8ab5f8631fc23fc529727ceff8db1fe22300d686460638593723ee968d2409cd"
     }
   ],
-  "manifest_sha256": "50357f304b141dc49d6dec841634ddba1c85e43c58124a0fcdc8944a9109dc86"
+  "manifest_sha256": "baebca4a623045d59c8b431391fc372ff3abf1a55519a0598a9a61707730f274"
 }
