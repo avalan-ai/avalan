@@ -556,8 +556,7 @@ class OrchestratorResponseAdditionalCoverageTestCase(IsolatedAsyncioTestCase):
         lifecycle_items = [
             item
             for item in response.canonical_items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                 StreamItemKind.TOOL_CALL_READY,
                 StreamItemKind.TOOL_CALL_DONE,
@@ -599,8 +598,7 @@ class OrchestratorResponseAdditionalCoverageTestCase(IsolatedAsyncioTestCase):
         lifecycle_items = [
             item
             for item in response.canonical_items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                 StreamItemKind.TOOL_CALL_READY,
                 StreamItemKind.TOOL_CALL_DONE,
@@ -736,8 +734,7 @@ class OrchestratorResponseAdditionalCoverageTestCase(IsolatedAsyncioTestCase):
         lifecycle_items = [
             item
             for item in items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                 StreamItemKind.TOOL_CALL_READY,
                 StreamItemKind.TOOL_CALL_DONE,
@@ -3264,8 +3261,7 @@ class OrchestratorResponseAdditionalCoverageTestCase(IsolatedAsyncioTestCase):
         self.assertTrue(
             any(
                 item.kind is StreamItemKind.STREAM_DIAGNOSTIC
-                and item.correlation.tool_call_id
-                in {
+                and item.correlation.tool_call_id in {
                     "bad-data",
                     "missing-name",
                     "non-object-delta",

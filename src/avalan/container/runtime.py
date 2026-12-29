@@ -1207,10 +1207,12 @@ class ContainerFakeRuntimeEnvelopeBackend(ContainerRuntimeEnvelopeBackend):
         self._record(ContainerRuntimeEnvelopeOperation.HANDOFF)
         return ContainerRuntimeEnvelopeHandoff(
             metadata=metadata,
-            telemetry=dict(self._script.telemetry)
-            | {"executions": str(self._executions)},
-            state=dict(self._script.state)
-            | {"envelope_id": handle.envelope_id},
+            telemetry=dict(self._script.telemetry) | {
+                "executions": str(self._executions)
+            },
+            state=dict(self._script.state) | {
+                "envelope_id": handle.envelope_id
+            },
             artifacts=self._script.artifacts,
         )
 
@@ -1555,8 +1557,7 @@ def _execution_result(
         diagnostics=tuple(
             diagnostic.result_message() for diagnostic in diagnostics
         ),
-        metadata=_execution_metadata(correlation)
-        | {
+        metadata=_execution_metadata(correlation) | {
             "diagnostic_count": str(len(diagnostics)),
             "diagnostic_codes": _diagnostic_codes(diagnostics),
         },

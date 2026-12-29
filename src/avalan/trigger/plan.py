@@ -66,8 +66,7 @@ class PlannedCoverage:
         if (
             self.first_at >= self.until_at
             or not isinstance(self.disposition, OccurrenceDisposition)
-            or self.disposition
-            not in (
+            or self.disposition not in (
                 OccurrenceDisposition.EXPIRED,
                 OccurrenceDisposition.SKIPPED_MISFIRE,
                 OccurrenceDisposition.COALESCED,

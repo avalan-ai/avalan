@@ -222,8 +222,7 @@ async def materialize_task_input_files(
     unsupported_entries = tuple(
         entry
         for entry in descriptor_entries
-        if entry.descriptor.source_kind
-        not in {
+        if entry.descriptor.source_kind not in {
             TaskFileSourceKind.LOCAL_PATH,
             TaskFileSourceKind.PROVIDER_REFERENCE,
             TaskFileSourceKind.REMOTE_URL,
@@ -279,8 +278,10 @@ async def materialize_task_input_files(
     materializable_entries = tuple(
         entry
         for entry in descriptor_entries
-        if entry.descriptor.source_kind
-        in {TaskFileSourceKind.LOCAL_PATH, TaskFileSourceKind.REMOTE_URL}
+        if entry.descriptor.source_kind in {
+            TaskFileSourceKind.LOCAL_PATH,
+            TaskFileSourceKind.REMOTE_URL,
+        }
     )
     materialization_tasks = []
     for entry in materializable_entries:

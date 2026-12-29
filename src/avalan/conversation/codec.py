@@ -1139,8 +1139,9 @@ def _verify_integrity(checkpoint: ConversationCheckpoint) -> None:
     if (
         checkpoint.integrity.codec_version != CHECKPOINT_CODEC_VERSION
         or checkpoint.integrity.encoded_byte_count != len(payload)
-        or checkpoint.integrity.digest
-        != IntegrityDigest(sha256(payload).hexdigest())
+        or checkpoint.integrity.digest != IntegrityDigest(
+            sha256(payload).hexdigest()
+        )
     ):
         raise ConversationIntegrityError()
 

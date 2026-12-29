@@ -1277,8 +1277,7 @@ async def _default_input_required_trace() -> _DefaultInputRequiredTrace:
         lifecycle = tuple(
             item.kind
             for item in items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.INTERACTION_CREATED,
                 StreamItemKind.INTERACTION_PENDING,
                 StreamItemKind.STREAM_INPUT_REQUIRED,

@@ -373,14 +373,14 @@ def _validate_source_truth(
         or durable_plan.plan_id != plan.plan_id
         or durable_plan.canonical_digest
         != snapshot.reservation.canonical_digest
-        or durable_plan.fingerprint_digest
-        != AlgorithmDigest.from_bytes(plan.fingerprint._value)
+        or durable_plan.fingerprint_digest != AlgorithmDigest.from_bytes(
+            plan.fingerprint._value
+        )
         or durable_plan.review_digest != plan.review.diff.digest
         or durable_plan.context_id != target.context_id
         or durable_plan.workspace_id != target.workspace_id
         or durable_plan.domain_id != target.domain_id
-        or durable_plan.steps
-        != tuple(
+        or durable_plan.steps != tuple(
             DurableStepBinding(step_id, lineage_id)
             for step_id, lineage_id in _sealed_journal_steps(plan)
         )

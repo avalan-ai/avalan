@@ -1234,8 +1234,7 @@ async def test_internal_completion_precedes_outward_commit_crash() -> None:
                         segment.segment_index,
                         (
                             0
-                            if segment.phase
-                            is (
+                            if segment.phase is (
                                 conversation.ProviderExecutionSegmentPhase.PROVIDER_RESPONSE
                             )
                             else 1
@@ -1337,8 +1336,7 @@ async def test_internal_completion_precedes_outward_commit_crash() -> None:
                 segment.segment_index,
                 (
                     0
-                    if segment.phase
-                    is (
+                    if segment.phase is (
                         conversation.ProviderExecutionSegmentPhase.PROVIDER_RESPONSE
                     )
                     else 1
@@ -1361,8 +1359,7 @@ async def test_internal_completion_precedes_outward_commit_crash() -> None:
         conversation.ProviderExecutionSegmentPhase.PROVIDER_RESPONSE,
     )
     assert all(
-        checkpoint.content.execution_segments
-        == ordered[
+        checkpoint.content.execution_segments == ordered[
             : ordered.index(checkpoint.content.execution_segments[-1]) + 1
         ]
         for checkpoint in page.checkpoints

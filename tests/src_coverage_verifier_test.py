@@ -585,7 +585,7 @@ def test_repository_exclusion_evidence_matches_current_source() -> None:
         assert fallback_path not in current.report_lines
     assert current.report_lines[
         "src/avalan/conversation/providers/openai.py"
-    ] == (779, 780, 783, 784, 785)
+    ] == (781, 782, 785, 786, 787)
     assert current.report_lines["src/avalan/conversation/security.py"] == (
         829,
         830,
@@ -603,10 +603,10 @@ def test_repository_exclusion_evidence_matches_current_source() -> None:
     assert current.report_lines[protocol_path] == protocol_lines
     direct_sdk_path = "src/avalan/conversation/sdk.py"
     assert current.report_lines[direct_sdk_path] == (
-        *range(670, 690),
-        *range(716, 736),
-        *range(774, 794),
-        *range(829, 851),
+        *range(669, 689),
+        *range(715, 735),
+        *range(773, 793),
+        *range(828, 850),
     )
     assert current.report_lines["src/avalan/model/provider_state.py"] == (
         35,
@@ -630,24 +630,24 @@ def test_repository_exclusion_evidence_matches_current_source() -> None:
         148,
         149,
         150,
+        249,
         250,
         251,
-        252,
+        258,
         259,
-        260,
+        266,
         267,
-        268,
+        274,
         275,
-        276,
+        278,
         279,
-        280,
+        286,
         287,
-        288,
+        295,
         296,
-        297,
+        299,
         300,
         301,
-        302,
     )
     assert len(baseline.directives) == 55
     assert len(current.directives) == 67

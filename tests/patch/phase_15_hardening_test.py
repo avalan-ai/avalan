@@ -2396,8 +2396,9 @@ def test_patch_phase_15_planner_limit_matrix_is_exact_and_deterministic() -> (
     baseline = PlannerLimits(max_memory_bytes=1_000_000)
     accepted = plan(request, workspace, baseline)
     assert (
-        accepted.diff.digest.value
-        == sha256(accepted.diff.rendered).hexdigest()
+        accepted.diff.digest.value == sha256(
+            accepted.diff.rendered
+        ).hexdigest()
     )
 
     def with_limit(field: str, value: int) -> PlannerLimits:

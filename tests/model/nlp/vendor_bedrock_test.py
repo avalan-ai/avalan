@@ -90,10 +90,10 @@ class FakeBedrockError(Exception):
 
 
 def patch_bedrock_imports():
-    aioboto3_stub = ModuleType("aioboto3")
-    aioboto3_stub.__spec__ = ModuleSpec("aioboto3", loader=None)
+    session_stub = ModuleType("aiobotocore.session")
+    session_stub.__spec__ = ModuleSpec("aiobotocore.session", loader=None)
     session_mock = MagicMock()
-    aioboto3_stub.Session = MagicMock(return_value=session_mock)
+    session_stub.AioSession = MagicMock(return_value=session_mock)
 
     transformers_stub = ModuleType("transformers")
     transformers_stub.__spec__ = ModuleSpec("transformers", loader=None)
@@ -145,7 +145,7 @@ def patch_bedrock_imports():
     patcher = patch.dict(
         modules,
         {
-            "aioboto3": aioboto3_stub,
+            "aiobotocore.session": session_stub,
             "transformers": transformers_stub,
             "transformers.utils": transformers_utils_stub,
             "transformers.utils.logging": transformers_logging_stub,
@@ -158,7 +158,7 @@ def patch_bedrock_imports():
         },
     )
     patcher.start()
-    return aioboto3_stub, session_mock, patcher
+    return session_stub, session_mock, patcher
 
 
 class ClientContext:
@@ -174,7 +174,7 @@ class ClientContext:
 
 class BedrockTestCase(IsolatedAsyncioTestCase):
     def setUp(self):
-        self.aioboto3_stub, self.session_mock, self.patch = (
+        self.session_stub, self.session_mock, self.patch = (
             patch_bedrock_imports()
         )
         reload(import_module("avalan.model.nlp.text.vendor.bedrock"))
@@ -182,7 +182,9 @@ class BedrockTestCase(IsolatedAsyncioTestCase):
         self.client = SimpleNamespace(
             converse_stream=AsyncMock(), converse=AsyncMock()
         )
-        self.session_mock.client.return_value = ClientContext(self.client)
+        self.session_mock.create_client.return_value = ClientContext(
+            self.client
+        )
 
     def tearDown(self):
         self.patch.stop()
@@ -1123,6 +1125,22 @@ class BedrockTestCase(IsolatedAsyncioTestCase):
         self.assertIsNone(stream.usage)
         self.assertIsNone(usage_totals_from_response(stream))
 
+    async def test_client_reuses_runtime_until_stack_closes(self) -> None:
+        context = MagicMock()
+        context.__aenter__.return_value = self.client
+        self.session_mock.create_client.return_value = context
+
+        async with AsyncExitStack() as stack:
+            client = self.mod.BedrockClient(exit_stack=stack)
+            self.assertIs(await client._client_instance(), self.client)
+            self.assertIs(await client._client_instance(), self.client)
+            self.session_mock.create_client.assert_called_once_with(
+                "bedrock-runtime"
+            )
+            context.__aexit__.assert_not_awaited()
+
+        context.__aexit__.assert_awaited_once()
+
     async def test_client_stream_invocation(self):
         self.client.converse_stream.return_value = {"stream": AsyncIter([])}
         exit_stack = AsyncExitStack()
@@ -1141,7 +1159,7 @@ class BedrockTestCase(IsolatedAsyncioTestCase):
         with patch.object(self.mod, "BedrockStream") as StreamMock:
             result = await client("model", [], GenerationSettings())
 
-        self.session_mock.client.assert_called_once_with(
+        self.session_mock.create_client.assert_called_once_with(
             "bedrock-runtime",
             region_name="us-east-1",
             endpoint_url="https://example.com",
@@ -1183,7 +1201,7 @@ class BedrockTestCase(IsolatedAsyncioTestCase):
         with self.assertRaisesRegex(AssertionError, "provider instructions"):
             await client("model", [], instructions="private policy")
 
-        self.session_mock.client.assert_not_called()
+        self.session_mock.create_client.assert_not_called()
         self.client.converse_stream.assert_not_awaited()
         self.client.converse.assert_not_awaited()
         await exit_stack.aclose()

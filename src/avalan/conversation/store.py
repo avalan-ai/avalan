@@ -611,8 +611,9 @@ class InMemoryConversationStore:
                 or current.execution is None
                 or current.execution.checkpoint_identity != checkpoint_identity
                 or expected_lane is None
-                or expected_lane.binding_digest
-                != str(stage.binding.integrity_digest)
+                or expected_lane.binding_digest != str(
+                    stage.binding.integrity_digest
+                )
                 or expected_lane.mode is not stage.mode
                 or expected_lane.scope is not stage.scope
             ):
@@ -834,8 +835,9 @@ class InMemoryConversationStore:
                 current = self._idempotency.get(key)
                 if (
                     current is not None
-                    and current.identity.request_digest
-                    != (identity.request_digest)
+                    and current.identity.request_digest != (
+                        identity.request_digest
+                    )
                 ):
                     return IdempotencyResolution(
                         disposition=IdempotencyDisposition.CONFLICT
@@ -884,8 +886,7 @@ class InMemoryConversationStore:
                             disposition=IdempotencyDisposition.FENCED
                         )
                 in_flight = sum(
-                    item.state
-                    in {
+                    item.state in {
                         IdempotencyRecordState.IN_PROGRESS,
                         IdempotencyRecordState.AMBIGUOUS,
                     }
@@ -1536,8 +1537,7 @@ class InMemoryConversationStore:
                 if (
                     stored is None
                     or stored.authority_digest != authority_key
-                    or record.state
-                    not in {
+                    or record.state not in {
                         ProviderLifecycleWorkState.PENDING,
                         ProviderLifecycleWorkState.FAILED,
                     }
@@ -2136,8 +2136,9 @@ class InMemoryConversationStore:
         if (
             parent is None
             or parent.checkpoint.lifecycle is not CheckpointLifecycle.COMMITTED
-            or parent.authority_digest
-            != str(authority_digest(checkpoint.authority))
+            or parent.authority_digest != str(
+                authority_digest(checkpoint.authority)
+            )
         ):
             raise ConversationAuthorizationError()
         validate_checkpoint_parent_kind(
@@ -2299,8 +2300,9 @@ class InMemoryConversationStore:
         if (
             candidate_ids != reservation_ids
             or attestation_ids != candidate_ids
-            or execution.checkpoint_identity
-            != self._checkpoint_identity_key(checkpoint.identity)
+            or execution.checkpoint_identity != self._checkpoint_identity_key(
+                checkpoint.identity
+            )
         ):
             raise ConversationConflictError()
         attestations = {
@@ -2335,8 +2337,9 @@ class InMemoryConversationStore:
                 or self._execution_stage_keys.get(stage_key)
                 != attestation.staging_id
                 or record.idempotency_key != expected_key
-                or record.request_digest
-                != str(commit.idempotency.request_digest)
+                or record.request_digest != str(
+                    commit.idempotency.request_digest
+                )
                 or not compare_digest(
                     record.authority_digest,
                     expected_authority,
@@ -2344,8 +2347,9 @@ class InMemoryConversationStore:
                 or record.owner_token != commit.owner_token
                 or record.checkpoint_identity != execution.checkpoint_identity
                 or record.lane_id != str(candidate.lane_id)
-                or record.binding_digest
-                != str(candidate.binding.integrity_digest)
+                or record.binding_digest != str(
+                    candidate.binding.integrity_digest
+                )
                 or record.mode is not candidate.mode
                 or record.scope is not candidate.scope
                 or not compare_digest(

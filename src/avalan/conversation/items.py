@@ -1990,8 +1990,7 @@ def public_provider_item_projection(
     for item in items:
         if (
             item.kind is not ProviderItemKind.MESSAGE
-            or item.phase
-            not in {
+            or item.phase not in {
                 ProviderItemPhase.ASSISTANT,
                 ProviderItemPhase.FINAL,
             }

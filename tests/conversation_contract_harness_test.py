@@ -644,9 +644,7 @@ def test_makefile_exposes_explicit_conversation_gates() -> None:
     current_target = makefile.split(
         "test-conversation-current-exact:",
         1,
-    )[
-        1
-    ].split("test-conversation-exact:", 1)[0]
+    )[1].split("test-conversation-exact:", 1)[0]
     assert current_target.index(current_preflight) < current_target.index(
         "poetry sync"
     )

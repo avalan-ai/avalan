@@ -658,8 +658,7 @@ class AgentConversationTurn:
         root_lanes = tuple(
             lane
             for lane in self.topology.lanes
-            if lane.owner_kind
-            in {
+            if lane.owner_kind in {
                 ProviderLaneOwnerKind.DIRECT_MODEL,
                 ProviderLaneOwnerKind.PARENT_AGENT,
             }
@@ -784,8 +783,7 @@ class AgentConversationTurn:
             != {lane.lane_id for lane in topology_lanes}
             or any(
                 type(invocation) is not AgentConversationLaneInvocation
-                or invocation.binding
-                != next(
+                or invocation.binding != next(
                     lane.binding
                     for lane in topology_lanes
                     if lane.lane_id == invocation.lane_id
@@ -989,8 +987,7 @@ class AgentConversationTurn:
             lane.lane_id
             for lane in self.topology.lanes
             if include_children
-            or lane.owner_kind
-            in {
+            or lane.owner_kind in {
                 ProviderLaneOwnerKind.DIRECT_MODEL,
                 ProviderLaneOwnerKind.PARENT_AGENT,
             }

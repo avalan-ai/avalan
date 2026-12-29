@@ -242,8 +242,7 @@ class LocalCommandExecutorTest(IsolatedAsyncioTestCase):
         output_events = [
             event
             for event in events
-            if event.kind
-            in {
+            if event.kind in {
                 ToolExecutionStreamKind.STDOUT,
                 ToolExecutionStreamKind.STDERR,
             }

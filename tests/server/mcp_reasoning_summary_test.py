@@ -311,8 +311,7 @@ class MCPReasoningSummaryTestCase(IsolatedAsyncioTestCase):
         generic_items = generic_accumulator._accumulator.items
         self.assertFalse(
             any(
-                item.kind
-                in (
+                item.kind in (
                     StreamItemKind.REASONING_DELTA,
                     StreamItemKind.REASONING_DONE,
                 )
@@ -889,8 +888,7 @@ class MCPReasoningSummaryTestCase(IsolatedAsyncioTestCase):
         self.assertNotIn(raw_secret, repr(generic_snapshot))
         self.assertFalse(
             any(
-                item.kind
-                in (
+                item.kind in (
                     StreamItemKind.REASONING_DELTA,
                     StreamItemKind.REASONING_DONE,
                 )

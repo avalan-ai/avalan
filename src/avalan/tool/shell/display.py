@@ -732,8 +732,7 @@ def _composition_result_metrics(
         "failed_stage_count": sum(
             1
             for step in result.steps
-            if step.status
-            not in {
+            if step.status not in {
                 ShellExecutionStatus.COMPLETED,
                 ShellExecutionStatus.NO_MATCHES,
             }

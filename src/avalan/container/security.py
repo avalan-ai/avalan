@@ -609,8 +609,10 @@ def plan_container_mounts(
         access = cast(ContainerMountAccess, mount.access)
         assert not (
             access is ContainerMountAccess.WRITE
-            and mount_type
-            not in {ContainerMountType.SCRATCH, ContainerMountType.OUTPUT}
+            and mount_type not in {
+                ContainerMountType.SCRATCH,
+                ContainerMountType.OUTPUT,
+            }
         ), "write mounts must be scratch or output"
         require_exists = mount_type in {
             ContainerMountType.INPUT,

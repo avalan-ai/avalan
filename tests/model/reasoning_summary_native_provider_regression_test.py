@@ -360,8 +360,10 @@ def _delta_semantics(items: list[object]) -> list[tuple[object, ...]]:
         )
         for item in items
         if isinstance(item, (CanonicalStreamItem, StreamProviderEvent))
-        and item.kind
-        in {StreamItemKind.ANSWER_DELTA, StreamItemKind.REASONING_DELTA}
+        and item.kind in {
+            StreamItemKind.ANSWER_DELTA,
+            StreamItemKind.REASONING_DELTA,
+        }
     ]
 
 
@@ -697,9 +699,9 @@ async def _anthropic_compatibility_traces() -> tuple[
 
 
 def _bedrock_sdk_modules() -> dict[str, ModuleType]:
-    aioboto3 = ModuleType("aioboto3")
-    setattr(aioboto3, "Session", MagicMock())
-    return {"aioboto3": aioboto3}
+    session_stub = ModuleType("aiobotocore.session")
+    setattr(session_stub, "AioSession", MagicMock())
+    return {"aiobotocore.session": session_stub}
 
 
 async def _bedrock_compatibility_traces() -> tuple[
@@ -1368,8 +1370,10 @@ def test_shared_local_reasoning_parser_backend_parity() -> None:
             item
             for item in outputs[backend]
             if isinstance(item, (CanonicalStreamItem, StreamProviderEvent))
-            and item.kind
-            in {StreamItemKind.ANSWER_DELTA, StreamItemKind.REASONING_DELTA}
+            and item.kind in {
+                StreamItemKind.ANSWER_DELTA,
+                StreamItemKind.REASONING_DELTA,
+            }
         ]
         assert [item.metadata["token_id"] for item in deltas] == [1, 3, 5, 6]
         assert {item.provider_event_type for item in deltas} == {
@@ -1387,8 +1391,10 @@ def test_shared_local_reasoning_parser_backend_parity() -> None:
             item
             for item in items
             if isinstance(item, (CanonicalStreamItem, StreamProviderEvent))
-            and item.kind
-            in {StreamItemKind.ANSWER_DELTA, StreamItemKind.REASONING_DELTA}
+            and item.kind in {
+                StreamItemKind.ANSWER_DELTA,
+                StreamItemKind.REASONING_DELTA,
+            }
         ]
         expected = _FRAGMENT_PROVENANCE_CASES[case_name][1]
         assert [item.text_delta for item in deltas] == [
@@ -1437,8 +1443,7 @@ def test_shared_local_reasoning_parser_backend_parity() -> None:
         deltas = [
             item
             for item in items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.ANSWER_DELTA,
                 StreamItemKind.REASONING_DELTA,
                 StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,

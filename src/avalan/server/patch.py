@@ -257,8 +257,9 @@ class RemotePatchTestServerConfiguration:
             or not callable(self.authority_resolver)
             or type(self.expected_authority) is not RemotePatchAuthority
             or type(self.runtime_witness) is not RemotePatchRuntimeWitness
-            or self.runtime_witness
-            != _expected_runtime_witness(self.expected_authority)
+            or self.runtime_witness != _expected_runtime_witness(
+                self.expected_authority
+            )
             or not isinstance(self.binder, PatchRuntimeBinder)
             or not is_patch_activation_runtime_factory(self.activation_factory)
             or any(
@@ -1198,8 +1199,7 @@ class RemotePatchController:
             payload["authority"] != authority.canonical()
             or payload["request_id"] != operation.request_id.value
             or payload["correlation_id"] != operation.correlation_id.value
-            or payload["identity"]
-            != {
+            or payload["identity"] != {
                 "execution_id": operation.identity.execution_id.value,
                 "principal_id": operation.identity.principal_id.value,
                 "retransmission_key": (

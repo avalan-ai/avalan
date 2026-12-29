@@ -133,8 +133,7 @@ def test_durable_output_round_trip_is_canonical_and_exact() -> None:
 
     assert restored == output
     assert (
-        encoded
-        == dumps(
+        encoded == dumps(
             loads(encoded),
             allow_nan=False,
             ensure_ascii=False,

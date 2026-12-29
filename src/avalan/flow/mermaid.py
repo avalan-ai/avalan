@@ -2346,8 +2346,7 @@ def _append_cst_statement(
     tokens: list[MermaidToken],
 ) -> None:
     if not any(
-        token.type
-        not in (
+        token.type not in (
             MermaidTokenType.WHITESPACE,
             MermaidTokenType.SEMICOLON,
         )
@@ -2367,8 +2366,10 @@ def _significant_tokens(
     return tuple(
         token
         for token in tokens
-        if token.type
-        not in (MermaidTokenType.WHITESPACE, MermaidTokenType.SEMICOLON)
+        if token.type not in (
+            MermaidTokenType.WHITESPACE,
+            MermaidTokenType.SEMICOLON,
+        )
     )
 
 

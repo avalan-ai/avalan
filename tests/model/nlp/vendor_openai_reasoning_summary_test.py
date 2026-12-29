@@ -665,8 +665,7 @@ def _assert_output_item_conflict(
         summary_index=None,
     )
     assert not any(
-        item.kind
-        in {
+        item.kind in {
             StreamItemKind.ANSWER_DELTA,
             StreamItemKind.ANSWER_DONE,
             StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
@@ -1690,8 +1689,7 @@ def test_function_replay_overflow_is_one_terminal_without_retry() -> None:
     terminal = [
         item
         for item in items
-        if item.kind
-        in {
+        if item.kind in {
             StreamItemKind.STREAM_COMPLETED,
             StreamItemKind.STREAM_ERRORED,
         }
@@ -1737,8 +1735,7 @@ def test_non_stream_function_replay_overflow_matches_streaming() -> None:
     terminal = [
         event
         for event in result.events
-        if event.kind
-        in {
+        if event.kind in {
             StreamItemKind.STREAM_COMPLETED,
             StreamItemKind.STREAM_ERRORED,
         }
@@ -1953,12 +1950,14 @@ def test_retained_call_id_collision_is_persistent_and_zero_dispatch() -> None:
     assert collision_a.released
     assert collision_b.released
     assert (
-        "duplicate-call"
-        not in cast(Any, collision_client)._replay_owners_by_call_id
+        "duplicate-call" not in cast(
+            Any, collision_client
+        )._replay_owners_by_call_id
     )
     assert (
-        "duplicate-call"
-        in cast(Any, collision_client)._ambiguous_replay_call_ids
+        "duplicate-call" in cast(
+            Any, collision_client
+        )._ambiguous_replay_call_ids
     )
     with pytest.raises(openai_module._ReplayOwnerAssociationError) as error:
         run(
@@ -2671,8 +2670,7 @@ def test_private_replay_standard_usage_is_preserved() -> None:
     assert completed_accumulated.answer_text == "safe-answer"
     assert any(
         item.kind is StreamItemKind.USAGE_COMPLETED
-        and item.usage
-        == {
+        and item.usage == {
             "input_tokens": 2,
             "input_tokens_details": {"cached_tokens": 1},
             "output_tokens": 3,
@@ -4526,8 +4524,10 @@ def test_visible_native_or_summary_reasoning_disables_retry() -> None:
     assert [
         item.kind
         for item in compound_items
-        if item.kind
-        in {StreamItemKind.REASONING_DELTA, StreamItemKind.STREAM_ERRORED}
+        if item.kind in {
+            StreamItemKind.REASONING_DELTA,
+            StreamItemKind.STREAM_ERRORED,
+        }
     ] == [StreamItemKind.REASONING_DELTA, StreamItemKind.STREAM_ERRORED]
 
 
@@ -4963,8 +4963,9 @@ def test_reasoning_output_item_done_never_emits_answer_text() -> None:
     ]
     assert not any(item.kind is StreamItemKind.ANSWER_DELTA for item in items)
     assert (
-        content_sentinel
-        not in accumulate_canonical_stream_items(items).answer_text
+        content_sentinel not in accumulate_canonical_stream_items(
+            items
+        ).answer_text
     )
 
 
@@ -5140,8 +5141,10 @@ def test_visible_summary_disables_retry() -> None:
     assert [
         item.kind
         for item in items
-        if item.kind
-        in {StreamItemKind.REASONING_DONE, StreamItemKind.STREAM_ERRORED}
+        if item.kind in {
+            StreamItemKind.REASONING_DONE,
+            StreamItemKind.STREAM_ERRORED,
+        }
     ] == [StreamItemKind.REASONING_DONE, StreamItemKind.STREAM_ERRORED]
 
 
@@ -6097,8 +6100,10 @@ def test_terminal_snapshot_cannot_relabel_reasoning_identity() -> None:
             summary_index=None,
         )
         assert not any(
-            item.kind
-            in {StreamItemKind.ANSWER_DELTA, StreamItemKind.ANSWER_DONE}
+            item.kind in {
+                StreamItemKind.ANSWER_DELTA,
+                StreamItemKind.ANSWER_DONE,
+            }
             for item in items
         )
         assert secret not in repr([terminal, terminal.to_trace_dict()])
@@ -6185,8 +6190,10 @@ def test_text_events_cannot_relabel_non_text_identity() -> None:
                 summary_index=None,
             )
             assert not any(
-                item.kind
-                in {StreamItemKind.ANSWER_DELTA, StreamItemKind.ANSWER_DONE}
+                item.kind in {
+                    StreamItemKind.ANSWER_DELTA,
+                    StreamItemKind.ANSWER_DONE,
+                }
                 for item in items
             )
             assert secret not in repr([terminal, terminal.to_trace_dict()])
@@ -6235,8 +6242,7 @@ def test_tool_argument_events_cannot_relabel_non_tool_identity() -> None:
                 summary_index=None,
             )
             assert not any(
-                item.kind
-                in {
+                item.kind in {
                     StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                     StreamItemKind.TOOL_CALL_READY,
                     StreamItemKind.TOOL_CALL_DONE,
@@ -6260,8 +6266,7 @@ def test_unknown_output_item_done_never_emits_answer_or_tool() -> None:
     items = run(_consume(OpenAIStream(_AsyncEvents([event]))))
 
     assert not any(
-        item.kind
-        in {
+        item.kind in {
             StreamItemKind.ANSWER_DELTA,
             StreamItemKind.ANSWER_DONE,
             StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
@@ -6316,8 +6321,7 @@ def test_nested_custom_tool_shape_requires_matching_outer_type() -> None:
                 summary_index=None,
             )
             assert not any(
-                item.kind
-                in {
+                item.kind in {
                     StreamItemKind.ANSWER_DELTA,
                     StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                     StreamItemKind.TOOL_CALL_READY,
@@ -6387,8 +6391,7 @@ def test_tool_argument_events_enforce_function_custom_subtype() -> None:
             summary_index=None,
         )
         assert not any(
-            item.kind
-            in {
+            item.kind in {
                 StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                 StreamItemKind.TOOL_CALL_READY,
                 StreamItemKind.TOOL_CALL_DONE,
@@ -6704,8 +6707,7 @@ def test_present_output_fields_and_semantic_identities_are_strict() -> None:
             summary_index=None,
         )
         assert not any(
-            item.kind
-            in {
+            item.kind in {
                 StreamItemKind.ANSWER_DELTA,
                 StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
             }
@@ -6963,8 +6965,10 @@ def test_tool_identity_and_name_registry_is_one_to_one() -> None:
         terminal = _error_item(items)
         assert terminal.provider_payload is None
         assert not any(
-            item.kind
-            in {StreamItemKind.TOOL_CALL_READY, StreamItemKind.TOOL_CALL_DONE}
+            item.kind in {
+                StreamItemKind.TOOL_CALL_READY,
+                StreamItemKind.TOOL_CALL_DONE,
+            }
             for item in items
         )
         assert secret not in repr([terminal, terminal.to_trace_dict()])
@@ -8143,8 +8147,7 @@ def test_summary_provider_failure_and_incomplete_balance_prefix() -> None:
         assert reasoning_index < done_index < terminal_index
         assert sum(item.kind is terminal_kind for item in items) == 1
         assert not any(
-            item.kind
-            in {
+            item.kind in {
                 StreamItemKind.ANSWER_DELTA,
                 StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                 StreamItemKind.TOOL_CALL_READY,
@@ -8182,8 +8185,10 @@ def test_summary_response_incomplete_maps_safe_error_after_prefix() -> None:
     assert [
         item.kind
         for item in items
-        if item.kind
-        in {StreamItemKind.REASONING_DONE, StreamItemKind.STREAM_ERRORED}
+        if item.kind in {
+            StreamItemKind.REASONING_DONE,
+            StreamItemKind.STREAM_ERRORED,
+        }
     ] == [StreamItemKind.REASONING_DONE, StreamItemKind.STREAM_ERRORED]
 
 

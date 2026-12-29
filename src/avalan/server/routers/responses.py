@@ -215,8 +215,7 @@ class _ResponsesSSEEvent:
             == other.data.get("content_index")
             and isinstance(self.data.get("delta"), str)
             and isinstance(other.data.get("delta"), str)
-            and self.event
-            in {
+            and self.event in {
                 "response.output_text.delta",
                 "response.reasoning_text.delta",
                 "response.reasoning_summary_text.delta",

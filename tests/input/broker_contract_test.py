@@ -1260,8 +1260,7 @@ def test_requirement_input_n_090() -> None:
                 terminal.request.state_revision
                 - record.request.state_revision,
                 len(resumer.notifications),
-                terminal.request.resolution.status
-                in {
+                terminal.request.resolution.status in {
                     ResolutionStatus.ANSWERED,
                     ResolutionStatus.DECLINED,
                 },

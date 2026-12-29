@@ -53,8 +53,7 @@ def enables_shell_pipeline(
         return False
 
     return any(
-        tool_name
-        in (
+        tool_name in (
             SHELL_TOOL_NAMESPACE,
             SHELL_TOOL_WILDCARD,
             SHELL_PIPELINE_TOOL,

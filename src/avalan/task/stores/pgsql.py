@@ -860,8 +860,7 @@ class PgsqlTaskStore:
             rows = await unit.cursor.fetchall()
             segments = tuple(_segment_from_row(row) for row in rows)
             if any(
-                segment.state
-                in {
+                segment.state in {
                     TaskAttemptSegmentState.CREATED,
                     TaskAttemptSegmentState.RUNNING,
                 }
@@ -2975,8 +2974,7 @@ class PgsqlTaskStore:
         else:
             segment_claim = active_segment.claim
             if (
-                partial_states
-                != (
+                partial_states != (
                     TaskAttemptState.RUNNING,
                     TaskAttemptSegmentState.CREATED,
                 )
@@ -5329,8 +5327,7 @@ def _usage_from_row(row: Mapping[str, object]) -> UsageRecord:
             {
                 key: value
                 for key, value in metadata.items()
-                if key
-                not in {
+                if key not in {
                     "cache_creation_input_tokens",
                     "reasoning_tokens",
                 }

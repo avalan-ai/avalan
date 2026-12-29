@@ -204,8 +204,7 @@ class RevalidationSnapshot:
             type(self.facts) is not tuple
             or not self.facts
             or any(type(item) is not RevalidationFact for item in self.facts)
-            or self.facts
-            != tuple(
+            or self.facts != tuple(
                 sorted(
                     self.facts,
                     key=lambda item: (

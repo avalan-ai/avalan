@@ -534,8 +534,10 @@ class TriggerAcceptanceProcessTest(IsolatedAsyncioTestCase):
                     )
                     self.assertTrue(
                         all(
-                            loads(value)
-                            == {"admitted": 0, "shutdown_settled": True}
+                            loads(value) == {
+                                "admitted": 0,
+                                "shutdown_settled": True,
+                            }
                             for value in overlap
                         )
                     )

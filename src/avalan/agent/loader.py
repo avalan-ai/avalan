@@ -1748,8 +1748,7 @@ class OrchestratorLoader:
         narrowing_config = {
             key: value
             for key, value in skills_config.items()
-            if key
-            not in {
+            if key not in {
                 "files",
                 "file_auto_enable",
                 "manifest_auto_enable",

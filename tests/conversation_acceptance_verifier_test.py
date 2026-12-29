@@ -2225,3 +2225,10 @@ def test_a2a_transition_keeps_independent_byte_pins(
         _VERIFIER.ConversationAcceptanceError, match="independent byte anchors"
     ):
         _VERIFIER._a2a_provider_transitions(tmp_path)
+
+
+def test_black_transition_evidence_collects() -> None:
+    """Verify the formatting transition and its executable evidence."""
+    assert _VERIFIER._black_provider_transitions(_ROOT) == (
+        _VERIFIER._BLACK_PROVIDER_BYTE_TRANSITIONS
+    )

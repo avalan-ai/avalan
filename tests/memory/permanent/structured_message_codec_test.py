@@ -452,16 +452,12 @@ class StructuredMessageCodecTest(TestCase):
         cast(
             dict[str, object],
             diagnostic_bad_uuid["tool_call_diagnostic"],
-        )[
-            "id"
-        ] = {"kind": "uuid", "value": "not-a-uuid"}
+        )["id"] = {"kind": "uuid", "value": "not-a-uuid"}
         diagnostic_bad_kind = _payload(diagnostic_message)
         cast(
             dict[str, object],
             diagnostic_bad_kind["tool_call_diagnostic"],
-        )[
-            "id"
-        ] = {"kind": "integer", "value": "1"}
+        )["id"] = {"kind": "integer", "value": "1"}
         diagnostic_bad_date = _payload(diagnostic_message)
         cast(
             dict[str, object],

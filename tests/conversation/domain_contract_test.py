@@ -599,8 +599,7 @@ def _checkpoint(
             expires_at=_CREATED + timedelta(hours=1),
             tombstoned_at=(
                 _CREATED + timedelta(minutes=1)
-                if lifecycle
-                in {
+                if lifecycle in {
                     conversation.CheckpointLifecycle.TOMBSTONED,
                     conversation.CheckpointLifecycle.DELETED,
                 }
@@ -1620,10 +1619,18 @@ def test_public_core_sources_have_no_dynamic_or_synchronous_escape_hatch() -> (
         phase14_provider_transition["to_sha256"]
         == phase15_provider_transition["from_sha256"]
     )
-    assert (
-        sha256(provider_source).hexdigest()
-        == phase15_provider_transition["to_sha256"]
+    formatting = loads(
+        phase15_transition_path.with_name(
+            "provider_transition.black_26_10.json"
+        ).read_text(encoding="utf-8")
     )
+    provider = next(
+        item
+        for item in formatting["transitions"]
+        if item["path"] == phase15_provider_transition["path"]
+    )
+    assert provider["from_sha256"] == phase15_provider_transition["to_sha256"]
+    assert sha256(provider_source).hexdigest() == provider["to_sha256"]
 
 
 @pytest.mark.parametrize(
@@ -1751,8 +1758,7 @@ def _capability_profile(
             state=state,
             evidence_ids=(
                 (f"evidence-{capability.value}",)
-                if state
-                in {
+                if state in {
                     conversation.CapabilityEvidenceState.TEST_ONLY,
                     conversation.CapabilityEvidenceState.CONFORMANT,
                 }

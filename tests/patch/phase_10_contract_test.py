@@ -9344,8 +9344,9 @@ def test_patch_phase_10_runtime_start_reaps_canary_and_launch_faults(
         """Keep launch faults independent of native command assembly."""
         if backend is SandboxBackend.BUBBLEWRAP:
             assert (
-                resolved_interpreter
-                == Path(sandbox_commit_module.base_executable).resolve()
+                resolved_interpreter == Path(
+                    sandbox_commit_module.base_executable
+                ).resolve()
             )
         else:
             assert resolved_interpreter is None
@@ -9546,8 +9547,9 @@ def test_patch_phase_10_runtime_startup_uses_only_bounded_live_io(
         """Keep the proof independent of native command construction."""
         if backend is SandboxBackend.BUBBLEWRAP:
             assert (
-                resolved_interpreter
-                == Path(sandbox_commit_module.base_executable).resolve()
+                resolved_interpreter == Path(
+                    sandbox_commit_module.base_executable
+                ).resolve()
             )
         else:
             assert resolved_interpreter is None

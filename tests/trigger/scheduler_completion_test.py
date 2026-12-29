@@ -174,8 +174,9 @@ class TriggerSchedulerCompletionTest(IsolatedAsyncioTestCase):
                     current = await scheduler.store.inspect("daily")
                     assert (
                         current is not None
-                        and current.state.failure_count
-                        == (0 if shutdown else 1)
+                        and current.state.failure_count == (
+                            0 if shutdown else 1
+                        )
                     )
                     assert not (
                         await scheduler.store.occurrences("daily")

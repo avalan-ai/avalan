@@ -823,8 +823,7 @@ def test_patch_phase_3_diff_is_complete_content_not_digest_summary() -> None:
         bom_bytes.size(),
     )
     assert (
-        "\\ UTF-8 BOM changed\n"
-        in planner_module._diff_entry(
+        "\\ UTF-8 BOM changed\n" in planner_module._diff_entry(
             initial, final, LogicalPath("bom.txt"), LogicalPath("bom.txt")
         ).decode()
     )

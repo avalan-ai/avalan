@@ -3667,8 +3667,10 @@ class CliTokenGenerationTestCase(IsolatedAsyncioTestCase):
                 channel=channel,
                 correlation=(
                     StreamItemCorrelation(tool_call_id=tool_call_id)
-                    if channel
-                    in (StreamChannel.TOOL_CALL, StreamChannel.TOOL_EXECUTION)
+                    if channel in (
+                        StreamChannel.TOOL_CALL,
+                        StreamChannel.TOOL_EXECUTION,
+                    )
                     else StreamItemCorrelation()
                 ),
                 text_delta=text_delta,

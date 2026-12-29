@@ -441,8 +441,9 @@ def test_data_only_handle_cannot_reseal_or_cross_authorize_review() -> None:
     )
 
     assert (
-        header.correlation_id
-        == review_display_public_header(other_view).correlation_id
+        header.correlation_id == review_display_public_header(
+            other_view
+        ).correlation_id
     )
     with pytest.raises(InvalidTag):
         AESGCM(authority._decryption_key).decrypt(

@@ -376,8 +376,7 @@ class GoogleCapabilityStreamTestCase(IsolatedAsyncioTestCase):
         lifecycle = [
             item
             for item in items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                 StreamItemKind.TOOL_CALL_READY,
                 StreamItemKind.TOOL_CALL_DONE,

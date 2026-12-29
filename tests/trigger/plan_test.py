@@ -78,8 +78,7 @@ def test_latest_coalesces_and_skip_compresses_the_due_backlog() -> None:
     )
     assert skipped.next_at == now + timedelta(minutes=1)
     assert (
-        skipped.request_ids
-        == plan_admission(
+        skipped.request_ids == plan_admission(
             snapshot(RecurringPolicy(misfire=MisfirePolicy.SKIP)), now
         ).request_ids
     )

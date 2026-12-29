@@ -3115,8 +3115,7 @@ class A2AResponseTranslator:
         if current is None:
             return
         if (
-            outcome
-            in (
+            outcome in (
                 StreamTerminalOutcome.CANCELLED,
                 StreamTerminalOutcome.ERRORED,
                 StreamTerminalOutcome.INPUT_REQUIRED,

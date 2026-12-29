@@ -574,8 +574,9 @@ class TaskClient:
                     ),
                     observability_sink=(
                         self._observability_sink
-                        if definition.observability.sinks
-                        != (ObservabilitySinkType.NOOP,)
+                        if definition.observability.sinks != (
+                            ObservabilitySinkType.NOOP,
+                        )
                         else None
                     ),
                 ),

@@ -565,8 +565,7 @@ def _numeric_field_names() -> tuple[str, ...]:
         field.name
         for field in fields(ShellToolSettings)
         if field.name.startswith(("default_", "max_"))
-        or field.name
-        in (
+        or field.name in (
             "stream_read_chunk_bytes",
             "tesseract_thread_limit",
         )

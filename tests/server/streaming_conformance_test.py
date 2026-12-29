@@ -554,8 +554,7 @@ def _assert_chat_projection(
     ignored_text = [
         chat._stream_text(projection)
         for projection in projections
-        if projection.channel
-        in {
+        if projection.channel in {
             StreamChannel.REASONING,
             StreamChannel.TOOL_CALL,
             StreamChannel.TOOL_EXECUTION,

@@ -599,6 +599,199 @@ _A2A_PROVIDER_EVIDENCE_NODES = (
     "tests/server/server_protocols_test.py::TestNormalizeProtocols::test_defaults_never_expose_a2a",
     "tests/server/agents_server_http_test.py::AgentsServerHttpTestCase::test_agents_server_custom_a2a_prefix",
 )
+_BLACK_PROVIDER_TRANSITION_PATH = (
+    "tests/fixtures/conversation/provider_transition.black_26_10.json"
+)
+_BLACK_PROVIDER_TRANSITION_CANONICAL_SHA256 = (
+    "24f6a5e5e4cf8ce07ef1f82484d5199e2f9c0e19af9186a14f76f12b2ef0c452"
+)
+_BLACK_PROVIDER_BYTE_TRANSITIONS = {
+    "src/avalan/agent/continuation.py": (
+        76613,
+        "d776a3086eb27d6c4f2df88e0beaedb9c3f3d169d7f011bb3f340daf60a34afb",
+        76627,
+        "19732e89fb4635e38bb70530913e63c1f56b71d6c757b27b542177434e77064b",
+    ),
+    "src/avalan/agent/orchestrator/response/orchestrator_response.py": (
+        241879,
+        "a0cd30d189a3e30445b516d1af5d80f0882e86240769bc8be6b70ad1c153b829",
+        241867,
+        "8e18b0d94e5fa46045e75d4a57fba52dd7db7cee89a05c4b92b28f05b5bf8660",
+    ),
+    "src/avalan/conversation/activation.py": (
+        33978,
+        "f34c6ae950d47bedab5f050b631859aa22b22429b464766032a8a78c0502ddad",
+        34015,
+        "60548932b8ae3b483f9a7405f716b8c6941edbcc781c77749a68692e663aef10",
+    ),
+    "src/avalan/conversation/agent.py": (
+        40812,
+        "f918b399ae495dbf3d849af7b23f0d38ce4bdb462348a76b4d3c406040f22cd5",
+        40772,
+        "8a49643e37a97329300715477ff19fd0465469533483872975ab4464c80f462c",
+    ),
+    "src/avalan/conversation/binding.py": (
+        12110,
+        "d2a31bc6bf27a33cb41795eeb6dab6efffa1aaff5ccd071aaa6b9555d286c59d",
+        12086,
+        "7da51dbc4cd7429fe055633a5b573750b0be87e475b9b9199be9e70331845f62",
+    ),
+    "src/avalan/conversation/codec.py": (
+        40971,
+        "df48c8f79fc0866f1b0b235ed18b4efd03f36b8398bb3bb72ab93f25298b0893",
+        40985,
+        "d149aabf96c8f98afc88676331af534965f1f6c82244c51d909c4d407cbf0ed2",
+    ),
+    "src/avalan/conversation/coordinator.py": (
+        177927,
+        "1349cf96bd4600ebc6fa2fd7fd14e81a578067673a924cfbd09f86a7039c8141",
+        177891,
+        "b6a779bfe24b13dd4cdaeb0c4befbd1680d3d3107e38d79f2b28141838a7ab88",
+    ),
+    "src/avalan/conversation/items.py": (
+        71209,
+        "bda5123c0bfc417973295c00ddc946ffeda78fed5c133b078bdcbb2a4ab7097d",
+        71197,
+        "49c9d5c7a332afce686ae3cc1881cadad1f931194b2cdc468c4cdab34bc18bae",
+    ),
+    "src/avalan/conversation/providers/openai.py": (
+        77671,
+        "a925fc94efb593fb29fcc3c925075fb25798ef69017fb70175ab0d91dd3a2d35",
+        77690,
+        "b7d922ddd4cbc82e0258df5eef8127dfb8669d01255ec93d7559cf398d11e7de",
+    ),
+    "src/avalan/conversation/providers/openai_stored.py": (
+        38284,
+        "bd7f7839df4b019e883ce569a3c4f478cb3ffc79ca6fab0db6ee32613aecb8f8",
+        38319,
+        "44d92b30d20584fef3fd18ccbd867c7a694f749722c5c0299abbfffad6c19730",
+    ),
+    "src/avalan/conversation/sdk.py": (
+        53156,
+        "609b2ef3d838525c4323cbf592889c9a981a2385985aeb0ae6dffda91a0df34a",
+        53144,
+        "f0e7d5f0da266375650cac69e0bcd9c93408f692a95d016ae3498366c7d58c55",
+    ),
+    "src/avalan/conversation/state.py": (
+        35775,
+        "415ad506ce88379d068ef9ee08fd49118d010ed91443b9668b9e1d98970053ca",
+        35763,
+        "2812a613a64b0e421b34e7dd036651901f0bbd9a6a69b116e1ee66b6423547c2",
+    ),
+    "src/avalan/conversation/store.py": (
+        114168,
+        "3b6e24f1715e30ca9a7d9b3bbe56c2268247fc6510744ae0dfd848055be27c3b",
+        114256,
+        "56f9fd56caea3b86d661e2beeb5ec801c0c6b68138dfaf312cd43c20ae814ae2",
+    ),
+    "src/avalan/conversation/stores/pgsql.py": (
+        201002,
+        "c694a9c8ac0c66e635e734092ccd28cf79cbff52bfa0fa1659b02b88dceabe26",
+        201056,
+        "6728a280a4e2beb4e76b34e9aeb7ffc014e91ff125e2ead8edfcce3a18201313",
+    ),
+    "src/avalan/interaction/headless.py": (
+        17260,
+        "2db17b279842022ffd2bdb33926eba7984a095ef3faf2a4a90f146860e697032",
+        17296,
+        "2c64e3a11ea46faab6a91672be17ff84bd031161d0a23edfdc0bed9f54aba798",
+    ),
+    "src/avalan/interaction/stores/pgsql.py": (
+        295906,
+        "9f7d3f66c0750e6b0687f4df4e1b424146570839af3abbbe3e2a4e8e05c236cb",
+        295874,
+        "66e6d690018c265147366c33da9d088a5fcd300cc0cf989c6d200011c4687bd2",
+    ),
+    "src/avalan/model/nlp/text/vendor/openai.py": (
+        418934,
+        "be67c3a6c2cfbe6efc3d7dc5e44191f62d521903fc8c2f64775ae1b11c70af8f",
+        418906,
+        "5c0d3808f9a5609f632c50f410628143ad0dcf808dc0ef581a3c8fd6bc02d53a",
+    ),
+    "src/avalan/server/responses_lifecycle.py": (
+        30689,
+        "46f56180512d82259b0e21c62449451f96e779376dce1f3396f8c866f82edb9a",
+        30677,
+        "8a72e2489719705d291d2213a0504cf0ad03b3cd7d0ff90ea0fb014f10432129",
+    ),
+    "src/avalan/server/responses_schema.py": (
+        25398,
+        "1fb0368a77e31cf13c5a7b0eddcde90747e5dfa22bac4e3eff82ddd656b55ce3",
+        25386,
+        "87eb521bdf6f7a8e259639172988f49531d0d4ac6bceeebe681068270c8418af",
+    ),
+    "src/avalan/server/routers/responses.py": (
+        138309,
+        "0d52908a529601e6af768836566a23aa77afff9b62d93c33cb1ebd1f26a8b3a7",
+        138297,
+        "60bdccf6eb77fd74d1e8b9790df624a8c4e0b03931f71bbe88c8ea59081514ac",
+    ),
+    "src/avalan/server/stateless_responses.py": (
+        46875,
+        "44ff71e797d7a3d7625a5afa8fdba945ca59a220b6a61b3ca6ded195c4ca86d2",
+        46881,
+        "b30186c7ae813fdcb272da03097edcdcbadebd08d9b0f09b1ef0a5decde93c59",
+    ),
+    "tests/agent/execution_wrapper_input_required_test.py": (
+        74612,
+        "2dcdae56699ea1fa7903f6897c51c0a3b6c6222cba3c0260b7c9dfb572d2e81e",
+        74600,
+        "55fa3ae9fd415bdae8a445fa62016bfbe0075a8188d942f05765bb72880130b1",
+    ),
+    "tests/conversation/coordinator_e2e_test.py": (
+        29692,
+        "7a65b802d76f1dc5c2b573550f5ae85d5e836befb7048810dac4a8acb4a43d10",
+        29676,
+        "b44c6e6532064497321a1b90aacec61184deb3539146fe8e4283d976fd1f691b",
+    ),
+    "tests/conversation/coordinator_failure_matrix_test.py": (
+        79485,
+        "c84b03d197a486df3ee79ab396c69de4cbc5037786e25054debdea71f81a3519",
+        79477,
+        "3e78b57e21cb97231b68fefc93965815e9dd1893f2485d17f6dc8b6db30f493f",
+    ),
+    "tests/conversation/domain_contract_test.py": (
+        162480,
+        "b20ece5d940d423c41e1b393295e52efa539718b173c2a2943a1db3c6592d26b",
+        162795,
+        "ce6b7a66ecf7ecb6e9a78c8368371defc9e8fb57f86913308f6df88da5014835",
+    ),
+    "tests/conversation/native_openai_provider_test.py": (
+        80444,
+        "81561b2e734ae8c3bcecac668ea8b7c97d503cc5b5bdf4d2515f9d0e6afcb199",
+        80388,
+        "69a534f3b6d8014c7d9c8b84799c1e6d418ec101f1dd8b4a65f47eda12b85c2b",
+    ),
+    "tests/conversation/native_openai_provider_validation_test.py": (
+        101654,
+        "7f76c1744a80bba0b208b17c80e84160e0f58fa3f16737d7fd2f79d448b2e81a",
+        101652,
+        "172681550b31f4461b36ad01742cedc75ccb9cf4c4da27ed93151829461ef9e0",
+    ),
+    "tests/conversation/security_e2e_test.py": (
+        107673,
+        "1670cd543f12eafd1709002f75400d18b79f0fd2cca79bf3aab1d05c724e2a84",
+        107697,
+        "b412af42eee3f9245914898cf72353ff94acc69babc66b5030922db69b91f568",
+    ),
+    "tests/model/nlp/vendor_openai_conversation_phase0_test.py": (
+        104684,
+        "d9167e4f3f3af6e1e3121fbebdb65d79bd32845b1cd8182bdf6be0a28eacfe4e",
+        105212,
+        "bb7f636397645dee178ecccf1257c2f302de14141621f9b2aacfa7e04304455a",
+    ),
+    "tests/server/responses_phase7_contract_test.py": (
+        122607,
+        "8771d3479b8376795d04ed97fd7d62429be2c9553d36cd8578d5ab1732a3363b",
+        122583,
+        "b852c5605f89e0e0aa21538a75e69d2a65f5044b57762709dd8b73f209f334c2",
+    ),
+}
+_BLACK_PROVIDER_EVIDENCE_NODES = (
+    "tests/conversation/domain_contract_test.py::test_public_core_sources_have_no_dynamic_or_synchronous_escape_hatch",
+    "tests/model/nlp/vendor_openai_conversation_phase0_test.py::test_no_production_conversation_dispatch_or_advertisement",
+    "tests/model/nlp/vendor_openai_conversation_phase0_test.py::test_provider_transport_policy_rejects_data_flow_bypasses",
+)
 _PHASE15_PROVIDER_TRANSITION_PATH = (
     "tests/fixtures/conversation/provider_transition.phase15.json"
 )
@@ -2404,6 +2597,11 @@ def verify_gate_source_isolation(
             if (root / _TRIGGER_EXECUTION_PROVIDER_TRANSITION_PATH).is_file()
             else {}
         ),
+        (
+            _black_provider_transitions(root)
+            if (root / _BLACK_PROVIDER_TRANSITION_PATH).is_file()
+            else {}
+        ),
     )
     transition_chains: dict[
         str,
@@ -3323,6 +3521,11 @@ def _validate_phase0_provider_byte_anchors(root: Path) -> None:
         (
             _trigger_execution_provider_transitions(root)
             if (root / _TRIGGER_EXECUTION_PROVIDER_TRANSITION_PATH).is_file()
+            else {}
+        ),
+        (
+            _black_provider_transitions(root)
+            if (root / _BLACK_PROVIDER_TRANSITION_PATH).is_file()
             else {}
         ),
     )
@@ -4805,6 +5008,22 @@ def _a2a_provider_transitions(
         change="a2a_authentication",
         reviewer="a2a-authentication-review",
         label="A2A authentication provider transition",
+    )
+
+
+def _black_provider_transitions(
+    root: Path,
+) -> dict[str, tuple[int, str, int, str]]:
+    """Verify the Black 26.10.1 formatting transition."""
+    return _reviewed_source_transition(
+        root,
+        path=_BLACK_PROVIDER_TRANSITION_PATH,
+        expected_digest=_BLACK_PROVIDER_TRANSITION_CANONICAL_SHA256,
+        byte_transitions=_BLACK_PROVIDER_BYTE_TRANSITIONS,
+        evidence_nodes=_BLACK_PROVIDER_EVIDENCE_NODES,
+        change="black_26_10",
+        reviewer="Codex formatting review",
+        label="Black formatting provider transition",
     )
 
 

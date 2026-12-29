@@ -241,7 +241,7 @@ _PROCESS_IO_SECONDS = 2.0
 _PROCESS_REAP_SECONDS = 2.0
 _PROCESS_STARTUP_IO_SECONDS = 10.0
 _PINNED_WORKER_SOURCE_DIGEST = (
-    "e870c79a290f7e0c314198fc3ff2d48c73d50d14a371406764fb1c90b5b238af"
+    "2058e4c8b20d770d5e597ffb5e9b613bc524165a46b71b9164e2a61559e0dd29"
 )
 
 
@@ -321,8 +321,11 @@ class _ImplementationBundle:
                 ignore=lambda _path, names: {
                     name
                     for name in names
-                    if name
-                    in {"__pycache__", "local_commit.py", "sandbox_commit.py"}
+                    if name in {
+                        "__pycache__",
+                        "local_commit.py",
+                        "sandbox_commit.py",
+                    }
                     or name.endswith(".pyc")
                 },
             )
@@ -550,8 +553,10 @@ class SandboxRuntimeProfile:
         """Reject a profile that is not the selected Seatbelt context."""
         plan = self.execution_plan
         if (
-            plan.settings.backend
-            not in {SandboxBackend.SEATBELT, SandboxBackend.BUBBLEWRAP}
+            plan.settings.backend not in {
+                SandboxBackend.SEATBELT,
+                SandboxBackend.BUBBLEWRAP,
+            }
             or not self.workspace_view_root.startswith("/")
             or not self.private_view_root.startswith("/")
             or not self._workspace_host_root.is_absolute()
@@ -564,11 +569,11 @@ class SandboxRuntimeProfile:
             or not self.context_lifetime_id
             or not self.implementation_id
             or self.protocol_version != _PROTOCOL_VERSION
-            or self.identity.protocol_id
-            != sandbox_protocol_id(self.protocol_version)
+            or self.identity.protocol_id != sandbox_protocol_id(
+                self.protocol_version
+            )
             or self.identity.implementation_id != self.implementation_id
-            or self._mount_map
-            != (
+            or self._mount_map != (
                 (self.workspace_view_root, str(self._workspace_host_root)),
                 (self.private_view_root, str(self._private_namespace)),
             )
@@ -638,8 +643,10 @@ class SandboxPatchRuntimeSettings:
         if (
             type(plan) is not SandboxExecutionPlan
             or type(self.context) is not SandboxPatchRuntimeContext
-            or plan.settings.backend
-            not in {SandboxBackend.SEATBELT, SandboxBackend.BUBBLEWRAP}
+            or plan.settings.backend not in {
+                SandboxBackend.SEATBELT,
+                SandboxBackend.BUBBLEWRAP,
+            }
             or bool(plan.settings.profile.write_roots)
             or len(plan.settings.profile.scratch_roots) != 1
             or plan.request.cwd not in plan.settings.profile.read_roots

@@ -2317,8 +2317,7 @@ class OrchestratorCleanupOwnershipTest(IsolatedAsyncioTestCase):
                 [
                     item.kind
                     for item in items
-                    if item.kind
-                    in {
+                    if item.kind in {
                         StreamItemKind.STREAM_COMPLETED,
                         StreamItemKind.STREAM_CANCELLED,
                         StreamItemKind.STREAM_ERRORED,
@@ -2384,8 +2383,7 @@ class OrchestratorCleanupOwnershipTest(IsolatedAsyncioTestCase):
                 [
                     item.kind
                     for item in items
-                    if item.kind
-                    in {
+                    if item.kind in {
                         StreamItemKind.STREAM_COMPLETED,
                         StreamItemKind.STREAM_CANCELLED,
                         StreamItemKind.STREAM_ERRORED,

@@ -35,7 +35,7 @@
       "path": "src/avalan/agent/loader.py",
       "symbol": "OrchestratorLoader",
       "artifact_class": "loader",
-      "source_sha256": "30d5ee392f3099be8b88c1ab1e348db553dcdca3fc1f5bd3cd6bcab7be9cf3fa"
+      "source_sha256": "3946bd919e1aa23bc7763b26fa3538ebe896823d0815b9a72127587f4dda09fb"
     },
     {
       "id": "PATCH-SYM-006",
@@ -161,35 +161,35 @@
       "path": "src/avalan/patch/target.py",
       "symbol": "LocalInspectionTarget",
       "artifact_class": "patch_target",
-      "source_sha256": "5e4597bfa381c51023435557d8f6cc301d8d157ea8a626bb03329908b71979fe"
+      "source_sha256": "f3ca645a5374318d06f37695eb3472b9b3ad93f477f1d3625d540e327c235b9f"
     },
     {
       "id": "PATCH-SYM-024",
       "path": "src/avalan/patch/policy.py",
       "symbol": "PolicyAuthorizer",
       "artifact_class": "patch_policy",
-      "source_sha256": "cfc46e371ad608067befb0fb307a1e64905d056b62e169dbc52001471b54b22f"
+      "source_sha256": "bf108674f93108b283931c4e28bd09e38e1ce7c5752d4c88c02771c4b0352658"
     },
     {
       "id": "PATCH-SYM-025",
       "path": "src/avalan/patch/policy.py",
       "symbol": "seal_plan",
       "artifact_class": "patch_policy",
-      "source_sha256": "cfc46e371ad608067befb0fb307a1e64905d056b62e169dbc52001471b54b22f"
+      "source_sha256": "bf108674f93108b283931c4e28bd09e38e1ce7c5752d4c88c02771c4b0352658"
     },
     {
       "id": "PATCH-SYM-026",
       "path": "src/avalan/patch/policy.py",
       "symbol": "ApprovalService",
       "artifact_class": "patch_policy",
-      "source_sha256": "cfc46e371ad608067befb0fb307a1e64905d056b62e169dbc52001471b54b22f"
+      "source_sha256": "bf108674f93108b283931c4e28bd09e38e1ce7c5752d4c88c02771c4b0352658"
     },
     {
       "id": "PATCH-SYM-027",
       "path": "src/avalan/patch/coordinator.py",
       "symbol": "InMemoryPatchCoordinator",
       "artifact_class": "patch_coordinator",
-      "source_sha256": "1408e208563bd9db1c647975183b0e54a40144b045ad5476cb6406ce01275afb"
+      "source_sha256": "28274961b49b275ef53f2a1384a49504794163b04eb3a6dd3c60fb984531980a"
     },
     {
       "id": "PATCH-SYM-028",
@@ -203,14 +203,14 @@
       "path": "src/avalan/patch/durable_store.py",
       "symbol": "DurablePatchStore",
       "artifact_class": "patch_durable_store",
-      "source_sha256": "1644e0f326cb4161ee6a43fe1762959ca7823531c833a0c70db068ca0b6f1cea"
+      "source_sha256": "ced7c0493bbc25cd9c8057b208161e4e6282123926ff01e6515f930b6a260530"
     },
     {
       "id": "PATCH-SYM-030",
       "path": "src/avalan/patch/durable_coordinator.py",
       "symbol": "DurablePatchTestHost",
       "artifact_class": "patch_durable_host",
-      "source_sha256": "da0413a40629e10d647e4d8908334f396c398b77388acb27f50c39e506c3f29d"
+      "source_sha256": "5a68a408f2a8d7c290977c68c831b85937d4e26668c86fb7daa742f1809b43a7"
     },
     {
       "id": "PATCH-SYM-031",
@@ -259,14 +259,14 @@
       "path": "src/avalan/patch/toolset.py",
       "symbol": "PatchToolSet",
       "artifact_class": "patch_toolset",
-      "source_sha256": "3146569089c9cdfdd5a64fc516c37e9fdcac6f5e20010da9a0980ea14f671a54"
+      "source_sha256": "5a3ebc7afbebb867afbf58dff56e765ea1cd301b42e8ace6a20a24a8614bcc46"
     },
     {
       "id": "PATCH-SYM-038",
       "path": "src/avalan/patch/sandbox_commit.py",
       "symbol": "SandboxPatchRuntimeBinder",
       "artifact_class": "patch_sandbox_target",
-      "source_sha256": "3abb172c45d438d1f17abf75a1ee86d392b1add75e38c8d14e833eac2102baab"
+      "source_sha256": "03603df59d1b38a9cf1750f69a33e278abfe19ae3d28ccaae1e5ea0c1edec541"
     },
     {
       "id": "PATCH-SYM-039",
@@ -294,14 +294,14 @@
       "path": "src/avalan/server/patch.py",
       "symbol": "RemotePatchController",
       "artifact_class": "patch_test_server",
-      "source_sha256": "033c1de55f6b71123e13a8dc943b8d9743d1961db944957e99e25d07964c6c58"
+      "source_sha256": "d791955dcc76e1bd979d87f5d6ae17a5aa1670f18c57a159fa9b5b1734e21d79"
     },
     {
       "id": "PATCH-SYM-043",
       "path": "src/avalan/patch/protocols.py",
       "symbol": "PatchProtocols",
       "artifact_class": "patch_protocol_activation",
-      "source_sha256": "068fb13c44e23ea8681bf6ae020f9642ab77c5a8af1521039f4e324f6b9861b6"
+      "source_sha256": "2306f79b2958a48c542beb8308a5fa2e878ed87782b8fdf5d1102256aec0ebbb"
     },
     {
       "id": "PATCH-SYM-044",
@@ -322,7 +322,7 @@
       "path": "src/avalan/patch/durable_store.py",
       "symbol": "DurableCoordinationAdmission",
       "artifact_class": "patch_durable_coordination",
-      "source_sha256": "1644e0f326cb4161ee6a43fe1762959ca7823531c833a0c70db068ca0b6f1cea"
+      "source_sha256": "ced7c0493bbc25cd9c8057b208161e4e6282123926ff01e6515f930b6a260530"
     },
     {
       "id": "PATCH-SYM-047",
@@ -343,28 +343,28 @@
       "path": "src/avalan/patch/activation.py",
       "symbol": "PatchActivationRegistry",
       "artifact_class": "patch_activation_manifest",
-      "source_sha256": "ce30573cb2e7e8cb228ad2c72b06bd151ae67f43c9f1bb0ab31a9ae3669ed117"
+      "source_sha256": "1822b1197949e8f2a4debaeab846caed28544180ace4d4b7878ca694005946e0"
     },
     {
       "id": "PATCH-SYM-050",
       "path": "src/avalan/patch/activation.py",
       "symbol": "PatchActivationLimits",
       "artifact_class": "patch_activation_limits",
-      "source_sha256": "ce30573cb2e7e8cb228ad2c72b06bd151ae67f43c9f1bb0ab31a9ae3669ed117"
+      "source_sha256": "1822b1197949e8f2a4debaeab846caed28544180ace4d4b7878ca694005946e0"
     },
     {
       "id": "PATCH-SYM-051",
       "path": "src/avalan/patch/activation.py",
       "symbol": "PatchActivationRuntimeFactory",
       "artifact_class": "patch_runtime_activation_factory",
-      "source_sha256": "ce30573cb2e7e8cb228ad2c72b06bd151ae67f43c9f1bb0ab31a9ae3669ed117"
+      "source_sha256": "1822b1197949e8f2a4debaeab846caed28544180ace4d4b7878ca694005946e0"
     },
     {
       "id": "PATCH-SYM-052",
       "path": "src/avalan/patch/activation.py",
       "symbol": "build_patch_runtime_activation_factory",
       "artifact_class": "patch_runtime_activation_factory",
-      "source_sha256": "ce30573cb2e7e8cb228ad2c72b06bd151ae67f43c9f1bb0ab31a9ae3669ed117"
+      "source_sha256": "1822b1197949e8f2a4debaeab846caed28544180ace4d4b7878ca694005946e0"
     },
     {
       "id": "PATCH-SYM-053",
@@ -392,7 +392,7 @@
       "path": "src/avalan/model/nlp/text/vendor/openai.py",
       "symbol": "OpenAIClient._inline_compaction_threshold",
       "artifact_class": "openai_inline_compaction",
-      "source_sha256": "be67c3a6c2cfbe6efc3d7dc5e44191f62d521903fc8c2f64775ae1b11c70af8f"
+      "source_sha256": "5c0d3808f9a5609f632c50f410628143ad0dcf808dc0ef581a3c8fd6bc02d53a"
     },
     {
       "id": "PATCH-SYM-057",
@@ -402,5 +402,5 @@
       "source_sha256": "ee1e0ec7aa67e8bbcaf36d1545947a1846368a7660b7d6fdfb2f465701b9e420"
     }
   ],
-  "inventory_sha256": "e4f018679c8643e267c5b3496ddeab6084347687bf83d892107817fd00c13bc9"
+  "inventory_sha256": "fd1856c4197446dff8dca22e2011de45d1055a3aa9b2fb1c3dc1bb9403a38ff6"
 }

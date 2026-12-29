@@ -2888,7 +2888,7 @@ def test_malformed_provider_results_fail_content_free(mutation: str) -> None:
     elif mutation == "huge-opaque":
         cast(list[dict[str, object]], payload["output"])[0][
             "encrypted_content"
-        ] = ("x" * 1_048_577)
+        ] = "x" * 1_048_577
     elif mutation == "missing-fields":
         cast(list[dict[str, object]], payload["output"])[1].pop("content")
     elif mutation == "bad-phase":

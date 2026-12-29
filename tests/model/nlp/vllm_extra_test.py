@@ -94,8 +94,7 @@ class VllmStreamTestCase(IsolatedAsyncioTestCase):
         )
         self.assertFalse(
             any(
-                item.kind
-                in {
+                item.kind in {
                     StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                     StreamItemKind.TOOL_CALL_READY,
                     StreamItemKind.TOOL_CALL_DONE,

@@ -294,8 +294,10 @@ def _result(plan: SealedPlan, status: PatchStatus) -> PatchResult:
     mutation = states.get(status, MutationState.NOT_COMMITTED)
     occurrence = (
         RequestedEffectOccurrence.TRUE
-        if mutation
-        in {MutationState.COMMITTED, MutationState.PARTIALLY_COMMITTED}
+        if mutation in {
+            MutationState.COMMITTED,
+            MutationState.PARTIALLY_COMMITTED,
+        }
         else (
             RequestedEffectOccurrence.UNKNOWN
             if mutation is MutationState.INDETERMINATE
@@ -355,8 +357,10 @@ def _truth(
     """Return one internally consistent terminal truth for matrix evidence."""
     occurrence = (
         RequestedEffectOccurrence.TRUE
-        if mutation
-        in {MutationState.COMMITTED, MutationState.PARTIALLY_COMMITTED}
+        if mutation in {
+            MutationState.COMMITTED,
+            MutationState.PARTIALLY_COMMITTED,
+        }
         else (
             RequestedEffectOccurrence.UNKNOWN
             if mutation is MutationState.INDETERMINATE

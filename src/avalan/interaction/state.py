@@ -140,8 +140,10 @@ class InputTransitionApplied(_InputTransitionResultBase):
                 and self.request.state is RequestState.PENDING
             ) or (
                 self.previous.state is RequestState.PENDING
-                and self.request.state
-                not in {RequestState.CREATED, RequestState.PENDING}
+                and self.request.state not in {
+                    RequestState.CREATED,
+                    RequestState.PENDING,
+                }
             )
             if not legal_state_change:
                 raise InputValidationError(
@@ -368,8 +370,7 @@ def project_resolution_to_model(
     if (
         not containing_run_exists
         or containing_run_cancelled
-        or resolution.status
-        in {
+        or resolution.status in {
             ResolutionStatus.EXPIRED,
             ResolutionStatus.SUPERSEDED,
         }

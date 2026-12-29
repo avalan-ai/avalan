@@ -3262,8 +3262,7 @@ def _queued_input_payload_required(
 ) -> bool:
     return (
         run.request.input_summary is not None
-        and definition.input.type
-        not in {
+        and definition.input.type not in {
             TaskInputType.FILE,
             TaskInputType.FILE_ARRAY,
         }

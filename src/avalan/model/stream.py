@@ -555,8 +555,9 @@ def inline_compaction_lifecycle_payload(
     ), "inline compaction lifecycle items must not carry provider payloads"
     if provider_event_type is not None:
         assert (
-            provider_event_type
-            in _INLINE_COMPACTION_PROVIDER_EVENT_TYPES[kind]
+            provider_event_type in _INLINE_COMPACTION_PROVIDER_EVENT_TYPES[
+                kind
+            ]
         ), "inline compaction lifecycle event type is invalid"
     assert (
         type(data) is dict

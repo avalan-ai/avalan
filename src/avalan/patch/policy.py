@@ -293,8 +293,7 @@ class CapabilityMode:
         ):
             raise PolicyError(PolicyErrorCode.DENIED)
         if (
-            self.value
-            in {
+            self.value in {
                 Capability.READ_FOR_MUTATION,
                 Capability.OBSERVE_MUTATION_PRECONDITIONS,
             }
@@ -755,8 +754,7 @@ def seal_plan(
                     binding.final.effects,
                     key=lambda value: value.value,
                 )
-                if item
-                in {
+                if item in {
                     Capability.DELETE,
                     Capability.MOVE,
                     Capability.UPDATE_EXECUTABLE,
@@ -801,8 +799,7 @@ def _validate_sealed_plan(plan: SealedPlan) -> None:
             plan.binding.final.effects,
             key=lambda item: item.value,
         )
-        if item
-        in {
+        if item in {
             Capability.DELETE,
             Capability.MOVE,
             Capability.UPDATE_EXECUTABLE,
@@ -975,8 +972,7 @@ class PolicyAuthorizer:
                 raise PolicyError(PolicyErrorCode.DENIED)
             if (
                 preinspection
-                and value
-                in {
+                and value in {
                     Capability.READ_FOR_MUTATION,
                     Capability.OBSERVE_MUTATION_PRECONDITIONS,
                 }
@@ -1265,8 +1261,7 @@ class ApprovalService:
             and item.reviewer_role == request.requirements.reviewer_role
         )
         if any(
-            item.state
-            in {
+            item.state in {
                 ApprovalDecisionState.DENIED,
                 ApprovalDecisionState.CANCELLED,
             }

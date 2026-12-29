@@ -4808,8 +4808,7 @@ class TaskWorkerTest(IsolatedAsyncioTestCase):
                 self.assertEqual(running.cancelling(), 0)
                 self.assertEqual(
                     result.shutdown_requested,
-                    terminal_state
-                    in {
+                    terminal_state in {
                         DurableContinuationResumeState.RELEASED,
                         DurableContinuationResumeState.AMBIGUOUS,
                     },
@@ -6160,8 +6159,7 @@ class TaskWorkerTest(IsolatedAsyncioTestCase):
         claim_lease = FakeDurableContinuationClaimLease(
             expires_at=deadline,
             noop_after_expiry=lambda: (
-                admission.state
-                in {
+                admission.state in {
                     DurableContinuationResumeState.DISPATCHING,
                     DurableContinuationResumeState.DISPATCHED,
                 }

@@ -868,8 +868,7 @@ class PatchActivationRegistry:
         if (
             type(key) is not PatchActivationProfileKey
             or type(durable) is not PatchActivationDurableOperation
-            or state
-            not in {
+            or state not in {
                 PatchActivationOperationState.PARTIAL,
                 PatchActivationOperationState.SETTLEMENT_PENDING,
             }
@@ -1046,8 +1045,7 @@ def validates_patch_activation_runtime(
     if record is None or runtime.record != record:
         return False
     return (
-        runtime.registry
-        is _registry_for_store(
+        runtime.registry is _registry_for_store(
             record._store,
             factory._manifest,
             factory._verifier,

@@ -281,8 +281,7 @@ class MemoryManager:
         key = message.idempotency_key
         return (
             key is not None
-            and component
-            in self._message_component_acks.get(
+            and component in self._message_component_acks.get(
                 key,
                 set(),
             )

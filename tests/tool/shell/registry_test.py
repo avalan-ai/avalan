@@ -177,8 +177,11 @@ class ShellRegistryTest(TestCase):
                 self.assertTrue(command.public)
                 expected_executable = (
                     "python3"
-                    if command.logical_id
-                    in {"reportlab", "pdfplumber", "pypdf"}
+                    if command.logical_id in {
+                        "reportlab",
+                        "pdfplumber",
+                        "pypdf",
+                    }
                     else command.logical_id
                 )
                 self.assertEqual(command.executable_name, expected_executable)

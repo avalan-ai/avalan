@@ -3016,8 +3016,7 @@ def _snapshot_for_binding(
 ) -> PatchCapabilitySnapshot:
     """Intersect frozen target and policy authority without target I/O."""
     if (
-        binding.scope.context_kind
-        not in {
+        binding.scope.context_kind not in {
             ContextKind.LOCAL,
             ContextKind.SANDBOX,
             ContextKind.CONTAINER,

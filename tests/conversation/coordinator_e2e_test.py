@@ -530,8 +530,7 @@ async def test_mixed_stored_and_stateless_lanes_remain_separate(
                     state=conversation.CapabilityEvidenceState.INCAPABLE,
                     evidence_ids=(),
                 )
-                if evidence.capability
-                is (
+                if evidence.capability is (
                     conversation.ConversationCapability.STATELESS_ENCRYPTED_REASONING_REPLAY
                 )
                 else evidence

@@ -2159,8 +2159,7 @@ async def _local_non_stream_orchestrator_round_trip(
             == generated_text
         )
         assert not any(
-            item.kind
-            in {
+            item.kind in {
                 StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                 StreamItemKind.TOOL_CALL_READY,
                 StreamItemKind.TOOL_CALL_DONE,

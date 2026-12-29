@@ -1313,8 +1313,7 @@ class OrchestratorResponseIterationTestCase(IsolatedAsyncioTestCase):
                 lifecycle = [
                     projection
                     for projection in projections
-                    if projection.kind
-                    in {
+                    if projection.kind in {
                         StreamItemKind.INLINE_COMPACTION_STARTED,
                         StreamItemKind.INLINE_COMPACTION_COMMITTED,
                         StreamItemKind.INLINE_COMPACTION_ROLLED_BACK,
@@ -2912,8 +2911,7 @@ class OrchestratorResponseCanonicalLifecycleTestCase(IsolatedAsyncioTestCase):
             [
                 item.correlation.model_continuation_id
                 for item in canonical_items
-                if item.kind
-                in {
+                if item.kind in {
                     StreamItemKind.MODEL_CONTINUATION_STARTED,
                     StreamItemKind.MODEL_CONTINUATION_COMPLETED,
                 }
@@ -2993,8 +2991,7 @@ class OrchestratorResponseCanonicalLifecycleTestCase(IsolatedAsyncioTestCase):
         continuation_items = [
             item
             for item in canonical_items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.MODEL_CONTINUATION_STARTED,
                 StreamItemKind.MODEL_CONTINUATION_COMPLETED,
                 StreamItemKind.MODEL_CONTINUATION_ERROR,
@@ -3541,8 +3538,7 @@ class OrchestratorResponseCanonicalLifecycleTestCase(IsolatedAsyncioTestCase):
             item
             for item in response.canonical_items
             if item.correlation.tool_call_id == "call1"
-            and item.kind
-            in {
+            and item.kind in {
                 StreamItemKind.TOOL_EXECUTION_COMPLETED,
                 StreamItemKind.TOOL_EXECUTION_ERROR,
                 StreamItemKind.TOOL_EXECUTION_CANCELLED,
@@ -3852,8 +3848,7 @@ class OrchestratorResponseCanonicalLifecycleTestCase(IsolatedAsyncioTestCase):
         tool_call_items = [
             item
             for item in canonical_items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                 StreamItemKind.TOOL_CALL_READY,
                 StreamItemKind.TOOL_CALL_DONE,
@@ -5753,8 +5748,7 @@ class OrchestratorResponseCanonicalLifecycleTestCase(IsolatedAsyncioTestCase):
         terminal_kinds = [
             item.kind
             for item in canonical_items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.MODEL_CONTINUATION_ERROR,
                 StreamItemKind.STREAM_ERRORED,
                 StreamItemKind.STREAM_CLOSED,
@@ -5827,8 +5821,7 @@ class OrchestratorResponseCanonicalLifecycleTestCase(IsolatedAsyncioTestCase):
         terminal_kinds = [
             item.kind
             for item in canonical_items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.MODEL_CONTINUATION_CANCELLED,
                 StreamItemKind.STREAM_CANCELLED,
                 StreamItemKind.STREAM_CLOSED,
@@ -5900,8 +5893,7 @@ class OrchestratorResponseCanonicalLifecycleTestCase(IsolatedAsyncioTestCase):
         terminal_kinds = [
             item.kind
             for item in canonical_items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.MODEL_CONTINUATION_CANCELLED,
                 StreamItemKind.STREAM_CANCELLED,
                 StreamItemKind.STREAM_CLOSED,
@@ -6179,8 +6171,7 @@ class OrchestratorResponseCanonicalLifecycleTestCase(IsolatedAsyncioTestCase):
         terminal_kinds = [
             item.kind
             for item in canonical_items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.TOOL_EXECUTION_COMPLETED,
                 StreamItemKind.TOOL_EXECUTION_CANCELLED,
                 StreamItemKind.TOOL_EXECUTION_ERROR,
@@ -7242,8 +7233,7 @@ class OrchestratorResponseCanonicalLifecycleTestCase(IsolatedAsyncioTestCase):
         terminal_items = [
             item
             for item in canonical_items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.TOOL_EXECUTION_COMPLETED,
                 StreamItemKind.TOOL_EXECUTION_ERROR,
                 StreamItemKind.TOOL_EXECUTION_CANCELLED,
@@ -7326,8 +7316,7 @@ class OrchestratorResponseCanonicalLifecycleTestCase(IsolatedAsyncioTestCase):
         terminal_items = [
             item
             for item in canonical_items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.TOOL_EXECUTION_ERROR,
                 StreamItemKind.TOOL_EXECUTION_CANCELLED,
             }
@@ -7427,8 +7416,7 @@ class OrchestratorResponseCanonicalLifecycleTestCase(IsolatedAsyncioTestCase):
         terminal_items = [
             item
             for item in canonical_items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.TOOL_EXECUTION_COMPLETED,
                 StreamItemKind.TOOL_EXECUTION_ERROR,
                 StreamItemKind.TOOL_EXECUTION_CANCELLED,
@@ -8229,8 +8217,7 @@ class OrchestratorResponseCanonicalLifecycleTestCase(IsolatedAsyncioTestCase):
         )
         self.assertFalse(
             any(
-                item.kind
-                in {
+                item.kind in {
                     StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                     StreamItemKind.TOOL_CALL_READY,
                     StreamItemKind.TOOL_CALL_DONE,
@@ -8370,8 +8357,7 @@ class OrchestratorResponseCanonicalLifecycleTestCase(IsolatedAsyncioTestCase):
             )
             execution_seen_at_confirmation.append(
                 any(
-                    item.kind
-                    in {
+                    item.kind in {
                         StreamItemKind.TOOL_EXECUTION_STARTED,
                         StreamItemKind.TOOL_EXECUTION_COMPLETED,
                         StreamItemKind.TOOL_EXECUTION_ERROR,
@@ -8421,8 +8407,7 @@ class OrchestratorResponseCanonicalLifecycleTestCase(IsolatedAsyncioTestCase):
             [
                 (item.correlation.tool_call_id, item.kind)
                 for item in response.canonical_items
-                if item.kind
-                in {
+                if item.kind in {
                     StreamItemKind.TOOL_EXECUTION_STARTED,
                     StreamItemKind.TOOL_EXECUTION_ERROR,
                     StreamItemKind.TOOL_EXECUTION_CANCELLED,
@@ -8554,8 +8539,7 @@ class OrchestratorResponseCanonicalLifecycleTestCase(IsolatedAsyncioTestCase):
                     )
                     execution_seen_at_confirmation.append(
                         any(
-                            item.kind
-                            in {
+                            item.kind in {
                                 StreamItemKind.TOOL_EXECUTION_STARTED,
                                 StreamItemKind.TOOL_EXECUTION_COMPLETED,
                                 StreamItemKind.TOOL_EXECUTION_ERROR,
@@ -8673,8 +8657,7 @@ class OrchestratorResponseCanonicalLifecycleTestCase(IsolatedAsyncioTestCase):
                     item.data.get("code") if item.data else None,
                 )
                 for item in canonical_items
-                if item.kind
-                in (
+                if item.kind in (
                     StreamItemKind.TOOL_EXECUTION_CANCELLED,
                     StreamItemKind.TOOL_EXECUTION_ERROR,
                 )
@@ -8782,8 +8765,7 @@ class OrchestratorResponseCanonicalLifecycleTestCase(IsolatedAsyncioTestCase):
                     item.data.get("code") if item.data else None,
                 )
                 for item in canonical_items
-                if item.kind
-                in (
+                if item.kind in (
                     StreamItemKind.TOOL_EXECUTION_CANCELLED,
                     StreamItemKind.TOOL_EXECUTION_ERROR,
                 )
@@ -9547,8 +9529,7 @@ class OrchestratorResponseMethodsTestCase(IsolatedAsyncioTestCase):
         tool_items = [
             item
             for item in canonical_items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                 StreamItemKind.TOOL_CALL_READY,
                 StreamItemKind.TOOL_CALL_DONE,
@@ -11434,8 +11415,7 @@ class OrchestratorResponseToStrTestCase(IsolatedAsyncioTestCase):
         terminal_kinds = [
             item.kind
             for item in canonical_items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.MODEL_CONTINUATION_ERROR,
                 StreamItemKind.STREAM_ERRORED,
                 StreamItemKind.STREAM_CLOSED,
@@ -11501,8 +11481,7 @@ class OrchestratorResponseToStrTestCase(IsolatedAsyncioTestCase):
         terminal_kinds = [
             item.kind
             for item in canonical_items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.MODEL_CONTINUATION_CANCELLED,
                 StreamItemKind.STREAM_CANCELLED,
                 StreamItemKind.STREAM_CLOSED,
@@ -11567,8 +11546,7 @@ class OrchestratorResponseToStrTestCase(IsolatedAsyncioTestCase):
         terminal_kinds = [
             item.kind
             for item in canonical_items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.MODEL_CONTINUATION_CANCELLED,
                 StreamItemKind.STREAM_CANCELLED,
                 StreamItemKind.STREAM_CLOSED,

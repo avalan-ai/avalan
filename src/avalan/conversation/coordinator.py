@@ -438,8 +438,7 @@ class CompactionFailureRecord:
 
     def __post_init__(self) -> None:
         if (
-            self.operation
-            not in {
+            self.operation not in {
                 CompactionOperation.INLINE,
                 CompactionOperation.STANDALONE,
             }
@@ -1942,8 +1941,7 @@ class RunScopedConversationCoordinator:
         roots = tuple(
             entry
             for entry in topology.entries
-            if entry.owner_kind
-            in {
+            if entry.owner_kind in {
                 ProviderLaneOwnerKind.DIRECT_MODEL,
                 ProviderLaneOwnerKind.PARENT_AGENT,
             }
@@ -4240,8 +4238,7 @@ class RunScopedConversationCoordinator:
         safe = (
             corroborated
             and resolution is not None
-            and resolution.disposition
-            in {
+            and resolution.disposition in {
                 IdempotencySettlementDisposition.SETTLED,
                 IdempotencySettlementDisposition.LEASED,
             }

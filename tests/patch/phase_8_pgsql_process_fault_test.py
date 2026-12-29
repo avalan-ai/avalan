@@ -599,8 +599,7 @@ async def _recover_after_kill(
         }
         initial_effects = (
             0
-            if barrier
-            in {
+            if barrier in {
                 "reservation_commit",
                 "plan_commit",
                 "private_preparation",

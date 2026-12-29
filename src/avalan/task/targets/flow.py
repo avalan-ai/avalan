@@ -1498,8 +1498,10 @@ def _validate_file_conversion_mime(
     input_mime_types = {
         input_definition.name: frozenset(input_definition.mime_types)
         for input_definition in definition.inputs
-        if input_definition.type
-        in {FlowInputType.FILE, FlowInputType.FILE_ARRAY}
+        if input_definition.type in {
+            FlowInputType.FILE,
+            FlowInputType.FILE_ARRAY,
+        }
     }
     for mapping in node.mappings:
         if mapping.target != "files":

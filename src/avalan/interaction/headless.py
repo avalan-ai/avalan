@@ -311,10 +311,12 @@ class DurableHandoffInputPolicy(_CancellationAwarePolicy):
             or conversation_unit.checkpoint_id != reference.checkpoint_id
             or conversation_unit.execution_segment_id
             != reference.execution_segment_id
-            or conversation_unit.continuation_id
-            != str(suspension.continuation.continuation_id)
-            or conversation_unit.continuation_state_revision
-            != int(suspension.continuation.state_revision)
+            or conversation_unit.continuation_id != str(
+                suspension.continuation.continuation_id
+            )
+            or conversation_unit.continuation_state_revision != int(
+                suspension.continuation.state_revision
+            )
         ):
             raise InputValidationError(
                 InputErrorCode.CORRELATION_MISMATCH,

@@ -1252,8 +1252,7 @@ def test_request_enforces_lifecycle_and_aggregate_invariants() -> None:
         InputRequest(
             **cast(
                 dict[str, object],
-                base
-                | {
+                base | {
                     "questions": (
                         MultilineTextQuestion(
                             question_id=QuestionId("huge"),

@@ -698,8 +698,7 @@ async def test_commit_failure_preserves_parent_and_withholds_mapping(
     tuple(
         item
         for item in conversation.CoordinatorAwaitBoundary
-        if item
-        not in {
+        if item not in {
             conversation.CoordinatorAwaitBoundary.RETRY_WAIT,
             conversation.CoordinatorAwaitBoundary.ROLLBACK,
             conversation.CoordinatorAwaitBoundary.CLOSE,

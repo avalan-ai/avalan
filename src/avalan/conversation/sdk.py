@@ -230,8 +230,7 @@ class DirectConversationRuntime:
         ):
             raise ConversationValidationError()
         if (
-            self.lane.provider_family
-            not in {
+            self.lane.provider_family not in {
                 ProviderFamily.SYNTHETIC,
                 ProviderFamily.OPENAI,
                 ProviderFamily.AZURE_OPENAI,

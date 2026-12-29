@@ -254,8 +254,10 @@ class NativeOpenAIStoredProfile:
         binding = self.binding
         if (
             binding.adapter_type != _STORED_ADAPTER_TYPE
-            or binding.provider_family
-            not in {ProviderFamily.OPENAI, ProviderFamily.AZURE_OPENAI}
+            or binding.provider_family not in {
+                ProviderFamily.OPENAI,
+                ProviderFamily.AZURE_OPENAI,
+            }
             or binding.sdk_revision != _SDK_REVISION
             or binding.continuation_codec_version
             != PROVIDER_ITEM_NORMALIZATION_VERSION

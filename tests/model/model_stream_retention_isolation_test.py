@@ -942,8 +942,9 @@ def test_large_unicode_reasoning_owner_work_and_storage_are_bounded() -> None:
         == delta_count - character_limit
     )
     assert (
-        accumulator.reasoning_truncation.dropped_utf8_bytes
-        == (delta_count - character_limit) * 4
+        accumulator.reasoning_truncation.dropped_utf8_bytes == (
+            delta_count - character_limit
+        ) * 4
     )
     assert accumulator.reasoning_truncation.dropped_segments == 0
     assert accumulator.reasoning_truncation.leading_segment_partial

@@ -393,8 +393,10 @@ class NativeOpenAIStatelessProfile:
         binding = self.binding
         if (
             binding.adapter_type != _ADAPTER_TYPE
-            or binding.provider_family
-            not in {ProviderFamily.OPENAI, ProviderFamily.AZURE_OPENAI}
+            or binding.provider_family not in {
+                ProviderFamily.OPENAI,
+                ProviderFamily.AZURE_OPENAI,
+            }
             or binding.sdk_revision != _SDK_REVISION
             or binding.continuation_codec_version
             != PROVIDER_ITEM_NORMALIZATION_VERSION
@@ -1625,9 +1627,7 @@ def _replay_item_to_input_item(
         rule
         for rule in PROVIDER_ITEM_SEMANTICS[kind]
         if rule.required_fields <= fields
-        and fields
-        <= rule.allowed_fields
-        | (
+        and fields <= rule.allowed_fields | (
             frozenset({"encrypted_content"})
             if rule.opaque_required
             else frozenset()

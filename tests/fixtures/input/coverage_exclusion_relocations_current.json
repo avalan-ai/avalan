@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "baseline_snapshot_sha256": "111cfc4a1b6b5c85a550d458aa6906d73360c7f939b0c9e01e4dcbaa3587041c",
-  "current_snapshot_sha256": "7f8052a38db55a373ee656627db766809fe22f0345ceebf468bb647f0f00329f",
+  "current_snapshot_sha256": "b21074b3b7fb3dfe400fd22189c33308060d7a6179176e04b6691146c873ac00",
   "directives": {
     "added": 12,
     "removed": 0,
@@ -11,11 +11,11 @@
   "report_lines": {
     "added": 1506,
     "removed": 340,
-    "sha256": "ef8744f92bd40e6b96f85afbb6bf47709227b52dc9098a165501c4411fff08ee"
+    "sha256": "36fd78f49dff05fa630027fd2873fa7dcf9710f300a8091dc29d86e44deee26a"
   },
   "review": {
-    "reviewed_by": "A2A authentication exclusion audit",
-    "rationale": "The CLI bearer option moves the existing main entry point directive. Imports move the server TYPE_CHECKING block. No directives or parser exclusions were added or removed."
+    "reviewed_by": "Black 26.10.1 formatting audit",
+    "rationale": "Black moved existing lines. The ordered set of coverage directives and their text is unchanged."
   },
-  "ledger_sha256": "be9c4a9b1db3915e1fc4f15b50dcb4119950049b62f2ec88a7e863e2a4cde899"
+  "ledger_sha256": "b79bd512d357a68008112dc53af1b667ea642bc6d2b4cadf7d16bd7c3892955a"
 }
