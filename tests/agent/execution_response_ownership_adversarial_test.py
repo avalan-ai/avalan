@@ -1529,6 +1529,9 @@ class ResponseOwnershipAdversarialTest(IsolatedAsyncioTestCase):
         self,
     ) -> None:
         harness = _Harness()
+        # Allow for CI scheduling delays during recovery. The settlement
+        # timeout test exercises budget expiry separately.
+        harness.agent._PROVIDER_CLEANUP_TIMEOUT_SECONDS = 5.0
         response = _ImmediateCleanupResponse()
         execution = await _new_execution()
         primary = RuntimeError("engine event failed")
