@@ -12,6 +12,8 @@ from unittest import IsolatedAsyncioTestCase
 from unittest.mock import AsyncMock, MagicMock, patch
 from uuid import uuid4
 
+from cleanup_clock import CleanupTestCase
+
 from avalan.agent import AgentOperation, EngineEnvironment, Specification
 from avalan.agent import engine as engine_module
 from avalan.agent.engine import EngineAgent
@@ -660,7 +662,7 @@ def _interaction_request(
     )
 
 
-class ResponseOwnershipAdversarialTest(IsolatedAsyncioTestCase):
+class ResponseOwnershipAdversarialTest(CleanupTestCase):
     """Pin exact response ownership, retry, and broker-scope behavior."""
 
     async def _assert_post_provider_exit_converges(
@@ -950,7 +952,6 @@ class ResponseOwnershipAdversarialTest(IsolatedAsyncioTestCase):
         self,
     ) -> None:
         harness = _Harness()
-        harness.agent._PROVIDER_CLEANUP_TIMEOUT_SECONDS = 0.01
         response = _NeverReturningCancelResponse()
         execution = await _new_execution()
         primary = RuntimeError("engine callback failed")
@@ -969,11 +970,11 @@ class ResponseOwnershipAdversarialTest(IsolatedAsyncioTestCase):
 
         try:
             with self.assertRaises(RuntimeError) as raised:
-                await wait_for(fail_boundary(), timeout=0.2)
+                await wait_for(fail_boundary(), timeout=1)
 
             self.assertIs(raised.exception, primary)
-            await wait_for(response.cancel_started.wait(), timeout=0.1)
-            await wait_for(response.close_completed.wait(), timeout=0.1)
+            self.assertTrue(response.cancel_started.is_set())
+            self.assertTrue(response.close_completed.is_set())
             self.assertTrue(response.cleanup_complete)
             self.assertEqual(response.close_calls, 1)
             self.assertIs(execution.status, AgentExecutionStatus.ERRORED)
@@ -1004,10 +1005,21 @@ class ResponseOwnershipAdversarialTest(IsolatedAsyncioTestCase):
     async def test_engine_cleanup_drain_has_no_owner_head_of_line_blocking(
         self,
     ) -> None:
-        harness = _Harness()
-        harness.agent._PROVIDER_CLEANUP_TIMEOUT_SECONDS = 0.05
         slow_response = _NeverReturningCancelResponse()
         fast_response = _ImmediateCleanupResponse()
+        fast_released = Event()
+
+        class TrackingAgent(_Agent):
+            """Signal release after the real registry update."""
+
+            def _release_provider_cleanup(
+                self, owner: engine_module._EngineProviderCleanup
+            ) -> None:
+                super()._release_provider_cleanup(owner)
+                if owner.response is fast_response:
+                    fast_released.set()
+
+        harness = _Harness(agent_type=TrackingAgent)
         slow_execution = await _new_execution()
         fast_execution = await _new_execution()
         await slow_execution.fail()
@@ -1024,15 +1036,10 @@ class ResponseOwnershipAdversarialTest(IsolatedAsyncioTestCase):
         fast_owner.require_cleanup(cancelled=False)
         drain = create_task(harness.agent.drain_pending_provider_cleanups())
         try:
-            await wait_for(fast_response.closed.wait(), timeout=0.02)
-            for _ in range(10):
-                if (
-                    id(fast_response)
-                    not in harness.agent._pending_provider_cleanups
-                ):
-                    break
-                await sleep(0)
-
+            await wait_for(fast_released.wait(), timeout=1)
+            self.assertTrue(fast_response.closed.is_set())
+            self.assertTrue(slow_response.cancel_started.is_set())
+            self.assertFalse(slow_response.close_completed.is_set())
             self.assertNotIn(
                 id(fast_response),
                 harness.agent._pending_provider_cleanups,
@@ -1042,8 +1049,8 @@ class ResponseOwnershipAdversarialTest(IsolatedAsyncioTestCase):
                 harness.agent._pending_provider_cleanups,
             )
             self.assertFalse(drain.done())
-            await wait_for(slow_response.close_completed.wait(), timeout=0.1)
-            first_failures = await wait_for(drain, timeout=0.1)
+            first_failures = await wait_for(drain, timeout=1)
+            self.assertTrue(slow_response.close_completed.is_set())
             self.assertEqual(len(first_failures), 1)
             self.assertIsInstance(first_failures[0], TimeoutError)
             self.assertIs(
@@ -1151,7 +1158,6 @@ class ResponseOwnershipAdversarialTest(IsolatedAsyncioTestCase):
         self,
     ) -> None:
         harness = _Harness()
-        harness.agent._PROVIDER_CLEANUP_TIMEOUT_SECONDS = 0.01
         response = _NeverReturningCloseResponse()
         execution = await _new_execution()
         owner = harness.agent._retain_provider_cleanup(response, execution)
@@ -1228,7 +1234,6 @@ class ResponseOwnershipAdversarialTest(IsolatedAsyncioTestCase):
         self,
     ) -> None:
         harness = _Harness()
-        harness.agent._PROVIDER_CLEANUP_TIMEOUT_SECONDS = 0.01
         response = _ImmediateCleanupResponse()
         execution = await _new_execution()
         settlement_started = Event()
@@ -1253,7 +1258,7 @@ class ResponseOwnershipAdversarialTest(IsolatedAsyncioTestCase):
                 await harness.agent.drain_pending_provider_cleanups(execution)
             )
 
-            await settlement_started.wait()
+            self.assertTrue(settlement_started.is_set())
             self.assertEqual(len(first_failures), 1)
             self.assertIsInstance(first_failures[0], TimeoutError)
             self.assertIn(
@@ -1294,7 +1299,7 @@ class ResponseOwnershipAdversarialTest(IsolatedAsyncioTestCase):
         owner = engine_module._EngineProviderCleanup(
             response,
             None,
-            timeout_seconds=0.01,
+            timeout_seconds=EngineAgent._PROVIDER_CLEANUP_TIMEOUT_SECONDS,
         )
 
         self.assertEqual(await owner.converge(), ())
@@ -1309,7 +1314,7 @@ class ResponseOwnershipAdversarialTest(IsolatedAsyncioTestCase):
         owner = engine_module._EngineProviderCleanup(
             response,
             execution,
-            timeout_seconds=0.01,
+            timeout_seconds=EngineAgent._PROVIDER_CLEANUP_TIMEOUT_SECONDS,
         )
 
         cancel_task = create_task(sleep(0))
@@ -1529,9 +1534,6 @@ class ResponseOwnershipAdversarialTest(IsolatedAsyncioTestCase):
         self,
     ) -> None:
         harness = _Harness()
-        # Allow for CI scheduling delays during recovery. The settlement
-        # timeout test exercises budget expiry separately.
-        harness.agent._PROVIDER_CLEANUP_TIMEOUT_SECONDS = 5.0
         response = _ImmediateCleanupResponse()
         execution = await _new_execution()
         primary = RuntimeError("engine event failed")
