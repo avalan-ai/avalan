@@ -899,8 +899,7 @@ def response_operation_disposition(
     if public_id_state is not PublicResponseIdState.COMMITTED:
         return ResponseOperationDisposition.NOT_ADDRESSABLE
     if (
-        state
-        in {
+        state in {
             ResponseResourceState.TOMBSTONED,
             ResponseResourceState.DELETED,
             ResponseResourceState.EXPIRED,

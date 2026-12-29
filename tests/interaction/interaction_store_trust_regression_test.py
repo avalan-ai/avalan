@@ -488,8 +488,9 @@ def test_public_types_expose_no_self_sealing_factories() -> None:
     assert not hasattr(interaction_api, "_bind_task_input_classifications")
     assert not hasattr(interaction_api, "_new_task_input_classifier_binding")
     assert (
-        "proposed_resolution"
-        not in signature(TrustedDefaultResolutionRequest).parameters
+        "proposed_resolution" not in signature(
+            TrustedDefaultResolutionRequest
+        ).parameters
     )
 
     constructor = cast(

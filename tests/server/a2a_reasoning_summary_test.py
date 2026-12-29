@@ -408,9 +408,7 @@ async def test_reasoning_redaction_identity_latch_and_quarantine(
                 assert rejected_close["metadata"]["status"] == "incomplete"  # type: ignore[index]
                 assert rejected_close["metadata"]["truncation"][  # type: ignore[index]
                     "dropped_characters"
-                ] == len(
-                    pending
-                )
+                ] == len(pending)
             else:
                 assert projected == SKILL_CONTENT_REDACTION, label
                 assert "recovered" not in projected, label

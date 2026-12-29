@@ -1965,8 +1965,7 @@ class PhaseEvidence:
         if self.status is PhaseEvidenceStatus.COMPLETE:
             assert not any(
                 finding.disposition is ReviewerDisposition.OPEN
-                and finding.severity
-                in {
+                and finding.severity in {
                     ReviewerSeverity.P0,
                     ReviewerSeverity.P1,
                     ReviewerSeverity.P2,

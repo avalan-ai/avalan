@@ -419,8 +419,7 @@ class _AttachedInteractionLineage:
             and self._principal == claim.principal
             and claim.branch_id in self._parents
             and claim.members == self._descendants(claim.branch_id)
-            and claim.parent_edges
-            == frozenset(
+            and claim.parent_edges == frozenset(
                 (member, parent)
                 for member in claim.members
                 if (parent := self._parents[member]) is not None
@@ -1789,8 +1788,7 @@ class ResolveInteractionCommand:
                 "external resolution cannot claim trusted provenance",
             )
         if isinstance(self.proposed_resolution, AnsweredResolution) and any(
-            answer.provenance
-            in {
+            answer.provenance in {
                 AnswerProvenance.TRUSTED_DEFAULT,
                 AnswerProvenance.POLICY,
             }
@@ -5282,8 +5280,7 @@ def _reduce_interaction_presentation(
     if (
         previous.request.state is not RequestState.PENDING
         or previous.request.resolution is not None
-        or previous.presentation
-        not in {
+        or previous.presentation not in {
             InteractionPresentationState.QUEUED,
             InteractionPresentationState.PRESENTED,
         }
@@ -7361,8 +7358,7 @@ def _is_candidate_resolution_record(record: InteractionRecord) -> bool:
                 and record.resolved_by is _TRUSTED_POLICY_RESOLVER
             )
             or (
-                resolution.provenance
-                not in {
+                resolution.provenance not in {
                     AnswerProvenance.POLICY,
                     AnswerProvenance.TRUSTED_DEFAULT,
                 }
@@ -7464,8 +7460,7 @@ def _validate_record_advisory(record: InteractionRecord) -> None:
         and record.request.advisory_deadline is None
     )
     anchored = (
-        wait.status
-        in {
+        wait.status in {
             AdvisoryWaitStatus.RUNNING,
             AdvisoryWaitStatus.PAUSED,
             AdvisoryWaitStatus.EXHAUSTED,
@@ -7600,8 +7595,7 @@ def _validate_record_resolution(record: InteractionRecord) -> None:
                 "external candidate outcomes require principal authority",
             )
         elif isinstance(resolution, AnsweredResolution) and any(
-            answer.provenance
-            in {
+            answer.provenance in {
                 AnswerProvenance.TRUSTED_DEFAULT,
                 AnswerProvenance.POLICY,
             }

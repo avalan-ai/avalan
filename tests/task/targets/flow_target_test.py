@@ -3548,8 +3548,7 @@ class FlowTaskTargetRunnerExecutionTest(IsolatedAsyncioTestCase):
             [
                 cast(Mapping[str, object], event.payload)["status"]
                 for event in events
-                if event.type
-                in (
+                if event.type in (
                     EventType.FLOW_MANAGER_CALL_BEFORE,
                     EventType.FLOW_MANAGER_CALL_AFTER,
                 )
@@ -4693,8 +4692,7 @@ class FlowTaskTargetRunnerExecutionTest(IsolatedAsyncioTestCase):
             [
                 cast(Mapping[str, object], event.payload)["status"]
                 for event in events
-                if event.type
-                in (
+                if event.type in (
                     EventType.FLOW_MANAGER_CALL_BEFORE,
                     EventType.FLOW_MANAGER_CALL_AFTER,
                 )
@@ -5319,8 +5317,7 @@ class FlowTaskTargetRunnerExecutionTest(IsolatedAsyncioTestCase):
             [
                 cast(Mapping[str, object], event.payload)["status"]
                 for event in events
-                if event.type
-                in (
+                if event.type in (
                     EventType.FLOW_MANAGER_CALL_BEFORE,
                     EventType.FLOW_MANAGER_CALL_AFTER,
                 )
@@ -5354,8 +5351,7 @@ class FlowTaskTargetRunnerExecutionTest(IsolatedAsyncioTestCase):
             [
                 cast(Mapping[str, object], event.payload)["status"]
                 for event in events
-                if event.type
-                in (
+                if event.type in (
                     EventType.FLOW_MANAGER_CALL_BEFORE,
                     EventType.FLOW_MANAGER_CALL_AFTER,
                 )
@@ -5515,9 +5511,7 @@ class FlowTaskTargetRunnerExecutionTest(IsolatedAsyncioTestCase):
                             ),
                         ),
                     )
-                )[
-                    0
-                ]
+                )[0]
                 self.assertEqual(issue.category, expected)
                 self.assertEqual(issue.path, "execution")
                 self.assertEqual(issue.hint, "Inspect the flow diagnostics.")

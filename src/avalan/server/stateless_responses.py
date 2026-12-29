@@ -1255,11 +1255,11 @@ class StatelessResponsesService:
             or turn.provisional_response_id != plan.provisional_response_id
             or turn.idempotency_key != plan.idempotency_key
             or turn.retention != plan.retention
-            or turn.parent
-            != (opened.checkpoint if opened is not None else None)
+            or turn.parent != (
+                opened.checkpoint if opened is not None else None
+            )
             or turn.advance != expected_advance
-            or turn.branch_id
-            != (
+            or turn.branch_id != (
                 opened.target_branch_id
                 if opened is not None
                 else turn.branch_id

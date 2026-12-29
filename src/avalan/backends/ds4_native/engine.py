@@ -570,8 +570,10 @@ class Engine:
             name
             for name, parameter in parameters.items()
             if name != "self"
-            and parameter.kind
-            in (Parameter.POSITIONAL_OR_KEYWORD, Parameter.KEYWORD_ONLY)
+            and parameter.kind in (
+                Parameter.POSITIONAL_OR_KEYWORD,
+                Parameter.KEYWORD_ONLY,
+            )
         )
 
     @staticmethod

@@ -1528,8 +1528,7 @@ class InMemoryDurablePatchStore:
                 record.terminal is not None
                 or record.lease != expired_lease
                 or record.plan is None
-                or record.lifecycle
-                not in {
+                or record.lifecycle not in {
                     LifecyclePhase.COMMIT_STARTED,
                     LifecyclePhase.SETTLEMENT_PENDING,
                 }
@@ -2071,8 +2070,7 @@ class InMemoryDurablePatchStore:
         if (
             record.terminal is not None
             or record.lease != lease
-            or record.lifecycle
-            not in {
+            or record.lifecycle not in {
                 LifecyclePhase.COMMIT_STARTED,
                 LifecyclePhase.SETTLEMENT_PENDING,
             }
@@ -2097,8 +2095,7 @@ class InMemoryDurablePatchStore:
             record is None
             or record.lease != active
             or record.terminal is not None
-            or record.lifecycle
-            not in {
+            or record.lifecycle not in {
                 LifecyclePhase.COMMIT_STARTED,
                 LifecyclePhase.SETTLEMENT_PENDING,
             }

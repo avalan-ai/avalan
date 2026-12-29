@@ -146,8 +146,7 @@ def _stream_item(
         ),
         correlation=(
             StreamItemCorrelation()
-            if kind
-            in {
+            if kind in {
                 StreamItemKind.STREAM_STARTED,
                 StreamItemKind.STREAM_CLOSED,
             }

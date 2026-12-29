@@ -997,8 +997,9 @@ def test_runtime_resolver_loads_fresh_trusted_components() -> None:
     ]
     assert "runtime" not in encode_portable_continuation(continuation)
     assert (
-        "credential"
-        not in encode_portable_continuation(continuation).casefold()
+        "credential" not in encode_portable_continuation(
+            continuation
+        ).casefold()
     )
 
 

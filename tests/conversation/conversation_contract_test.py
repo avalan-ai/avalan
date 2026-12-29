@@ -1366,8 +1366,9 @@ def test_deletion_tables_match_local_first_outbox_contract() -> None:
     assert set(LOCAL_DELETION_TRANSITIONS) == set(LocalDeletionState)
     assert set(UPSTREAM_DELETION_TRANSITIONS) == set(UpstreamDeletionState)
     assert (
-        UpstreamDeletionState.PENDING
-        in UPSTREAM_DELETION_TRANSITIONS[UpstreamDeletionState.FAILED]
+        UpstreamDeletionState.PENDING in UPSTREAM_DELETION_TRANSITIONS[
+            UpstreamDeletionState.FAILED
+        ]
     )
 
 
@@ -1441,8 +1442,7 @@ def test_deterministic_id_clock_and_public_resource_fixtures() -> None:
             ),
         )
         assert (
-            typed.terminal_publication_allowed
-            is terminal_publication_allowed(
+            typed.terminal_publication_allowed is terminal_publication_allowed(
                 ResponseResourceState(_string(resource["resource_state"])),
                 CheckpointCommitState(_string(resource["checkpoint_state"])),
                 PublicResponseIdState(_string(resource["public_id_state"])),

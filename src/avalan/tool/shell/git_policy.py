@@ -2556,8 +2556,7 @@ def _parse_git_index_data_with_hash_size(
     hash_size: int,
 ) -> _GitIndexData | None:
     if (
-        hash_size
-        not in (
+        hash_size not in (
             _GIT_OBJECT_HASH_SIZE_SHA1,
             _GIT_OBJECT_HASH_SIZE_SHA256,
         )

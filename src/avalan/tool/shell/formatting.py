@@ -228,8 +228,7 @@ def _include_composition_stderr(result: ShellCompositionResult) -> bool:
 def _include_stderr(result: ExecutionResult) -> bool:
     return (
         bool(result.stderr)
-        or result.status
-        in {
+        or result.status in {
             ShellExecutionStatus.NONZERO_EXIT,
             ShellExecutionStatus.NO_MATCHES,
             ShellExecutionStatus.TIMEOUT,

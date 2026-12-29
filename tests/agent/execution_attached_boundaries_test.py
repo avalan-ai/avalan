@@ -796,8 +796,10 @@ class AttachedCancellationBoundaryTest(IsolatedAsyncioTestCase):
             self.assertIsNone(response._pending_tool_batch_task)
             self.assertFalse(
                 any(
-                    record.request.state
-                    in {RequestState.CREATED, RequestState.PENDING}
+                    record.request.state in {
+                        RequestState.CREATED,
+                        RequestState.PENDING,
+                    }
                     for record in broker.records
                 )
             )

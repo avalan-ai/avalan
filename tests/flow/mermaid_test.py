@@ -850,8 +850,10 @@ def _significant_values(statement: MermaidCstStatement) -> list[str]:
     return [
         token.value
         for token in statement.tokens
-        if token.type
-        not in (MermaidTokenType.WHITESPACE, MermaidTokenType.SEMICOLON)
+        if token.type not in (
+            MermaidTokenType.WHITESPACE,
+            MermaidTokenType.SEMICOLON,
+        )
     ]
 
 

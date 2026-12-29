@@ -94,8 +94,12 @@ class ShellGuardrailTest(TestCase):
         command_paths = {
             source_path.stem
             for source_path in COMMAND_SOURCE_ROOT.glob("*.py")
-            if source_path.name
-            not in {"__init__.py", "base.py", "helpers.py", "python_pdf.py"}
+            if source_path.name not in {
+                "__init__.py",
+                "base.py",
+                "helpers.py",
+                "python_pdf.py",
+            }
         }
 
         self.assertEqual(command_paths, set(SHELL_COMMANDS))

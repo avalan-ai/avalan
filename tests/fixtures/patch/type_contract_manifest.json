@@ -521,7 +521,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "6e0410b651a1caa33ea821da592cb34e2b2bcb370be178725c2214809b829332"
+      "source_sha256": "96b06fb81943fb36e8ed747b09de932a07ba547e96a07b84977fc4d467d03a12"
     },
     {
       "id": "PATCH-TS-003",
@@ -539,7 +539,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "124b48b09b0927e429b1feb32f1e6cf5d83b38d199fa93060fdd754e5962ab45"
+      "source_sha256": "bc1b457622bcd9e2159a478fcef0fede21befae0be7583c03a9a883e30c45500"
     },
     {
       "id": "PATCH-TS-005",
@@ -566,7 +566,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "878e80110d441a7112c1ef0aec73e06f8eeeca43fe07cef290e3514697c12645"
+      "source_sha256": "3cf226407421a9dd24752bebdbe66ce2da8e7bd0ec8e63401e97bbad8bda3e67"
     },
     {
       "id": "PATCH-TS-008",
@@ -674,7 +674,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "bce7f877a4d4c9320bda03049ba45053c55accb41f8e58f70ce6c21d0347f56f"
+      "source_sha256": "3971b030d46dc676a289347f4ce1e6ecc58f65629ae0f2544a612f01bf4ce849"
     },
     {
       "id": "PATCH-TS-020",
@@ -692,7 +692,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "e995a6f2447ef8cd8ad6528554a3e4e820f65f6de032184592104b6d7cc19bea"
+      "source_sha256": "c1e39c7d49f3da31bb9ebd5bd416a9dc6f0cfdd84940e766e69d0ae55b7ba38f"
     },
     {
       "id": "PATCH-TS-022",
@@ -701,7 +701,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "5e4597bfa381c51023435557d8f6cc301d8d157ea8a626bb03329908b71979fe"
+      "source_sha256": "f3ca645a5374318d06f37695eb3472b9b3ad93f477f1d3625d540e327c235b9f"
     },
     {
       "id": "PATCH-TS-023",
@@ -719,7 +719,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "cfc46e371ad608067befb0fb307a1e64905d056b62e169dbc52001471b54b22f"
+      "source_sha256": "bf108674f93108b283931c4e28bd09e38e1ce7c5752d4c88c02771c4b0352658"
     },
     {
       "id": "PATCH-TS-025",
@@ -728,7 +728,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "b7d9637e2a26b1e6a74e5ad1c9ea8a0def5ead51afd095c86d5157f19d2e1a14"
+      "source_sha256": "eea63e31823eba14027fef00047a858e4c3b9eedc6a13156010261764b3e4067"
     },
     {
       "id": "PATCH-TS-026",
@@ -737,7 +737,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "1408e208563bd9db1c647975183b0e54a40144b045ad5476cb6406ce01275afb"
+      "source_sha256": "28274961b49b275ef53f2a1384a49504794163b04eb3a6dd3c60fb984531980a"
     },
     {
       "id": "PATCH-TS-027",
@@ -777,7 +777,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "da0413a40629e10d647e4d8908334f396c398b77388acb27f50c39e506c3f29d"
+      "source_sha256": "5a68a408f2a8d7c290977c68c831b85937d4e26668c86fb7daa742f1809b43a7"
     },
     {
       "id": "PATCH-TS-031",
@@ -786,7 +786,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "1644e0f326cb4161ee6a43fe1762959ca7823531c833a0c70db068ca0b6f1cea"
+      "source_sha256": "ced7c0493bbc25cd9c8057b208161e4e6282123926ff01e6515f930b6a260530"
     },
     {
       "id": "PATCH-TS-032",
@@ -816,7 +816,7 @@
         "create_run",
         "execute"
       ],
-      "source_sha256": "5818e03a94c65d7f140db6e087e9cd752bb9c3fbec38f58d2c5511edbe4d9500"
+      "source_sha256": "06a793e2a0f575a848fbc5c71fa808afe1a4066cea24a0b050d63c64a744bf3d"
     },
     {
       "id": "PATCH-TS-034",
@@ -915,7 +915,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "0647fc13e326376ac49e4c4d72fba1346720b51a7c5c5067479e812a3cfb1a94"
+      "source_sha256": "6474405c2635601b1c30175ae180c39e519197048a41f61659244d979731f7d3"
     },
     {
       "id": "PATCH-TS-045",
@@ -951,7 +951,7 @@
       "symbols": [
         "CONVERSATION_PGSQL_HEAD_REVISION"
       ],
-      "source_sha256": "c694a9c8ac0c66e635e734092ccd28cf79cbff52bfa0fa1659b02b88dceabe26"
+      "source_sha256": "6728a280a4e2beb4e76b34e9aeb7ffc014e91ff125e2ead8edfcce3a18201313"
     },
     {
       "id": "PATCH-TS-048",
@@ -961,7 +961,7 @@
         "INTERACTION_PGSQL_HEAD_REVISION",
         "_SELECT_EXPIRED_TASK_REENTRY_SQL"
       ],
-      "source_sha256": "9f7d3f66c0750e6b0687f4df4e1b424146570839af3abbbe3e2a4e8e05c236cb"
+      "source_sha256": "66e6d690018c265147366c33da9d088a5fcd300cc0cf989c6d200011c4687bd2"
     },
     {
       "id": "PATCH-TS-049",
@@ -1009,7 +1009,7 @@
         "CONVERSATION_PGSQL_PARSER_EXCLUSION_LINES",
         "COVERAGE_EXCLUSION_REPORT_LINE_COUNT"
       ],
-      "source_sha256": "72fcb64ace0c5bacf1b866b0d1d2be67b024eb5b34dfcae4472907b76c61924b"
+      "source_sha256": "b597a8c141fbb4772b464c99f46b6d31b074f334b52027f25dd2fe9c7168732e"
     },
     {
       "id": "PATCH-TS-052",
@@ -1045,7 +1045,7 @@
         "_validate_phase15_provider_evidence_nodes",
         "verify_gate_source_isolation"
       ],
-      "source_sha256": "c4ca044d2ead64bb85f2ad41d06f9deaab82342a77062dcca2b50f6cb67d094c"
+      "source_sha256": "b637d146df2e5f04b304be869368caa88d14655be792f83729aed01042fd1c56"
     },
     {
       "id": "PATCH-TS-053",
@@ -1059,7 +1059,7 @@
         "_poll_pending_interaction",
         "_watch_session_cancellation"
       ],
-      "source_sha256": "a0cd30d189a3e30445b516d1af5d80f0882e86240769bc8be6b70ad1c153b829"
+      "source_sha256": "8e18b0d94e5fa46045e75d4a57fba52dd7db7cee89a05c4b92b28f05b5bf8660"
     },
     {
       "id": "PATCH-TS-054",
@@ -1095,7 +1095,7 @@
       "symbols": [
         "_PATCH_DOMAIN_EXECUTION_CONTRACT"
       ],
-      "source_sha256": "3146569089c9cdfdd5a64fc516c37e9fdcac6f5e20010da9a0980ea14f671a54"
+      "source_sha256": "5a3ebc7afbebb867afbf58dff56e765ea1cd301b42e8ace6a20a24a8614bcc46"
     },
     {
       "id": "PATCH-TS-058",
@@ -1133,7 +1133,7 @@
       "symbols": [
         "_SHELL_EXECUTION_MODE_FIELDS"
       ],
-      "source_sha256": "30d5ee392f3099be8b88c1ab1e348db553dcdca3fc1f5bd3cd6bcab7be9cf3fa"
+      "source_sha256": "3946bd919e1aa23bc7763b26fa3538ebe896823d0815b9a72127587f4dda09fb"
     },
     {
       "id": "PATCH-TS-062",
@@ -1161,7 +1161,7 @@
         "PATCH_PHASE_9_TOOL_LIFECYCLE_COVERAGE",
         "OrchestratorResponseIterationTestCase.test_inline_compaction_item_emits_content_free_event"
       ],
-      "source_sha256": "bd70f46baa62cf8f7e64078c1c860fc1044b3f73dbca689e7b9183c670cc1c3b"
+      "source_sha256": "72c68b9c2abc55451cee7b979ef5a60cd12e7552e45e5a10f54cece8d3308462"
     },
     {
       "id": "PATCH-TS-065",
@@ -1179,7 +1179,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "3abb172c45d438d1f17abf75a1ee86d392b1add75e38c8d14e833eac2102baab"
+      "source_sha256": "03603df59d1b38a9cf1750f69a33e278abfe19ae3d28ccaae1e5ea0c1edec541"
     },
     {
       "id": "PATCH-TS-067",
@@ -1188,7 +1188,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "30d50b65c255c704d6e1a5fd630d3d6895962fb942f4361bc7d6be1c765d13e8"
+      "source_sha256": "c828633c55cd7cf65396b058580ff5e8b51faa78f18154338caa311d506d5da0"
     },
     {
       "id": "PATCH-TS-068",
@@ -1283,7 +1283,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "070c60d41e37c73a9e47d70b4dcd55a2cc9c38d626ca26f73a960c5dcd594a93"
+      "source_sha256": "1a3ac05d38a8e5c44cbe34eb8276e903c496603c4b08cb9a2f9cd1336f1d18fc"
     },
     {
       "id": "PATCH-TS-078",
@@ -1312,7 +1312,7 @@
         "test_make_test_coverage_preserves_coverage_diagnostics",
         "_makefile_recipe"
       ],
-      "source_sha256": "108498abe3d961b9d2b35269df74765d224235b95e94c300530a0f71e079a6d4"
+      "source_sha256": "06088993ef3d132794d0829025d5a8da3ad07553328c52f3fab81819882ecc26"
     },
     {
       "id": "PATCH-TS-081",
@@ -1330,7 +1330,7 @@
       "symbols": [
         "test_patch_phase_11_requirements"
       ],
-      "source_sha256": "d66e3d6cc01cf97763cfe82b804c7b51c979372982e0ec894abecaa84464afed"
+      "source_sha256": "3ff86373142b0699e2c0a7a5ff82b2cdfd0de760fc76b2fc44de8d077c9c1b9d"
     },
     {
       "id": "PATCH-TS-083",
@@ -1367,7 +1367,7 @@
       "symbols": [
         "_rebase_argv"
       ],
-      "source_sha256": "fe8f4dcf55244562eb9b7bd70cc9683d1a485b1732e1a1c699e9b39b449f6759"
+      "source_sha256": "95909685f1655f143729c6f2318f2727bab44af662ae31d27a7f28136d33b91e"
     },
     {
       "id": "PATCH-TS-087",
@@ -1409,7 +1409,7 @@
         "test_request_handler_returns_prepared_follow_up_replay",
         "test_resume_pending_rejects_stale_follow_up"
       ],
-      "source_sha256": "d0dd2638619d4515f2c4d7da3aeb4b0ef1f30b294f9840e2e74e05ce786210a7"
+      "source_sha256": "034d6ddadb6796d999431e833a24bc533fd8a80a1ee650440851d5dcce8fbb7f"
     },
     {
       "id": "PATCH-TS-091",
@@ -1481,7 +1481,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "b1b268bb351c782325b7aae4ac786f3f09018d6e42fd125e52a1b6c82f3c9cba"
+      "source_sha256": "0462d20861f9cebf69ec31161a91c93ed336e43abcf4cb13c1a85b2c93d9381b"
     },
     {
       "id": "PATCH-TS-099",
@@ -1532,7 +1532,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "69a184f853f7224d810d253714257f3019aef6a6dfdb80389fe7018a16dbb510"
+      "source_sha256": "d3ff2bac31fd071be9c4179bb8ab7e0adad2fa45129844714584c27d5b6ac782"
     },
     {
       "id": "PATCH-TS-104",
@@ -1562,7 +1562,7 @@
         "test_retention_writer_authority_and_store_limits_fail_closed",
         "test_retention_dependency_faults_are_independent_warnings"
       ],
-      "source_sha256": "f4bf32ddb4c3c341b1b6dbc6a4a7911f7cb24db2d5f1ae0aa82837c69f17ff7f"
+      "source_sha256": "caf090c01e2a397190d22257ed281dd6111949ad8d88ba2c4c186fa4366a5a72"
     },
     {
       "id": "PATCH-TS-106",
@@ -1596,7 +1596,7 @@
       "symbols": [
         "RemotePatchTestServerProfile"
       ],
-      "source_sha256": "033c1de55f6b71123e13a8dc943b8d9743d1961db944957e99e25d07964c6c58"
+      "source_sha256": "d791955dcc76e1bd979d87f5d6ae17a5aa1670f18c57a159fa9b5b1734e21d79"
     },
     {
       "id": "PATCH-TS-109",
@@ -1605,7 +1605,7 @@
       "symbols": [
         "test_remote_patch_routes_are_absent_without_explicit_installation"
       ],
-      "source_sha256": "3f1e8966af35233fe0e13743e3ec639165914b0a894d88141080cf14df98e06d"
+      "source_sha256": "586adff946a009015f986431cfd1f74e4b2b7e2935d0130634debf1e0cf1427c"
     },
     {
       "id": "PATCH-TS-110",
@@ -1663,7 +1663,7 @@
         "test_patch_phase_13_remote_authority_requirements",
         "test_patch_phase_13_continuation_requirements"
       ],
-      "source_sha256": "b9800945e651d2d651ce637febf83511839fe7aed8da03a0d5cf32ebe0612c47"
+      "source_sha256": "eea3dc1149cb023b4f5a12e94d7de9c37aa2361858c49db7079d6ad83a3c9bbf"
     },
     {
       "id": "PATCH-TS-116",
@@ -1690,7 +1690,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "068fb13c44e23ea8681bf6ae020f9642ab77c5a8af1521039f4e324f6b9861b6"
+      "source_sha256": "2306f79b2958a48c542beb8308a5fa2e878ed87782b8fdf5d1102256aec0ebbb"
     },
     {
       "id": "PATCH-TS-119",
@@ -1795,7 +1795,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "ce30573cb2e7e8cb228ad2c72b06bd151ae67f43c9f1bb0ab31a9ae3669ed117"
+      "source_sha256": "1822b1197949e8f2a4debaeab846caed28544180ace4d4b7878ca694005946e0"
     },
     {
       "id": "PATCH-TS-129",
@@ -1842,7 +1842,7 @@
         "test_patch_e2e_041_incomplete_default_profiles_load_no_authority",
         "test_patch_e2e_042_provider_limit_matrix_uses_exact_owner_boundaries"
       ],
-      "source_sha256": "284da999398785e641f3994c120649cde97c82f8b32c17f2d95405dda00a417c"
+      "source_sha256": "841e5ad72ea232d9626674ada81cb870b17775dff7a5cad3c74f67987facffc5"
     },
     {
       "id": "PATCH-TS-131",
@@ -1870,7 +1870,7 @@
         "test_private_replay_server_error_create_retries_after_delay",
         "test_provider_events_has_typed_lifecycle_and_terminal_yields"
       ],
-      "source_sha256": "d0959360d25b838dc4857c40ac27608205245d308398149ea0f33dc047be6deb"
+      "source_sha256": "49dda9dddc39653e25d30d621af79e2bea50e1c4a91658f6e07a4ec4d507ab24"
     },
     {
       "id": "PATCH-TS-134",
@@ -1880,7 +1880,7 @@
         "_ROOT",
         "test_public_core_sources_have_no_dynamic_or_synchronous_escape_hatch"
       ],
-      "source_sha256": "b20ece5d940d423c41e1b393295e52efa539718b173c2a2943a1db3c6592d26b"
+      "source_sha256": "ce6b7a66ecf7ecb6e9a78c8368371defc9e8fb57f86913308f6df88da5014835"
     },
     {
       "id": "PATCH-TS-135",
@@ -1898,7 +1898,7 @@
       "symbols": [
         "test_tool_image_receipt_rejects_schema_and_dimension_tampering"
       ],
-      "source_sha256": "325c31e0ba0ffde3e22012ae8c205ef831108eb9207286796b1f621c7e75463c"
+      "source_sha256": "77d77e4819bb7ed70183d6c5dddf8f2e48f2d2799a4eeb878bf29dcfe2bd0850"
     },
     {
       "id": "PATCH-TS-137",
@@ -1907,7 +1907,7 @@
       "symbols": [
         "test_ds4_prompt_messages_reject_tool_result_images"
       ],
-      "source_sha256": "0515477a5de63586518be79eef5080131f7a2a4d648a848f0df2f46d6cfe0fb1"
+      "source_sha256": "3a24afc84d39fc5592dd2de56e2cb88a024117415b23c5ec62ee72e490c860e4"
     },
     {
       "id": "PATCH-TS-138",
@@ -2105,7 +2105,7 @@
         "OpenAIClient._replay_storage_budget",
         "OpenAIClient.replay_retention_diagnostics"
       ],
-      "source_sha256": "be67c3a6c2cfbe6efc3d7dc5e44191f62d521903fc8c2f64775ae1b11c70af8f"
+      "source_sha256": "5c0d3808f9a5609f632c50f410628143ad0dcf808dc0ef581a3c8fd6bc02d53a"
     },
     {
       "id": "PATCH-TS-146",
@@ -2116,7 +2116,7 @@
         "StreamItemKind",
         "_STREAM_KIND_CHANNELS"
       ],
-      "source_sha256": "1c15fb08a22e4fd587c4315da6e15acf07883d06b9f7620bf27bae28c5ee54dd"
+      "source_sha256": "c13e40cd4eea2e99456dc1253dedee7cff09d5d815d2e1bd517f4edc61a3610f"
     },
     {
       "id": "PATCH-TS-147",
@@ -2155,7 +2155,7 @@
       "symbols": [
         "_stream_completed"
       ],
-      "source_sha256": "48d5405fa1cd25c9e7cb541479aab903610f3fa705807cb623919da4723287cf"
+      "source_sha256": "21d096778e7799bf2daf15d4868fc440029449102d6fc913d491a82e8fd90261"
     },
     {
       "id": "PATCH-TS-150",
@@ -2203,7 +2203,7 @@
         "OpenAIInlineCompactionTestCase.test_compaction_terminal_precedes_final_usage",
         "OpenAIInlineCompactionTestCase.test_compaction_no_boundary_precedes_final_usage"
       ],
-      "source_sha256": "213a5c05ec21685a5bb1a21ddf67960570380c6a431725a512f802f9de66d1d2"
+      "source_sha256": "409333fef930afdab27a5f007fd181edbecea8de491e38c638e80d28fea7a6ed"
     },
     {
       "id": "PATCH-TS-151",
@@ -2325,7 +2325,7 @@
         "test_no_production_conversation_dispatch_or_advertisement",
         "test_phase0_source_integrity_rejects_reviewed_semantic_bypasses"
       ],
-      "source_sha256": "d9167e4f3f3af6e1e3121fbebdb65d79bd32845b1cd8182bdf6be0a28eacfe4e"
+      "source_sha256": "bb7f636397645dee178ecccf1257c2f302de14141621f9b2aacfa7e04304455a"
     },
     {
       "id": "PATCH-TS-163",
@@ -2342,7 +2342,7 @@
         "test_trigger_execution_transition_evidence_collects",
         "test_trigger_execution_transition_keeps_independent_byte_pins"
       ],
-      "source_sha256": "c774cf5f6e4e9fc1913bcc3303b5680d64e2bcdf353f48c5765769628c894bdc"
+      "source_sha256": "51b6da7cc809a15eb2545bfa01e7c1c286bf9ec8c4977e0c14549ee40685ca45"
     },
     {
       "id": "PATCH-TS-164",
@@ -2619,7 +2619,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "a1e3fa34b63d41c629c4df6c972231bfcd2e92a38bfca1a7d1c2e6296b6dc5b1"
+      "source_sha256": "936315b850646719a971826168ad3a2d2989e694fec5d018dc41284fc6efc1d6"
     },
     {
       "id": "PATCH-TS-192",
@@ -2927,7 +2927,7 @@
         "submit_prepared",
         "test_worker_container_execution_failure_matrix"
       ],
-      "source_sha256": "c17f35570c7d479ec347f7d824ee7cb37f74cc270de8e7df0684c0efc680e768"
+      "source_sha256": "ee2a1cf4b26dd55cddc13c919278b2ad8629e2325af3f32026bcbf90838e34e4"
     },
     {
       "id": "PATCH-TS-212",
@@ -3043,7 +3043,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "c7c1b72bd0e519bb52a0a641b79edb324160422e61987663d8dc8f85dabafcb1"
+      "source_sha256": "bad5ef6a0049a1473120577e1a2f143e9e57b1bf2c3f21e6c7a8d6ada06e6ecf"
     },
     {
       "id": "PATCH-TS-223",
@@ -3142,7 +3142,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "58a004d736d8e5a76f802817865ff90a48f4031a4329e55bca12d26b5235e851"
+      "source_sha256": "1a8533184af230a71c02d34ea26c7c3f81369c4709e6df595e9937cb808e2ff7"
     },
     {
       "id": "PATCH-TS-234",
@@ -3428,7 +3428,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "d46f90dab1dd1973f89f2aee9c1d2df4aef0502c46c9f1aec91d1b5ea9894f23"
+      "source_sha256": "75b1890d998f24575a26400a1d746626b7984e565185c36cbce40dee3efb532e"
     },
     {
       "id": "PATCH-TS-264",
@@ -3572,7 +3572,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "de0b6e5c82d52a404e57d25610a6062a616bffc843ad18e649ce530abb6fe1ad"
+      "source_sha256": "255431dd84f84ea97bd499404f19349a180bf1731567855ceaf41bd1d9b776b6"
     },
     {
       "id": "PATCH-TS-280",
@@ -3680,7 +3680,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "52d00d5a746f77f9480ec5e1ee85048115c784426e9aa632e5a1a1054defa5c9"
+      "source_sha256": "90d7920b4d409472f4f7d0ed026df26adef0beba2504f3aeb519ff16a26e81fa"
     },
     {
       "id": "PATCH-TS-292",
@@ -3803,7 +3803,7 @@
         "execution_deployment_options",
         "execution_deployment_resume_coordinator"
       ],
-      "source_sha256": "7b53dcd9a534d8d7d4c516ad43354066e917ff34507f7bbfac818b269a52f075"
+      "source_sha256": "f1fb5ad2b8edebfcbf866ab89163a5e2404f58467d585746bf580afb1449dd42"
     },
     {
       "id": "PATCH-TS-305",
@@ -3825,7 +3825,7 @@
         "_validate_target",
         "_verify_execution_deployment"
       ],
-      "source_sha256": "f765b496280167b7682a32291969e747fdd2c072008d0a2d21b984acea29c965"
+      "source_sha256": "39fe297c85a54d9b6e4104bf49135701b8265f96fb6a1fb3d42203f3f5afb6a8"
     },
     {
       "id": "PATCH-TS-306",
@@ -3834,7 +3834,7 @@
       "symbols": [
         "test_completed_operation_stops_checker_that_consumes_cancel"
       ],
-      "source_sha256": "dab1c4daa4de6f9da7bd88173ea420ea42c1cd48f6a02b2afa3c9afdd050e411"
+      "source_sha256": "6d3b0df842ae28f5ccb0f63617c9d6bd35e6f42afaa99c918f334945c239d33e"
     },
     {
       "id": "PATCH-TS-308",
@@ -3846,7 +3846,7 @@
         "_seed_resumed_running_task",
         "_seed_running_task"
       ],
-      "source_sha256": "9188441731995d619ee527378fbe006cce02c305b1cf839192d1a53402d436dc"
+      "source_sha256": "83969d00d36cc5172761009b75b1bb29d6f7a1975a9986181ca52cff2ba4c28e"
     },
     {
       "id": "PATCH-TS-309",
@@ -4200,7 +4200,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "8dd10563950f32e6f3cf5fa005386283dfaddede11a7b14d00b33bf7eaa18505"
+      "source_sha256": "ad8afa61b29a784dab0349dd7f0c8c678b7a49cfb994677ac8440e04b40f7c58"
     },
     {
       "id": "PATCH-TS-349",
@@ -4227,7 +4227,7 @@
       "symbols": [
         "module"
       ],
-      "source_sha256": "1670cd543f12eafd1709002f75400d18b79f0fd2cca79bf3aab1d05c724e2a84"
+      "source_sha256": "b412af42eee3f9245914898cf72353ff94acc69babc66b5030922db69b91f568"
     },
     {
       "id": "PATCH-TS-352",
@@ -4236,8 +4236,8 @@
       "symbols": [
         "CliTokenGenerationTestCase.test_render_projections_overhead_within_budget"
       ],
-      "source_sha256": "bcf765362b376743731ff0c8a80472b18fe6dfc389c2f7bc647d0ef98ccf937c"
+      "source_sha256": "8ab5f8631fc23fc529727ceff8db1fe22300d686460638593723ee968d2409cd"
     }
   ],
-  "manifest_sha256": "1bf887b91bad39c71f03665c151e4b679423a69d1a7f23476c9171274fc00c5d"
+  "manifest_sha256": "50357f304b141dc49d6dec841634ddba1c85e43c58124a0fcdc8944a9109dc86"
 }

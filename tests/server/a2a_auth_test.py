@@ -265,8 +265,9 @@ def test_tenant_selectors_cannot_change_authority(
             == 403
         )
         assert (
-            "result"
-            in client.post(path, json=_rpc("ListTasks", tenant="north")).json()
+            "result" in client.post(
+                path, json=_rpc("ListTasks", tenant="north")
+            ).json()
         )
     assert (
         client.post("/south" + _PREFIX, json=_rpc("ListTasks")).status_code
@@ -485,8 +486,7 @@ async def test_completed_task_pagination_and_cross_transport_access(
     ).json()["result"]
     assert [task["id"] for task in own["tasks"]] == [executions[2]]
     assert (
-        "error"
-        in (
+        "error" in (
             await client.post(
                 _PREFIX, headers=other, json=_rpc("ListTasks", pageToken=token)
             )

@@ -3482,8 +3482,7 @@ class PgsqlInteractionStoreTest(IsolatedAsyncioTestCase):
                 )
                 self.assertFalse(
                     any(
-                        query
-                        in {
+                        query in {
                             _SELECT_WAIT_RECORD_REVISIONS_SQL,
                             _SET_REPEATABLE_READ_ONLY_SQL,
                         }

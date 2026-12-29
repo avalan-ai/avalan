@@ -71,8 +71,7 @@ class RgTool(_ShellCommandTool):
             for name, schema_property in _copied_json_schema_properties(
                 properties
             ).items()
-            if name
-            in {
+            if name in {
                 "mode",
                 "paths",
                 "cwd",

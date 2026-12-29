@@ -602,8 +602,7 @@ class OpenAITestCase(IsolatedAsyncioTestCase):
                     [
                         item.kind
                         for item in items
-                        if item.kind
-                        in {
+                        if item.kind in {
                             StreamItemKind.ANSWER_DELTA,
                             StreamItemKind.ANSWER_DONE,
                         }
@@ -1853,8 +1852,7 @@ class OpenAITestCase(IsolatedAsyncioTestCase):
         )
         self.assertFalse(
             any(
-                item.kind
-                in {
+                item.kind in {
                     StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                     StreamItemKind.TOOL_CALL_READY,
                     StreamItemKind.TOOL_CALL_DONE,
@@ -1976,8 +1974,7 @@ class OpenAITestCase(IsolatedAsyncioTestCase):
             [
                 item.correlation.tool_call_id
                 for item in items
-                if item.kind
-                in {
+                if item.kind in {
                     StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                     StreamItemKind.TOOL_CALL_READY,
                     StreamItemKind.TOOL_CALL_DONE,
@@ -4930,8 +4927,7 @@ class OpenAITestCase(IsolatedAsyncioTestCase):
                 self.assertIn(provider_item_id, str(error.provider_payload))
                 self.assertFalse(
                     any(
-                        item.kind
-                        in {
+                        item.kind in {
                             StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                             StreamItemKind.TOOL_CALL_READY,
                             StreamItemKind.TOOL_CALL_DONE,
@@ -6406,8 +6402,7 @@ class OpenAITestCase(IsolatedAsyncioTestCase):
         )
         self.assertFalse(
             any(
-                item.kind
-                in {
+                item.kind in {
                     StreamItemKind.STREAM_COMPLETED,
                     StreamItemKind.STREAM_ERRORED,
                 }

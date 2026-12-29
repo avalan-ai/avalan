@@ -1056,8 +1056,7 @@ class ResponsesPhase7ContractTestCase(IsolatedAsyncioTestCase):
                 self.assertEqual(event_types[-1], terminal_type)
                 self.assertEqual(
                     sum(
-                        event_type
-                        in {
+                        event_type in {
                             "response.failed",
                             "response.cancelled",
                             "response.completed",

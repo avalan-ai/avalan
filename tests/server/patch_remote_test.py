@@ -2507,8 +2507,7 @@ def test_operation_routes_reject_replacement_payloads_before_reads() -> None:
             ]
         assert [response.status_code for response in responses] == [400] * 20
         assert all(
-            response.json()
-            == {
+            response.json() == {
                 "error": {
                     "code": "patch.operation_unavailable",
                     "message": "Patch operation unavailable.",
@@ -2578,8 +2577,7 @@ def test_operation_routes_deny_authority_before_reads() -> None:
                 404
             ] * 4
             assert all(
-                response.json()
-                == {
+                response.json() == {
                     "error": {
                         "code": "patch.operation_unavailable",
                         "message": "Patch operation unavailable.",

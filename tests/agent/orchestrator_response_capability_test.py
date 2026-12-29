@@ -574,8 +574,7 @@ class OrchestratorCapabilityBatchTestCase(IsolatedAsyncioTestCase):
         )
         self.assertFalse(
             any(
-                item.kind
-                in {
+                item.kind in {
                     StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                     StreamItemKind.TOOL_CALL_READY,
                     StreamItemKind.TOOL_CALL_DONE,
@@ -682,8 +681,7 @@ class OrchestratorCapabilityBatchTestCase(IsolatedAsyncioTestCase):
                 self.assertNotIn(secret, repr(items))
                 self.assertFalse(
                     any(
-                        item.kind
-                        in {
+                        item.kind in {
                             StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                             StreamItemKind.TOOL_CALL_READY,
                             StreamItemKind.TOOL_CALL_DONE,
@@ -730,8 +728,7 @@ class OrchestratorCapabilityBatchTestCase(IsolatedAsyncioTestCase):
             )
             self.assertFalse(
                 any(
-                    item.kind
-                    in {
+                    item.kind in {
                         StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                         StreamItemKind.TOOL_CALL_READY,
                         StreamItemKind.TOOL_CALL_DONE,
@@ -990,8 +987,7 @@ class OrchestratorCapabilityBatchTestCase(IsolatedAsyncioTestCase):
                 )
                 self.assertFalse(
                     any(
-                        item.kind
-                        in {
+                        item.kind in {
                             StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                             StreamItemKind.TOOL_CALL_READY,
                             StreamItemKind.TOOL_CALL_DONE,
@@ -1373,8 +1369,7 @@ class OrchestratorCapabilityBatchTestCase(IsolatedAsyncioTestCase):
         )
         self.assertFalse(
             any(
-                item.kind
-                in {
+                item.kind in {
                     StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                     StreamItemKind.TOOL_CALL_READY,
                     StreamItemKind.TOOL_CALL_DONE,
@@ -1471,8 +1466,7 @@ class OrchestratorCapabilityBatchTestCase(IsolatedAsyncioTestCase):
         self.assertFalse(response._staged_tool_batch_present)
         self.assertFalse(
             any(
-                item.kind
-                in {
+                item.kind in {
                     StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                     StreamItemKind.TOOL_CALL_READY,
                     StreamItemKind.TOOL_CALL_DONE,
@@ -1665,8 +1659,7 @@ class TransformersAsyncOrchestratorBoundaryTestCase(IsolatedAsyncioTestCase):
         tool_items = [
             item
             for item in items
-            if item.kind
-            in {
+            if item.kind in {
                 StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                 StreamItemKind.TOOL_CALL_READY,
                 StreamItemKind.TOOL_CALL_DONE,
@@ -1917,8 +1910,7 @@ class TransformersAsyncOrchestratorBoundaryTestCase(IsolatedAsyncioTestCase):
                 )
                 self.assertFalse(
                     any(
-                        item.kind
-                        in {
+                        item.kind in {
                             StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                             StreamItemKind.TOOL_CALL_READY,
                             StreamItemKind.TOOL_CALL_DONE,

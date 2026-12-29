@@ -754,8 +754,7 @@ def _run_state(
     ):
         return FlowInspectionRunState.FAILED
     if any(
-        state
-        in {
+        state in {
             FlowNodeState.READY,
             FlowNodeState.RETRYING,
             FlowNodeState.RUNNING,

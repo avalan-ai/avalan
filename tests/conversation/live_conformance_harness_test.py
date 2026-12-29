@@ -1207,8 +1207,7 @@ def _valid_observation(
 ) -> Any:
     context = (
         "all_turns"
-        if case
-        in {
+        if case in {
             live.LiveConformanceCase.STATELESS_ALL_TURNS,
             live.LiveConformanceCase.STORED_CHAIN,
         }
@@ -1254,8 +1253,7 @@ def _valid_observation(
         encrypted_reasoning_items=1 if tool else 0,
         compaction_items=(
             1
-            if case
-            in {
+            if case in {
                 live.LiveConformanceCase.INLINE_COMPACTION,
                 live.LiveConformanceCase.STANDALONE_COMPACTION,
             }

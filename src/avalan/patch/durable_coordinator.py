@@ -291,8 +291,7 @@ class DurablePatchReconciler:
                 continue
             if (
                 artifact_state is DurableArtifactState.INTENDED
-                and artifact.state
-                in {
+                and artifact.state in {
                     DurableArtifactState.REMOVED,
                     DurableArtifactState.LEAKED,
                 }

@@ -169,13 +169,13 @@ _TEST_CFFI_ARM64_WHEEL = ".".join(
 )
 _TEST_CRYPTOGRAPHY_ARM64_WHEEL = ".".join(
     (
-        "cryptography-48.0.1-cp311-abi3-manylinux2014_aarch64",
+        "cryptography-51.0.1-cp311-abi3-manylinux2014_aarch64",
         "manylinux_2_17_aarch64.whl",
     )
 )
 _TEST_CRYPTOGRAPHY_X86_64_WHEEL = ".".join(
     (
-        "cryptography-48.0.1-cp311-abi3-manylinux2014_x86_64",
+        "cryptography-51.0.1-cp311-abi3-manylinux2014_x86_64",
         "manylinux_2_17_x86_64.whl",
     )
 )
@@ -187,10 +187,10 @@ _TEST_WORKER_WHEEL_SHA256 = {
         "8941aaadaf67246224cee8c3803777eed332a19d909b47e29c9842ef1e79ac26"
     ),
     _TEST_CRYPTOGRAPHY_ARM64_WHEEL: (
-        "32143b24adb918f078134e1e230f1eb8cc04886b92c28b5f0041aaf3e5699225"
+        "51cc4746ce08b4c6eb6d923e2951e020f4caf4f42a9859a9e24a6fa9ca448536"
     ),
     _TEST_CRYPTOGRAPHY_X86_64_WHEEL: (
-        "f0d27a5696721ef7a672b8c810f6aded391058e0b9486e63e6d93baf765da691"
+        "aed7bd2c5880af4e8dca50e56433c2f796a024fd6320f6eec904e228fccecae9"
     ),
     "pycparser-2.23-py3-none-any.whl": (
         "e5c6e8d3fbad53479cab09ac03729e0a9faf2bee3db8208a550daf5af81a5934"
@@ -806,8 +806,11 @@ async def _restart_process_from_config(config_path: Path) -> None:
         and type(barrier_release) is not str
         or (barrier_ready is None) != (barrier_release is None)
         or type(barrier_stage) is not str
-        or barrier_stage
-        not in {"volume_create", "guard_acquired", "failed_start_cleanup"}
+        or barrier_stage not in {
+            "volume_create",
+            "guard_acquired",
+            "failed_start_cleanup",
+        }
         or startup_failure is not None
         and type(startup_failure) is not str
         or startup_failure is not None

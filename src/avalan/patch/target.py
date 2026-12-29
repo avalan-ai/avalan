@@ -912,8 +912,7 @@ class LocalScopeResolver:
                 if (_is_local_mutation_test_platform(self.profile))
                 else frozenset()
             )
-            if self.profile.platform
-            in {
+            if self.profile.platform in {
                 LocalPlatformProfile.POSIX,
                 LocalPlatformProfile.DARWIN,
                 LocalPlatformProfile.LINUX,
@@ -1186,8 +1185,7 @@ class InspectionRequest:
         if (
             not self.paths
             or len(set(self.paths)) != len(self.paths)
-            or self.scope.context_kind
-            not in {
+            or self.scope.context_kind not in {
                 ContextKind.LOCAL,
                 ContextKind.SANDBOX,
                 ContextKind.CONTAINER,
@@ -1317,8 +1315,7 @@ class LocalInspectionTarget:
         await sleep(0)
         self._require_scope(request.scope)
         if (
-            self.profile.platform
-            not in {
+            self.profile.platform not in {
                 LocalPlatformProfile.POSIX,
                 LocalPlatformProfile.DARWIN,
                 LocalPlatformProfile.LINUX,

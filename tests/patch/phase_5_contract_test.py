@@ -2579,8 +2579,7 @@ def test_patch_phase_5_private_canaries_and_n_plus_one_bounds() -> None:
         summary = await RuntimePlanStore().put(private_plan)
         assert canary not in repr(project_sdk_host(summary)).encode()
         assert (
-            canary
-            not in repr(
+            canary not in repr(
                 project_denial(PolicyError(PolicyErrorCode.APPROVAL_MISMATCH))
             ).encode()
         )

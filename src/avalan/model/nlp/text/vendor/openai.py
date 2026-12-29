@@ -4218,8 +4218,7 @@ class OpenAIStream(TextGenerationVendorStream):
                         (
                             candidate
                             for candidate in reversed(provider_events)
-                            if candidate.kind
-                            in {
+                            if candidate.kind in {
                                 StreamItemKind.STREAM_CANCELLED,
                                 StreamItemKind.STREAM_COMPLETED,
                                 StreamItemKind.STREAM_ERRORED,

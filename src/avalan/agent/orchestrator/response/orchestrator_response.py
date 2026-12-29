@@ -511,8 +511,7 @@ class OrchestratorResponse(
         execution = self._execution
         return (
             execution is None
-            or execution.status
-            not in {
+            or execution.status not in {
                 AgentExecutionStatus.CANCELLED,
                 AgentExecutionStatus.ERRORED,
             }

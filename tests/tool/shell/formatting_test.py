@@ -288,8 +288,7 @@ class ShellFormattingTest(TestCase):
                         status=status,
                         exit_code=(
                             None
-                            if status
-                            in {
+                            if status in {
                                 ShellExecutionStatus.COMMAND_UNAVAILABLE,
                                 ShellExecutionStatus.SPAWN_FAILED,
                                 ShellExecutionStatus.TIMEOUT,

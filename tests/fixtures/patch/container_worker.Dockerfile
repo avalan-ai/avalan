@@ -5,8 +5,8 @@ ARG TARGETARCH
 COPY container_wheels/requirements.txt /wheelhouse/requirements.txt
 COPY container_wheels/cffi-2.0.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl /wheelhouse/
 COPY container_wheels/cffi-2.0.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl /wheelhouse/
-COPY container_wheels/cryptography-48.0.1-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl /wheelhouse/
-COPY container_wheels/cryptography-48.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl /wheelhouse/
+COPY container_wheels/cryptography-51.0.1-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl /wheelhouse/
+COPY container_wheels/cryptography-51.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl /wheelhouse/
 COPY container_wheels/pycparser-2.23-py3-none-any.whl /wheelhouse/
 
 RUN case "$TARGETARCH" in \

@@ -3368,6 +3368,61 @@
       "review_round": 1,
       "reviewer": "phase12-activation-gateprep",
       "rationale": "The retained Phase 0 clock boundary is security-classified without changing its executable evidence."
+    },
+    {
+      "old": {
+        "id": "PATCH-A-P2-002",
+        "category": "positive",
+        "lifecycle": "active",
+        "active_from_phase": 2,
+        "requirement_ids": [
+          "PATCH-R-0237",
+          "PATCH-R-0238",
+          "PATCH-R-0239",
+          "PATCH-R-0240",
+          "PATCH-R-0241",
+          "PATCH-R-0242",
+          "PATCH-R-0243",
+          "PATCH-R-0244"
+        ],
+        "node_id": "tests/patch/phase_2_contract_test.py::test_patch_phase_2_structured_json_is_closed_and_canonical",
+        "surface": "json_function",
+        "context": "local",
+        "platform": "portable",
+        "operation": "parse",
+        "authority": "selection",
+        "commit_boundary": "preinspection",
+        "evidence_class": "golden",
+        "executable_sha256": "91573369c743eb0814ebdd86341d1c1db76ed99bd6d77c9f1910510d022b1c31"
+      },
+      "new": {
+        "id": "PATCH-A-P2-002",
+        "category": "positive",
+        "lifecycle": "active",
+        "active_from_phase": 2,
+        "requirement_ids": [
+          "PATCH-R-0237",
+          "PATCH-R-0238",
+          "PATCH-R-0239",
+          "PATCH-R-0240",
+          "PATCH-R-0241",
+          "PATCH-R-0242",
+          "PATCH-R-0243",
+          "PATCH-R-0244"
+        ],
+        "node_id": "tests/patch/phase_2_contract_test.py::test_patch_phase_2_structured_json_is_closed_and_canonical",
+        "surface": "json_function",
+        "context": "local",
+        "platform": "portable",
+        "operation": "parse",
+        "authority": "selection",
+        "commit_boundary": "preinspection",
+        "evidence_class": "golden",
+        "executable_sha256": "2fc3e657cbd4e0cc7e6ce284c0111d9b99050024a5bf753f82e78784a1bfe943"
+      },
+      "review_round": 5,
+      "reviewer": "Codex formatting review",
+      "rationale": "Black 26.10.1 changed formatting only. The Python syntax tree is unchanged."
     }
   ],
   "introductions": [
@@ -4458,11 +4513,11 @@
         "authority": "route",
         "commit_boundary": "settlement",
         "evidence_class": "public",
-        "executable_sha256": "ef6efe0d81707ea80562baef392ce1ea2ec3690be82c12b7bf604049741c629d"
+        "executable_sha256": "3d89b541e0c485252d0eb4cd85a152304aafb9e72dd20a5660156c8e7f1abdf8"
       },
       "review_round": 5,
       "reviewer": "phase13-review-turn5",
-      "rationale": "Phase 13 tests authenticated opaque-handle continuation denials over HTTP, including correlation-only and approval-route-only mismatches without a durable-read oracle."
+      "rationale": "Phase 13 tests authenticated opaque-handle continuation denials over HTTP, including correlation-only and approval-route-only mismatches without a durable-read oracle. Black 26.10.1 changed formatting only. The Python syntax tree is unchanged."
     },
     {
       "new": {
@@ -4724,11 +4779,11 @@
         "authority": "test_profile_only",
         "commit_boundary": "no_unapproved_mutation",
         "evidence_class": "phase15_composite_conformance",
-        "executable_sha256": "61f528b769c7e46fb40f53f635ce49685a0ed08902b8507593bb26d671d381d1"
+        "executable_sha256": "d43ac7f855cbca59159c071b673f29b8f9744be71f179284715710c16121fe6b"
       },
       "review_round": 1,
       "reviewer": "phase15-implementation",
-      "rationale": "Focused Phase 15 composite evidence passed; independent final review remains pending."
+      "rationale": "Focused Phase 15 composite evidence passed; independent final review remains pending. Black 26.10.1 changed formatting only. The Python syntax tree is unchanged."
     },
     {
       "new": {
@@ -5334,5 +5389,5 @@
       "rationale": "A unique direct Phase 15 integration owns the configured-limit matrix across provider, ToolManager, and durable boundaries."
     }
   ],
-  "history_sha256": "6e8a8cef8bc285b7fed1d972df95967f63b4c7116b7a3df887e8d51d887f9e83"
+  "history_sha256": "5ca5c730ddbb81abe3e8060a54504b9b7d9810ff550751b4a4146d3a875289e7"
 }

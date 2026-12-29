@@ -219,8 +219,7 @@ class CapabilityEvidence:
         if len(self.evidence_ids) != len(set(self.evidence_ids)):
             raise ConversationValidationError()
         if (
-            self.state
-            in {
+            self.state in {
                 CapabilityEvidenceState.TEST_ONLY,
                 CapabilityEvidenceState.CONFORMANT,
             }
@@ -228,8 +227,7 @@ class CapabilityEvidence:
         ):
             raise ConversationValidationError()
         if (
-            self.state
-            in {
+            self.state in {
                 CapabilityEvidenceState.DORMANT,
                 CapabilityEvidenceState.INCAPABLE,
             }

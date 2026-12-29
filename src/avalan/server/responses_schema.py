@@ -170,8 +170,7 @@ class ResponsesMessageItem(_StrictResponsesValue):
                 )
             return self
         if (
-            self.role
-            not in {
+            self.role not in {
                 MessageRole.USER,
                 MessageRole.SYSTEM,
                 MessageRole.DEVELOPER,

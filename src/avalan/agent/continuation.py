@@ -1641,8 +1641,9 @@ def _validate_claim_receipt(
         or claimed.claim.owner_id != owner_id
         or claimed.claim.lease_expires_at != lease_expires_at
         or claimed.claim.attempt != previous.claim.attempt + 1
-        or claimed.fencing_token
-        != ContinuationFencingToken(int(previous.fencing_token) + 1)
+        or claimed.fencing_token != ContinuationFencingToken(
+            int(previous.fencing_token) + 1
+        )
         or receipt.fencing_token != claimed.fencing_token
         or int(claimed.store_revision) != int(previous.store_revision) + 1
         or claimed.updated_at != claimed_at

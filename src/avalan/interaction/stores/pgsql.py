@@ -2185,8 +2185,7 @@ class PgsqlInteractionStore:
                 if (
                     not allow_task_bound_retention
                     or retention_deadline > now
-                    or lifecycle
-                    not in {
+                    or lifecycle not in {
                         DurableContinuationLifecycle.COMPLETED,
                         DurableContinuationLifecycle.INVALIDATED,
                     }
@@ -4873,8 +4872,7 @@ class PgsqlDurableTaskCoordinator:
             if (
                 run_state is TaskRunState.CANCELLED
                 and attempt_state is TaskAttemptState.ABANDONED
-                and active_segment_state
-                in {
+                and active_segment_state in {
                     TaskAttemptSegmentState.SUSPENDED.value,
                     TaskAttemptSegmentState.ABANDONED.value,
                 }
@@ -4910,8 +4908,7 @@ class PgsqlDurableTaskCoordinator:
                     == TaskAttemptSegmentState.SUSPENDED.value
                 ) or (
                     attempt_state is TaskAttemptState.RUNNING
-                    and active_segment_state
-                    in {
+                    and active_segment_state in {
                         TaskAttemptSegmentState.SUSPENDED.value,
                         TaskAttemptSegmentState.CREATED.value,
                     }
@@ -5947,10 +5944,12 @@ class PgsqlDurableTaskCoordinator:
             or conversation_unit.checkpoint_id != reference.checkpoint_id
             or conversation_unit.execution_segment_id
             != reference.execution_segment_id
-            or conversation_unit.continuation_id
-            != str(continuation.continuation_id)
-            or conversation_unit.continuation_state_revision
-            != int(continuation.state_revision)
+            or conversation_unit.continuation_id != str(
+                continuation.continuation_id
+            )
+            or conversation_unit.continuation_state_revision != int(
+                continuation.state_revision
+            )
         ):
             raise InputValidationError(
                 InputErrorCode.CORRELATION_MISMATCH,
@@ -6942,8 +6941,7 @@ def _validate_cancel_requested_pre_dispatch_claim(
     else:
         startup_provenance_matches = (
             attempt_state is TaskAttemptState.RUNNING
-            and active_segment_state
-            in {
+            and active_segment_state in {
                 TaskAttemptSegmentState.CREATED,
                 TaskAttemptSegmentState.RUNNING,
             }

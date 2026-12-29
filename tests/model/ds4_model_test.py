@@ -823,8 +823,7 @@ def _terminal_item(
     terminals = [
         item
         for item in items
-        if item.kind
-        in {
+        if item.kind in {
             StreamItemKind.STREAM_COMPLETED,
             StreamItemKind.STREAM_ERRORED,
             StreamItemKind.STREAM_CANCELLED,
@@ -2027,8 +2026,7 @@ def test_ds4_generation_stream_parses_dsml_tool_call_tokens(
     tool_call_ids = {
         item.correlation.tool_call_id
         for item in items
-        if item.kind
-        in {
+        if item.kind in {
             StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
             StreamItemKind.TOOL_CALL_READY,
             StreamItemKind.TOOL_CALL_DONE,

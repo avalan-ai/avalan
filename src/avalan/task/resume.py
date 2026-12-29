@@ -139,8 +139,9 @@ class TaskDurableResumeAdmission:
         claimed = self.agent_admission.continuation
         if (
             self.previous_segment.request_id != str(continuation.request_id)
-            or self.previous_segment.continuation_id
-            != str(continuation.continuation_id)
+            or self.previous_segment.continuation_id != str(
+                continuation.continuation_id
+            )
             or self.previous_segment.checkpoint_id != self.record.checkpoint_id
             or claimed.request_id != continuation.request_id
             or claimed.continuation_id != continuation.continuation_id

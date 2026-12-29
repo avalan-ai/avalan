@@ -4384,8 +4384,7 @@ class ExecutionPolicyTest(IsolatedAsyncioTestCase):
                     ),
                     (
                         ShellExecutionErrorCode.UNSUPPORTED_JQ_FEATURE
-                        if jq_filter
-                        not in (
+                        if jq_filter not in (
                             '"unterminated',
                             ".\x01",
                         )

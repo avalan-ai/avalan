@@ -356,8 +356,8 @@ def test_vendors_extra_includes_bedrock_runtime_dependencies() -> None:
     optional_deps = _optional_dependencies()
     vendors = optional_deps["vendors"]
 
-    assert "aioboto3>=15.0.0,<16.0.0" in vendors
-    assert "diffusers>=0.38.0,<0.39.0" in vendors
+    assert "aiobotocore>=3.11.0,<4.0.0" in vendors
+    assert "diffusers>=0.44.0,<0.45.0" in vendors
     assert "safetensors>=0.8.0rc0,<0.9.0" in vendors
 
 
@@ -374,7 +374,8 @@ def test_project_metadata_advertises_python_314_support() -> None:
     project = data["project"]
     specifier = SpecifierSet(str(project["requires-python"]))
 
-    assert "3.11" in specifier
+    assert "3.11.4" not in specifier
+    assert "3.11.5" in specifier
     assert "3.14" in specifier
     assert "3.14.1" in specifier
     assert "3.15" not in specifier
@@ -849,7 +850,7 @@ def test_task_otel_extra_declares_opentelemetry_dependency() -> None:
     )
 
     assert len(requirements) == 1
-    assert requirements[0].specifier == SpecifierSet(">=1.41.1,<2.0.0")
+    assert requirements[0].specifier == SpecifierSet(">=1.45.2,<2.0.0")
     assert requirements[0].marker is None
 
 
@@ -960,7 +961,7 @@ def test_lock_scopes_python_314_install_blockers() -> None:
         "python_version": "3.14",
     }
 
-    assert lock["metadata"]["python-versions"] == ">=3.11,<3.15"
+    assert lock["metadata"]["python-versions"] == ">=3.11.5,<3.15"
 
     for name in (
         "coloredlogs",

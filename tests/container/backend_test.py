@@ -919,8 +919,7 @@ class ContainerBackendTest(TestCase):
                     result.execution.status,
                     (
                         ContainerResultStatus.DENIED
-                        if code
-                        in {
+                        if code in {
                             ContainerBackendDiagnosticCode.IMAGE_DENIED,
                             ContainerBackendDiagnosticCode.PULL_DENIED,
                         }

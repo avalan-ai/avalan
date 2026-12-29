@@ -85,9 +85,7 @@ class SkillsDocumentationExamplesTest(IsolatedAsyncioTestCase):
         direct_file_section = cli_docs.split(
             "For one tracked skill file",
             1,
-        )[
-            1
-        ].split("Operator inspection", 1)[0]
+        )[1].split("Operator inspection", 1)[0]
         self.assertNotIn("--tool skills.", direct_file_section)
 
     async def test_docs_skills_registry_lists_and_reads_pdf_skill(

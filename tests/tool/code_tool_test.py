@@ -1,4 +1,5 @@
 from unittest import IsolatedAsyncioTestCase, main, skipIf
+from unittest.mock import patch
 
 from avalan.entities import ToolCallContext
 from avalan.tool.code import HAS_CODE_DEPENDENCIES, CodeTool
@@ -30,6 +31,21 @@ def run(name: str, stars: int):
     async def test_restricted_builtin(self):
         with self.assertRaises(NameError):
             await self.tool("open('f', 'w')", context=ToolCallContext())
+
+    async def test_missing_restrictions_prevent_execution(self) -> None:
+        for name in (
+            "compile_restricted",
+            "RestrictingNodeTransformer",
+            "safe_globals",
+        ):
+            with (
+                self.subTest(name=name),
+                patch(f"avalan.tool.code.{name}", None),
+            ):
+                with self.assertRaisesRegex(RuntimeError, "RestrictedPython"):
+                    await self.tool(
+                        "def run(): return 1", context=ToolCallContext()
+                    )
 
     async def test_exec_tuple_args(self):
         result = await self.tool(

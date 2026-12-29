@@ -208,6 +208,6 @@
       "provider_capability_catalog"
     ]
   },
-  "contract_inventory_sha256": "7eafd493fdd890c32b94ef81b0e7c624082706a51235ebc1162c9dbb55af74a0",
-  "evidence_sha256": "497bf015ebee6138aabbae18902d4a0465d97e41ed885a0e50740f2e6075d64e"
+  "contract_inventory_sha256": "21eaa59b81b519422c9f965c45ac412ab6b5740ef4898af7649d1fe40934cf98",
+  "evidence_sha256": "ce2830762561256971355596b3a95e9b4a4c70ef4d96edbc2c89c0bb4be79bdf"
 }

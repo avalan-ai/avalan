@@ -118,8 +118,9 @@ class ExecutionDeployment:
                 or fullmatch(r"[^\s@]+@sha256:[0-9a-f]{64}", value) is None
                 for value in self.container_image_digests
             )
-            or self.container_image_digests
-            != tuple(sorted(set(self.container_image_digests)))
+            or self.container_image_digests != tuple(
+                sorted(set(self.container_image_digests))
+            )
         ):
             raise ExecutionDeploymentError("container_image_digests")
 

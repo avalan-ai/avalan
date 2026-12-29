@@ -4437,8 +4437,12 @@ def _is_path_constructor(value: expr, aliases: ArtifactAliases) -> bool:
         isinstance(value, Attribute)
         and isinstance(value.value, Name)
         and value.value.id in aliases.path_modules
-        and value.attr
-        in {"Path", "PurePath", "PurePosixPath", "PureWindowsPath"}
+        and value.attr in {
+            "Path",
+            "PurePath",
+            "PurePosixPath",
+            "PureWindowsPath",
+        }
     )
 
 

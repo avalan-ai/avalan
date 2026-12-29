@@ -452,10 +452,10 @@ def test_anthropic_file_envelopes_cover_streaming_and_non_streaming() -> None:
 
 
 def _bedrock_module() -> Any:
-    aioboto3_stub = types.ModuleType("aioboto3")
-    aioboto3_stub.__spec__ = ModuleSpec("aioboto3", loader=None)
-    aioboto3_stub.Session = MagicMock()
-    with patch.dict(sys.modules, {"aioboto3": aioboto3_stub}):
+    session_stub = types.ModuleType("aiobotocore.session")
+    session_stub.__spec__ = ModuleSpec("aiobotocore.session", loader=None)
+    session_stub.AioSession = MagicMock()
+    with patch.dict(sys.modules, {"aiobotocore.session": session_stub}):
         mod = importlib.import_module("avalan.model.nlp.text.vendor.bedrock")
         importlib.reload(mod)
     return mod
@@ -617,12 +617,12 @@ def test_bedrock_file_envelopes_cover_streaming_and_non_streaming() -> None:
         converse=AsyncMock(), converse_stream=AsyncMock()
     )
     session = MagicMock()
-    session.client.return_value = AsyncContext(fake_client)
-    aioboto3_stub = types.ModuleType("aioboto3")
-    aioboto3_stub.__spec__ = ModuleSpec("aioboto3", loader=None)
-    aioboto3_stub.Session = MagicMock(return_value=session)
+    session.create_client.return_value = AsyncContext(fake_client)
+    session_stub = types.ModuleType("aiobotocore.session")
+    session_stub.__spec__ = ModuleSpec("aiobotocore.session", loader=None)
+    session_stub.AioSession = MagicMock(return_value=session)
 
-    with patch.dict(sys.modules, {"aioboto3": aioboto3_stub}):
+    with patch.dict(sys.modules, {"aiobotocore.session": session_stub}):
         mod = importlib.import_module("avalan.model.nlp.text.vendor.bedrock")
         importlib.reload(mod)
         exit_stack = AsyncExitStack()
@@ -714,11 +714,11 @@ def test_bedrock_file_envelopes_cover_streaming_and_non_streaming() -> None:
 def test_bedrock_rejects_unsupported_file_references_safely(
     file_payload: dict[str, Any], error_match: str
 ) -> None:
-    aioboto3_stub = types.ModuleType("aioboto3")
-    aioboto3_stub.__spec__ = ModuleSpec("aioboto3", loader=None)
-    aioboto3_stub.Session = MagicMock()
+    session_stub = types.ModuleType("aiobotocore.session")
+    session_stub.__spec__ = ModuleSpec("aiobotocore.session", loader=None)
+    session_stub.AioSession = MagicMock()
 
-    with patch.dict(sys.modules, {"aioboto3": aioboto3_stub}):
+    with patch.dict(sys.modules, {"aiobotocore.session": session_stub}):
         mod = importlib.import_module("avalan.model.nlp.text.vendor.bedrock")
         importlib.reload(mod)
         client = mod.BedrockClient(exit_stack=AsyncExitStack())

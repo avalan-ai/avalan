@@ -1,6 +1,6 @@
 # Installation
 
-Avalan supports Python 3.11 through 3.14.
+Avalan supports Python 3.11.5 through 3.14.
 
 ## Installation options
 
@@ -39,7 +39,7 @@ metrics, and `task-otel` for traces.
 > The `vllm` extra is intentionally empty while vLLM depends on vulnerable
 > `diskcache` releases without an upstream fix. Install vLLM separately if you
 > accept that dependency. `markitdown` document conversion in the `memory`
-> extra is currently limited to Python 3.11 through 3.13 by upstream
+> extra is currently limited to Python 3.11.5 through 3.13 by upstream
 > dependencies. The pinned `torchvision` release used by the `vision` extra
 > also excludes Python 3.14.1, and the `memory` extra omits `psycopg-binary`
 > on Python 3.14 until compatible wheels are published.
@@ -82,7 +82,7 @@ Start a new poetry project, specify the python version, and add avalan with
 
 ```bash
 mkdir avalan-test/ && cd avalan-test/
-poetry init --no-interaction --python=">=3.11,<3.15"
+poetry init --no-interaction --python=">=3.11.5,<3.15"
 poetry add "avalan[all]" --no-cache
 ```
 

@@ -860,8 +860,7 @@ class CreateResponseSSEEventsTestCase(IsolatedAsyncioTestCase):
         model_deltas = [
             (event, data["delta"])
             for event, data in event_data
-            if event
-            in {
+            if event in {
                 "response.reasoning_text.delta",
                 "response.output_text.delta",
             }
@@ -3476,8 +3475,7 @@ class CreateResponseSSEEventsTestCase(IsolatedAsyncioTestCase):
         live_indexes = [
             index
             for index, event in enumerate(events)
-            if event
-            in {
+            if event in {
                 "response.tool_execution.output",
                 "response.tool_execution.progress",
             }

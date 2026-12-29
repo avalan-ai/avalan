@@ -95,8 +95,7 @@ class _DeterministicMatrixRuntime:
         if not request.authorized:
             raise conversation.ConversationAuthorizationError()
         if any(
-            row.binding.provider_family
-            not in {
+            row.binding.provider_family not in {
                 conversation.ProviderFamily.OPENAI,
                 conversation.ProviderFamily.AZURE_OPENAI,
             }

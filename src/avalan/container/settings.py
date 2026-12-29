@@ -704,8 +704,10 @@ class ContainerMountDeclaration:
             _assert_host_path(self.source, "source")
         assert not (
             access is ContainerMountAccess.WRITE
-            and mount_type
-            not in {ContainerMountType.SCRATCH, ContainerMountType.OUTPUT}
+            and mount_type not in {
+                ContainerMountType.SCRATCH,
+                ContainerMountType.OUTPUT,
+            }
         ), "only scratch and output mounts may be writable"
         object.__setattr__(self, "mount_type", mount_type)
         object.__setattr__(self, "access", access)

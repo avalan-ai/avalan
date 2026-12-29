@@ -54,7 +54,7 @@ from json import dumps
 from re import sub
 from typing import Any, AsyncIterator, Mapping, NoReturn, cast
 
-from aioboto3 import Session as Boto3Session
+from aiobotocore.session import AioSession
 
 
 def _mutable_provider_json(value: object) -> object:
@@ -565,7 +565,7 @@ class BedrockClient(TextGenerationVendor):
     _endpoint_url: str | None
     _exit_stack: AsyncExitStack
     _region_name: str | None
-    _session: Boto3Session
+    _session: AioSession
 
     def __init__(
         self,
@@ -574,7 +574,7 @@ class BedrockClient(TextGenerationVendor):
         region_name: str | None = None,
         endpoint_url: str | None = None,
     ) -> None:
-        self._session = Boto3Session()
+        self._session = AioSession()
         self._region_name = region_name
         self._endpoint_url = endpoint_url
         self._exit_stack = exit_stack
@@ -588,7 +588,7 @@ class BedrockClient(TextGenerationVendor):
             if self._endpoint_url:
                 kwargs["endpoint_url"] = self._endpoint_url
             self._client = await self._exit_stack.enter_async_context(
-                self._session.client("bedrock-runtime", **kwargs)
+                self._session.create_client("bedrock-runtime", **kwargs)
             )
         return self._client
 
@@ -685,8 +685,9 @@ class BedrockClient(TextGenerationVendor):
         if _bedrock_error_code(error) != "ValidationException":
             return False
         return (
-            "model identifier is invalid"
-            in _bedrock_error_message(error).lower()
+            "model identifier is invalid" in _bedrock_error_message(
+                error
+            ).lower()
         )
 
     def _raise_invalid_model_identifier(

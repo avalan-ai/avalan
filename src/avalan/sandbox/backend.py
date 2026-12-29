@@ -920,8 +920,7 @@ class SandboxFakeBackend(SandboxAsyncBackend):
         except SandboxBackendError as exc:
             status = (
                 SandboxResultStatus.DENIED
-                if exc.diagnostic.code
-                in {
+                if exc.diagnostic.code in {
                     SandboxBackendDiagnosticCode.EXECUTABLE_DENIED,
                     SandboxBackendDiagnosticCode.PATH_DENIED,
                 }

@@ -206,12 +206,14 @@ def test_patch_phase_2_structured_json_is_closed_and_canonical() -> None:
     assert first.canonical_bytes == escaped.canonical_bytes
     assert first.digest == escaped.digest
     assert (
-        b'additionalProperties":false'
-        in DORMANT_PARAMETER_DESCRIPTORS[0].schema_bytes
+        b'additionalProperties":false' in DORMANT_PARAMETER_DESCRIPTORS[
+            0
+        ].schema_bytes
     )
     assert (
-        b'additionalProperties":false'
-        in DORMANT_PARAMETER_DESCRIPTORS[1].schema_bytes
+        b'additionalProperties":false' in DORMANT_PARAMETER_DESCRIPTORS[
+            1
+        ].schema_bytes
     )
     assert tuple(item.operation for item in DORMANT_PARAMETER_DESCRIPTORS) == (
         OperationType.EDIT,

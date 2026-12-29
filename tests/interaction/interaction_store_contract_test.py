@@ -769,8 +769,9 @@ def test_trusted_default_resolution_derives_stored_default() -> None:
         interaction_api, "_new_trusted_default_resolution_command"
     )
     assert (
-        "proposed_resolution"
-        not in signature(TrustedDefaultResolutionRequest).parameters
+        "proposed_resolution" not in signature(
+            TrustedDefaultResolutionRequest
+        ).parameters
     )
 
 
@@ -1528,12 +1529,14 @@ def test_direct_and_scope_cancellation_have_distinct_fixed_scopes() -> None:
     assert scope_cancel.status is ResolutionStatus.CANCELLED
     assert scope_cancel.cancellation_scope is CancellationScope.CONTAINING_RUN
     assert (
-        "status"
-        not in signature(TerminalizeInteractionScopeCommand).parameters
+        "status" not in signature(
+            TerminalizeInteractionScopeCommand
+        ).parameters
     )
     assert (
-        "cancellation_scope"
-        not in signature(TerminalizeInteractionScopeCommand).parameters
+        "cancellation_scope" not in signature(
+            TerminalizeInteractionScopeCommand
+        ).parameters
     )
     with pytest.raises(TypeError):
         TerminalizeInteractionScopeCommand(

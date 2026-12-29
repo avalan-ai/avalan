@@ -360,7 +360,7 @@ def _phase14_provider_source_sha256() -> str:
     return target
 
 
-def _phase15_provider_source_sha256() -> str:
+def _current_provider_source_sha256() -> str:
     transition = _load_json(_PHASE15_PROVIDER_TRANSITION_PATH)
     assert transition["phase"] == 15
     assert transition["kind"] == "reviewed_provider_source_transition"
@@ -377,7 +377,21 @@ def _phase15_provider_source_sha256() -> str:
     )
     assert source["from_size"] == _PRE_PHASE15_PROVIDER_SOURCE_SIZE
     assert source["from_sha256"] == _PRE_PHASE15_PROVIDER_SOURCE_SHA256
-    target = source["to_sha256"]
+    formatting = _load_json(
+        _PHASE15_PROVIDER_TRANSITION_PATH.with_name(
+            "provider_transition.black_26_10.json"
+        )
+    )
+    digest = formatting.pop("canonical_sha256")
+    assert digest == _canonical_digest(formatting)
+    formatted = next(
+        _mapping(value)
+        for value in _sequence(formatting["transitions"])
+        if _mapping(value)["path"] == source["path"]
+    )
+    assert formatted["from_sha256"] == source["to_sha256"]
+    assert formatted["from_size"] == source["to_size"]
+    target = formatted["to_sha256"]
     assert type(target) is str
     return target
 
@@ -385,7 +399,7 @@ def _phase15_provider_source_sha256() -> str:
 def _assert_phase0_provider_source_integrity(source: str) -> None:
     assert (
         _phase0_provider_source_digest(source)
-        == _phase15_provider_source_sha256()
+        == _current_provider_source_sha256()
     ), (
         "Phase 0 provider source integrity drifted; rotate the immutable "
         "anchor only through a reviewed provider phase transition"
@@ -1914,10 +1928,10 @@ def test_no_production_conversation_dispatch_or_advertisement() -> None:
     }
     adapter_source = _ADAPTER_PATH.read_text(encoding="utf-8")
     assert sha256(_ADAPTER_PATH.read_bytes()).hexdigest() == (
-        _phase15_provider_source_sha256()
+        _current_provider_source_sha256()
     )
     assert _phase0_provider_source_digest(adapter_source) == (
-        _phase15_provider_source_sha256()
+        _current_provider_source_sha256()
     )
 
     typed_fields = _mapping(create_policy["typed_sdk_create_fields"])

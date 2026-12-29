@@ -1913,8 +1913,7 @@ async def test_max_one_operational_capacity_recovers_after_retirement() -> (
     tuple(
         item
         for item in conversation.StoreAwaitBoundary
-        if item
-        not in {
+        if item not in {
             conversation.StoreAwaitBoundary.IDEMPOTENCY_RECONCILE_BEGIN,
             conversation.StoreAwaitBoundary.ROLLBACK,
             conversation.StoreAwaitBoundary.ROLLBACK_BEGIN,

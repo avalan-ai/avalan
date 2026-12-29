@@ -95,8 +95,9 @@ async def resolve_submission_definition(
             ),
             observability_sink=(
                 client._observability_sink
-                if definition.observability.sinks
-                != (ObservabilitySinkType.NOOP,)
+                if definition.observability.sinks != (
+                    ObservabilitySinkType.NOOP,
+                )
                 else None
             ),
         ),

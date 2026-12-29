@@ -1176,8 +1176,10 @@ class PatchProtocolOrchestrationAdapter:
         """Bind one active flow or task profile to exact durable authority."""
         if (
             type(profile) is not PatchProtocolProfile
-            or profile.surface
-            not in {PatchProtocolSurface.FLOW, PatchProtocolSurface.TASK}
+            or profile.surface not in {
+                PatchProtocolSurface.FLOW,
+                PatchProtocolSurface.TASK,
+            }
             or type(identity) is not PatchProtocolIdentity
             or type(parser) is not PatchRequestParser
             or not callable(getattr(coordinator, "plan", None))
@@ -1986,8 +1988,7 @@ class PatchProtocolProviderAdapter:
         """Bind one complete provider profile to the selected patch runtime."""
         if (
             type(profile) is not PatchProtocolProfile
-            or profile.surface
-            not in {
+            or profile.surface not in {
                 PatchProtocolSurface.PROVIDER_FREEFORM,
                 PatchProtocolSurface.PROVIDER_NATIVE,
             }
@@ -2079,8 +2080,9 @@ class PatchProtocolProviderAdapter:
             or type(origin) is not PatchProtocolProviderItemOrigin
             or origin is not PatchProtocolProviderItemOrigin.CURRENT
             or call.provider_profile != self._provider_profile
-            or call.correlation
-            != self.correlation_for(call.tool_call_id, call.retransmission_key)
+            or call.correlation != self.correlation_for(
+                call.tool_call_id, call.retransmission_key
+            )
         ):
             raise PatchProtocolError("patch provider dispatch is unavailable")
         accumulator = PatchInputAccumulator(self._limits())

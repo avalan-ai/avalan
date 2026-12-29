@@ -310,8 +310,7 @@ def _profile(
             state=state,
             evidence_ids=(
                 (f"evidence-{index}",)
-                if state
-                in {
+                if state in {
                     CapabilityEvidenceState.CONFORMANT,
                     CapabilityEvidenceState.TEST_ONLY,
                 }
@@ -1927,8 +1926,9 @@ async def test_hardening_operational_edges_are_bounded(
     try:
         timeout_health = await _wait_for_worker_health(
             stop_timeout_worker,
-            lambda health: health.state
-            is (security.ConversationWorkerState.FAILED),
+            lambda health: health.state is (
+                security.ConversationWorkerState.FAILED
+            ),
         )
         assert timeout_health.state is security.ConversationWorkerState.FAILED
     finally:
@@ -1955,8 +1955,9 @@ async def test_hardening_operational_edges_are_bounded(
             outer_gate.set()
             outer_health = await _wait_for_worker_health(
                 stop_outer_worker,
-                lambda health: health.state
-                is (security.ConversationWorkerState.FAILED),
+                lambda health: health.state is (
+                    security.ConversationWorkerState.FAILED
+                ),
             )
             assert outer_health.state is (
                 security.ConversationWorkerState.FAILED

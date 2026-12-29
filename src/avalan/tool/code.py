@@ -43,18 +43,18 @@ from time import perf_counter
 from typing import Any, cast
 
 try:
-    from RestrictedPython import (
-        RestrictingNodeTransformer,
-        compile_restricted,
-        safe_globals,
-    )
-
-    HAS_CODE_DEPENDENCIES = True
+    from RestrictedPython import Guards, transformer
+    from RestrictedPython import compile as restricted_compile
 except ImportError:
     HAS_CODE_DEPENDENCIES = False
     RestrictingNodeTransformer = None
     compile_restricted = None
     safe_globals = None
+else:
+    HAS_CODE_DEPENDENCIES = True
+    RestrictingNodeTransformer = transformer.RestrictingNodeTransformer
+    compile_restricted = restricted_compile.compile_restricted
+    safe_globals = Guards.safe_globals
 
 
 _AST_GREP_CLEANUP_SECONDS = 5.0
@@ -97,6 +97,12 @@ class CodeTool(Tool):
         **kwargs: Any,
     ) -> str:
         _ = context
+        if (
+            compile_restricted is None
+            or RestrictingNodeTransformer is None
+            or safe_globals is None
+        ):
+            raise RuntimeError("Code execution requires RestrictedPython")
         locals_dict: dict[str, Any] = {}
         byte_code = compile_restricted(
             code,

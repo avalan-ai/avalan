@@ -3913,8 +3913,7 @@ def _item(
         kind=kind,
         channel=(
             StreamChannel.CONTROL
-            if kind
-            in {
+            if kind in {
                 StreamItemKind.STREAM_COMPLETED,
                 StreamItemKind.STREAM_CANCELLED,
                 StreamItemKind.STREAM_ERRORED,

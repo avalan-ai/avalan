@@ -608,8 +608,7 @@ class ConversationCheckpoint:
             raise ConversationValidationError()
         if (
             self.timestamps.tombstoned_at is not None
-            and self.lifecycle
-            not in {
+            and self.lifecycle not in {
                 CheckpointLifecycle.TOMBSTONED,
                 CheckpointLifecycle.DELETED,
             }

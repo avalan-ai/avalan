@@ -5333,8 +5333,7 @@ class StreamContractTestCase(TestCase):
             [
                 item.correlation.tool_call_id
                 for item in validated
-                if item.kind
-                in {
+                if item.kind in {
                     StreamItemKind.TOOL_EXECUTION_COMPLETED,
                     StreamItemKind.TOOL_EXECUTION_ERROR,
                     StreamItemKind.TOOL_EXECUTION_CANCELLED,
@@ -5959,8 +5958,7 @@ class StreamContractTestCase(TestCase):
         )
         self.assertFalse(
             any(
-                item.kind
-                in {
+                item.kind in {
                     StreamItemKind.STREAM_DIAGNOSTIC,
                     StreamItemKind.TOOL_CALL_READY,
                 }
@@ -7604,8 +7602,7 @@ class StreamContractTestCase(TestCase):
             [
                 item.kind
                 for item in items
-                if item.kind
-                in {
+                if item.kind in {
                     StreamItemKind.REASONING_DELTA,
                     StreamItemKind.REASONING_DONE,
                 }
@@ -9092,8 +9089,7 @@ class StreamContractTestCase(TestCase):
         )
         self.assertFalse(
             any(
-                event.kind
-                in {
+                event.kind in {
                     StreamItemKind.REASONING_DELTA,
                     StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                     StreamItemKind.TOOL_CALL_READY,
@@ -9134,8 +9130,7 @@ class StreamContractTestCase(TestCase):
         )
         self.assertFalse(
             any(
-                event.kind
-                in {
+                event.kind in {
                     StreamItemKind.TOOL_CALL_ARGUMENT_DELTA,
                     StreamItemKind.TOOL_CALL_READY,
                     StreamItemKind.TOOL_CALL_DONE,

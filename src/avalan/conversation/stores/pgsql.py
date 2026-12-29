@@ -2252,10 +2252,12 @@ class PgsqlConversationStore:
             or str(authority_digest(checkpoint.authority))
             != str(authority_key)
             or checkpoint.lifecycle is not lifecycle
-            or checkpoint.identity.execution_segment_id
-            != _row_str(row, "execution_segment_id")
-            or checkpoint.identity.sequence
-            != _row_int(row, "checkpoint_sequence")
+            or checkpoint.identity.execution_segment_id != _row_str(
+                row, "execution_segment_id"
+            )
+            or checkpoint.identity.sequence != _row_int(
+                row, "checkpoint_sequence"
+            )
             or checkpoint.integrity is None
         ):
             raise ConversationStorageError()
@@ -2436,8 +2438,9 @@ class PgsqlConversationStore:
         )
         if (
             str(reference.continuation_id) != _row_str(row, "continuation_id")
-            or reference.state_revision
-            != _row_int(row, "continuation_state_revision")
+            or reference.state_revision != _row_int(
+                row, "continuation_state_revision"
+            )
             or str(reference.digest) != _row_str(row, "continuation_digest")
             or continuation_definition_digest(reference.definition)
             != _row_str(row, "definition_digest")

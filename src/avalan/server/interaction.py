@@ -1289,16 +1289,16 @@ async def poll_input_request(
         segment = entry.segment
         if (
             segment is not None
-            and record.request.state
-            in {
+            and record.request.state in {
                 RequestState.ANSWERED,
                 RequestState.DECLINED,
                 RequestState.TIMED_OUT,
             }
             and (
                 transport == "stream"
-                or "text/event-stream"
-                in request.headers.get("accept", "").lower()
+                or "text/event-stream" in request.headers.get(
+                    "accept", ""
+                ).lower()
             )
         ):
             segment.claim_resume()
@@ -1309,8 +1309,7 @@ async def poll_input_request(
             )
         if (
             segment is not None
-            and record.request.state
-            in {
+            and record.request.state in {
                 RequestState.ANSWERED,
                 RequestState.DECLINED,
                 RequestState.TIMED_OUT,
@@ -1850,8 +1849,10 @@ def _validate_server_authorization(
         raise _ServerHTTPError.forbidden()
     if (
         decision.allowed
-        and operation
-        in {InteractionOperation.INSPECT, InteractionOperation.WAIT}
+        and operation in {
+            InteractionOperation.INSPECT,
+            InteractionOperation.WAIT,
+        }
         and decision.disclosure is not InteractionDisclosure.FULL
     ):
         raise _ServerHTTPError.forbidden()

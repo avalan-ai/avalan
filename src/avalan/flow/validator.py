@@ -2123,8 +2123,7 @@ def _validate_condition_shape(
                 )
             )
     elif (
-        operator
-        not in {
+        operator not in {
             FlowConditionOperator.IN,
             FlowConditionOperator.NOT_IN,
         }

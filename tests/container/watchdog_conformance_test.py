@@ -218,8 +218,7 @@ class ContainerWatchdogConformanceTest(TestCase):
                         deadlines=ContainerLifecycleDeadlines(
                             cleanup_seconds=_WATCHDOG_SECONDS,
                         ),
-                        force_kill=operation
-                        in {
+                        force_kill=operation in {
                             ContainerBackendOperation.STOP,
                             ContainerBackendOperation.KILL,
                         },

@@ -313,8 +313,7 @@ def test_patch_phase_13_continuation_requirements() -> None:
                 (
                     tuple(response.status_code for response in responses),
                     tuple(
-                        response.json()
-                        == {
+                        response.json() == {
                             "error": {
                                 "code": "patch.operation_unavailable",
                                 "message": "Patch operation unavailable.",

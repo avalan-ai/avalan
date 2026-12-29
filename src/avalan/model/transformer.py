@@ -246,8 +246,7 @@ class TransformerModel(Engine, ABC):
                             # Defines whether this token should be skipped when
                             # decoding
                             special=False,
-                        )
-                        for token in self._settings.special_tokens
+                        ) for token in self._settings.special_tokens
                     ]
                 }
             )

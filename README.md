@@ -42,7 +42,7 @@ With Avalan, you can:
 
 ## 📦 Install
 
-Avalan supports Python 3.11 through 3.14.
+Avalan supports Python 3.11.5 through 3.14.
 
 ### 🍺 Homebrew (macOS)
 

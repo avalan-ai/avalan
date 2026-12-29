@@ -211,8 +211,7 @@ class ServedResponsesTurnPlan:
         if type(self.streaming) is not bool:
             raise ConversationValidationError()
         if type(self.hardening_required) is not bool or (
-            self.hardening_required
-            != (
+            self.hardening_required != (
                 type(self.hardening_hook)
                 is ConversationHardeningCoordinatorHook
             )

@@ -255,13 +255,14 @@ class ActivationManifest:
         )
         if (
             any(
-                value
-                not in {ConversationMode.STATELESS, ConversationMode.STORED}
+                value not in {
+                    ConversationMode.STATELESS,
+                    ConversationMode.STORED,
+                }
                 for value in self.required_modes
             )
             or any(
-                value
-                not in {
+                value not in {
                     ReasoningContext.CURRENT_TURN,
                     ReasoningContext.ALL_TURNS,
                 }
@@ -320,8 +321,9 @@ class ActivationManifest:
         if (
             set(actual_keys) != expected_keys
             or len(actual_keys) != len(expected_keys)
-            or actual_keys
-            != tuple(sorted(actual_keys, key=_cross_product_sort))
+            or actual_keys != tuple(
+                sorted(actual_keys, key=_cross_product_sort)
+            )
         ):
             raise ConversationValidationError()
         for row in self.evidence:
@@ -770,8 +772,7 @@ def _validate_native_provider_form(
             raise ConversationValidationError()
         return
     if binding.provider_family is not ProviderFamily.AZURE_OPENAI or (
-        api_form
-        not in {
+        api_form not in {
             ProviderApiForm.AZURE_OPENAI_V1,
             ProviderApiForm.AZURE_OPENAI_V1_PREVIEW,
         }

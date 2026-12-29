@@ -119,8 +119,7 @@ def _item(
         terminal_outcome=terminal_outcome,
         visibility=(
             StreamVisibility.PRIVATE
-            if kind
-            in (
+            if kind in (
                 StreamItemKind.REASONING_DELTA,
                 StreamItemKind.REASONING_DONE,
             )
