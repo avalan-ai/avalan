@@ -4,7 +4,7 @@ from types import ModuleType
 from unittest import TestCase
 from unittest.mock import MagicMock, patch
 
-from avalan.server import agents_server
+from avalan.server import A2AAuthentication, agents_server
 
 
 class AgentsServerHttpTestCase(TestCase):
@@ -105,12 +105,7 @@ class AgentsServerHttpTestCase(TestCase):
         app.include_router.assert_any_call(self.chat_router, prefix="/o")
         app.include_router.assert_any_call(self.responses_router, prefix="/o")
         app.include_router.assert_any_call(self.engine_router)
-        self.install_a2a_routes.assert_called_once_with(
-            app,
-            prefix="/a2a",
-            name="run",
-            description=None,
-        )
+        self.install_a2a_routes.assert_not_called()
         app.include_router.assert_any_call(mcp_router, prefix="/m")
         self.Config.assert_called_once_with(
             app, host="h", port=8080, reload=False
@@ -132,6 +127,7 @@ class AgentsServerHttpTestCase(TestCase):
 
         mcp_router = MagicMock(name="mcp_router")
         interaction_configuration = MagicMock(name="interaction_configuration")
+        authentication = MagicMock(spec=A2AAuthentication)
         interaction_events: list[str] = []
         self.install_a2a_routes.side_effect = lambda *_args, **_kwargs: (
             interaction_events.append("routes")
@@ -165,6 +161,8 @@ class AgentsServerHttpTestCase(TestCase):
                     mcp_prefix="/m",
                     openai_prefix="/o",
                     a2a_prefix="/custom",
+                    protocols={"a2a": set()},
+                    a2a_authentication=authentication,
                     mcp_name="run",
                     mcp_description=None,
                     interaction_configuration=interaction_configuration,
@@ -179,6 +177,7 @@ class AgentsServerHttpTestCase(TestCase):
         self.install_a2a_routes.assert_called_once_with(
             app,
             prefix="/custom",
+            a2a_authentication=authentication,
             name="run",
             description=None,
         )

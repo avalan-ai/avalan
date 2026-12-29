@@ -37,7 +37,10 @@ from avalan.task.container_transport import (
 )
 from avalan.task.definition import TaskContainerExecutionSettings
 from avalan.task.deployment import ExecutionDeploymentError
-from avalan.task.deployment_catalog import ExecutionDeploymentBinding
+from avalan.task.deployment_catalog import (
+    ExecutionDeploymentBinding,
+    ExecutionDeploymentCatalog,
+)
 from avalan.task.provenance import TriggerInvocationContext
 from avalan.task.store import TaskExecutionContext
 
@@ -131,6 +134,57 @@ class ContainerTransportTest(IsolatedAsyncioTestCase):
             shutdown_requested=False,
             ownership=self.owner,
         )
+
+    async def test_catalog_rejects_an_unapproved_invocation_image(
+        self,
+    ) -> None:
+        """Keep a deployment with an unapproved image out of the catalog."""
+        binding = self.binding
+        assert binding is not None
+        catalog = ExecutionDeploymentCatalog(
+            allowed_runtime_options=tuple(
+                option.name for option in binding.manifest.runtime_options
+            ),
+            container_invocation_images=(
+                "other.invalid/agent@sha256:" + "b" * 64,
+            ),
+        )
+        with self.assertRaisesRegex(
+            ExecutionDeploymentError, "container.command_protocol"
+        ):
+            await catalog.register(binding)
+        with self.assertRaisesRegex(
+            ExecutionDeploymentError, "binding.unavailable"
+        ):
+            await catalog.resolve(binding.manifest.execution_deployment_id)
+
+    async def test_confirmed_cleanup_releases_invocation_mount(self) -> None:
+        """Release the staged invocation once its backend confirms cleanup."""
+        result = ContainerManagedLifecycleResult(
+            execution=ContainerExecutionResult(
+                status=ContainerResultStatus.COMPLETED, exit_code=0
+            ),
+            cleanup_completed=True,
+        )
+        staged: list[Path] = []
+
+        async def complete(
+            *args: object, **kwargs: object
+        ) -> ContainerManagedLifecycleResult:
+            (invocation,) = self.owner.pending
+            self.assertTrue(
+                (invocation.directory / "invocation.json").is_file()
+            )
+            staged.append(invocation.directory)
+            return result
+
+        with patch(
+            "avalan.task.container_transport.run_container_managed_lifecycle",
+            new=complete,
+        ):
+            self.assertIs(await self.run_transport(), result)
+        self.assertEqual(self.owner.pending, ())
+        self.assertFalse(staged[0].exists())
 
     async def test_uncertain_exception_and_quarantine_preserve_recovery_handle(
         self,

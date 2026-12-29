@@ -4,7 +4,7 @@
   "exclusions": [
     {
       "path": "src/avalan/cli/__main__.py",
-      "line": 5338,
+      "line": 5347,
       "text": "    main()  # pragma: no cover"
     },
     {
@@ -440,7 +440,7 @@
       188,
       189,
       190,
-      5338
+      5347
     ],
     "src/avalan/cli/commands/agent.py": [
       691,
@@ -1568,8 +1568,8 @@
       29
     ],
     "src/avalan/server/__init__.py": [
-      49,
-      50
+      54,
+      55
     ],
     "src/avalan/server/interaction.py": [
       123,
@@ -2978,5 +2978,5 @@
     ]
   },
   "coverage_configuration": "none",
-  "snapshot_sha256": "a2e066399b87a92207371d5ef8f8bb46bbecef6625b3a72ea0081daa9512fca2"
+  "snapshot_sha256": "7f8052a38db55a373ee656627db766809fe22f0345ceebf468bb647f0f00329f"
 }

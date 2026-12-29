@@ -236,17 +236,20 @@ The same agent can be served through multiple protocols.
 protocols = ["openai:responses,completion", "mcp", "a2a", "flow"]
 ```
 
-Run the server with the CLI command for agent serving:
+Save this section in your agent file and supply the caller's token through
+the `INVOICE_AGENT_TOKEN` environment variable. See
+[A2A authentication and migration](TOOLS.md#a2a-authentication-and-migration).
 
 ```sh
-avalan agent serve docs/examples/agent_tool.toml --host 127.0.0.1 --port 9001
+avalan agent serve agent.toml --host 127.0.0.1 --port 9001 \
+    --a2a-bearer-env billing:extractor=INVOICE_AGENT_TOKEN
 ```
 
 Then connect clients through the protocol they already support:
 
 - OpenAI-compatible clients use `/v1` for completions and Responses.
 - MCP clients use `/mcp` and call the configured MCP tool name.
-- A2A clients use `/a2a` and call the configured agent skill.
+- A2A clients send a Bearer token to `/a2a` and call the configured skill.
 - Flow clients use the co-hosted flow API surface when `flow` is enabled.
 
 This lets one agent definition serve local tools, hosted model calls,

@@ -581,6 +581,24 @@ _TRIGGER_EXECUTION_PROVIDER_EVIDENCE_NODES = (
     "tests/task/stores/deployment_resume_e2e_test.py::DeploymentResumeE2ETest::test_modified_old_deployment_rejects_resumed_dispatch",
     "tests/interaction/stores/conversation_atomic_pgsql_test.py::test_fresh_worker_applies_atomic_conversation_answer_once",
 )
+_A2A_PROVIDER_TRANSITION_PATH = (
+    "tests/fixtures/conversation/provider_transition.a2a_authentication.json"
+)
+_A2A_PROVIDER_TRANSITION_CANONICAL_SHA256 = (
+    "da945382965fde0eaf017be6cfeba35ba81f18c4b3719f7d58a8001089e97557"
+)
+_A2A_PROVIDER_BYTE_TRANSITIONS = {
+    "src/avalan/server/__init__.py": (
+        19999,
+        "fece0ed20d3fabf00a432f3d838460bd7a4fccbaa734e4ea4445a4aca7a4601e",
+        19926,
+        "504722ceeac5234b24cba6996846390ca93a5b6fc73f41eff9c28d0b887826c1",
+    ),
+}
+_A2A_PROVIDER_EVIDENCE_NODES = (
+    "tests/server/server_protocols_test.py::TestNormalizeProtocols::test_defaults_never_expose_a2a",
+    "tests/server/agents_server_http_test.py::AgentsServerHttpTestCase::test_agents_server_custom_a2a_prefix",
+)
 _PHASE15_PROVIDER_TRANSITION_PATH = (
     "tests/fixtures/conversation/provider_transition.phase15.json"
 )
@@ -2377,6 +2395,11 @@ def verify_gate_source_isolation(
             else {}
         ),
         (
+            _a2a_provider_transitions(root)
+            if (root / _A2A_PROVIDER_TRANSITION_PATH).is_file()
+            else {}
+        ),
+        (
             _trigger_execution_provider_transitions(root)
             if (root / _TRIGGER_EXECUTION_PROVIDER_TRANSITION_PATH).is_file()
             else {}
@@ -3290,6 +3313,11 @@ def _validate_phase0_provider_byte_anchors(root: Path) -> None:
         (
             _task_submission_provider_transitions(root)
             if (root / _TASK_SUBMISSION_PROVIDER_TRANSITION_PATH).is_file()
+            else {}
+        ),
+        (
+            _a2a_provider_transitions(root)
+            if (root / _A2A_PROVIDER_TRANSITION_PATH).is_file()
             else {}
         ),
         (
@@ -4761,6 +4789,22 @@ def _trigger_execution_provider_transitions(
         change="trigger_execution",
         reviewer="trigger-execution-review",
         label="Trigger execution provider transition",
+    )
+
+
+def _a2a_provider_transitions(
+    root: Path,
+) -> dict[str, tuple[int, str, int, str]]:
+    """Verify the authenticated A2A registration change."""
+    return _reviewed_source_transition(
+        root,
+        path=_A2A_PROVIDER_TRANSITION_PATH,
+        expected_digest=_A2A_PROVIDER_TRANSITION_CANONICAL_SHA256,
+        byte_transitions=_A2A_PROVIDER_BYTE_TRANSITIONS,
+        evidence_nodes=_A2A_PROVIDER_EVIDENCE_NODES,
+        change="a2a_authentication",
+        reviewer="a2a-authentication-review",
+        label="A2A authentication provider transition",
     )
 
 

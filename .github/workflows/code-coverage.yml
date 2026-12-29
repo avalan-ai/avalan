@@ -68,6 +68,11 @@ jobs:
             tests/interaction/rejected_result_type_contract_test.py \
             tests/interaction/rejected_store_trust_boundary_type_contract_test.py
 
+      - name: Verify A2A authentication and task isolation with the installed SDK
+        run: |
+          poetry run pytest -q tests/server/a2a_auth_test.py \
+            tests/input/a2a_contract_test.py tests/input/failure_matrix_a2a_e2e_test.py
+
       - name: Run coverage
         env:
           AVALAN_TASK_TEST_POSTGRESQL_ADMIN_DSN: postgresql://postgres:postgres@127.0.0.1:5432/postgres

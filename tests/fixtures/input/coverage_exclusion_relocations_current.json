@@ -1,21 +1,21 @@
 {
   "schema_version": 2,
   "baseline_snapshot_sha256": "111cfc4a1b6b5c85a550d458aa6906d73360c7f939b0c9e01e4dcbaa3587041c",
-  "current_snapshot_sha256": "a2e066399b87a92207371d5ef8f8bb46bbecef6625b3a72ea0081daa9512fca2",
+  "current_snapshot_sha256": "7f8052a38db55a373ee656627db766809fe22f0345ceebf468bb647f0f00329f",
   "directives": {
     "added": 12,
     "removed": 0,
     "relocated": 17,
-    "sha256": "0806907f37fa9ab5e0914a45706519aefa1d460439b91e2a20999efd883f687d"
+    "sha256": "d089b552294175ef5f00bc03d5ab87e68952445395e7e03331b20372022729ae"
   },
   "report_lines": {
     "added": 1506,
     "removed": 340,
-    "sha256": "cf0ce2673a816931ad59d778d81278ace709660ba04f299378e06f0eab2ae875"
+    "sha256": "ef8744f92bd40e6b96f85afbb6bf47709227b52dc9098a165501c4411fff08ee"
   },
   "review": {
-    "reviewed_by": "trigger CLI exclusion audit",
-    "rationale": "Preserve the immutable baseline, source directives and default coverage policy. Phase 6 adds fourteen parser-excluded default-ellipsis and adjacent lines in the AES capability and optional sink Protocols, plus one parameter line in the existing trigger store Protocol. The CLI main and Flow inventories only relocate unchanged directives. Exact old/new source-line audit is recorded in Phase 6 evidence. No executable branch, pragma, or exclusion configuration is added."
+    "reviewed_by": "A2A authentication exclusion audit",
+    "rationale": "The CLI bearer option moves the existing main entry point directive. Imports move the server TYPE_CHECKING block. No directives or parser exclusions were added or removed."
   },
-  "ledger_sha256": "0363effb58e3b7f7a7fc7400ed74e57fc2fbb4d5b2782523685bd4828dd12325"
+  "ledger_sha256": "be9c4a9b1db3915e1fc4f15b50dcb4119950049b62f2ec88a7e863e2a4cde899"
 }

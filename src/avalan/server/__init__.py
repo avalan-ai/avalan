@@ -5,6 +5,12 @@ from ..event.manager import EventManagerMode
 from ..model.hubs.huggingface import HuggingfaceHub
 from ..tool.context import ToolSettingsContext
 from ..utils import logger_replace
+from .a2a_auth import (
+    A2AAuthentication as A2AAuthentication,
+)
+from .a2a_auth import (
+    require_a2a_authentication,
+)
 from .container_policy import (
     remote_container_policy_from_runtime_settings,
     server_runtime_envelope_status_from_runtime_settings,
@@ -38,7 +44,6 @@ from contextlib import (
     asynccontextmanager,
 )
 from importlib import import_module
-from importlib.util import find_spec
 from logging import Logger
 from typing import TYPE_CHECKING, Mapping, cast
 from uuid import UUID, uuid4
@@ -58,15 +63,10 @@ def _normalize_protocols(
     protocols: Mapping[str, set[str]] | None,
 ) -> dict[str, set[str]]:
     if protocols is None:
-        defaults: dict[str, set[str]] = {
+        return {
             "openai": set(_OPENAI_ENDPOINTS),
             "mcp": set(),
         }
-        # Only enable A2A by default when the optional dependency is present.
-        # Use module availability check instead of importing to avoid cycles.
-        if _is_module_available("a2a"):
-            defaults["a2a"] = set()
-        return defaults
 
     normalized: dict[str, set[str]] = {}
     for name, endpoints in protocols.items():
@@ -92,16 +92,6 @@ def _normalize_protocols(
             ), f"Protocol '{protocol}' does not accept endpoint selection"
             normalized[protocol] = set()
     return normalized
-
-
-def _is_module_available(module_name: str) -> bool:
-    """Return True if the given top-level module can be imported.
-
-    This performs a spec lookup without importing to avoid import-time side
-    effects and circular dependencies. It is used to gate optional features
-    like the A2A server protocols in defaults.
-    """
-    return find_spec(module_name) is not None
 
 
 def _create_lifespan(
@@ -272,6 +262,7 @@ def _include_protocol_routers(
     flow_prefix: str,
     mcp_prefix: str,
     a2a_prefix: str,
+    a2a_authentication: A2AAuthentication | None,
     a2a_tool_name: str,
     a2a_tool_description: str | None,
     interaction_configuration: ServerInteractionConfiguration | None,
@@ -300,6 +291,7 @@ def _include_protocol_routers(
         a2a_module.install_a2a_routes(
             app,
             prefix=a2a_prefix,
+            a2a_authentication=a2a_authentication,
             name=a2a_tool_name or "run",
             description=a2a_tool_description,
         )
@@ -346,6 +338,7 @@ def register_agent_endpoints(
     flow_prefix: str = "/flows",
     mcp_description: str | None = None,
     a2a_prefix: str = "/a2a",
+    a2a_authentication: A2AAuthentication | None = None,
     a2a_tool_name: str = "run",
     a2a_tool_description: str | None = None,
     agent_id: UUID | None = None,
@@ -369,6 +362,8 @@ def register_agent_endpoints(
     ), "Provide either specs_path or settings, but not both"
 
     selected_protocols = _normalize_protocols(protocols)
+    if "a2a" in selected_protocols:
+        require_a2a_authentication(a2a_authentication)
     configure_served_responses(app, responses_configuration)
     configure_stateless_responses(
         app,
@@ -410,6 +405,7 @@ def register_agent_endpoints(
         flow_prefix=flow_prefix,
         mcp_prefix=mcp_prefix,
         a2a_prefix=a2a_prefix,
+        a2a_authentication=a2a_authentication,
         a2a_tool_name=a2a_tool_name,
         a2a_tool_description=a2a_tool_description,
         interaction_configuration=interaction_configuration,
@@ -433,6 +429,7 @@ def agents_server(
     flow_prefix: str = "/flows",
     mcp_description: str | None = None,
     a2a_prefix: str = "/a2a",
+    a2a_authentication: A2AAuthentication | None = None,
     a2a_tool_name: str = "run",
     a2a_tool_description: str | None = None,
     agent_id: UUID | None = None,
@@ -460,6 +457,8 @@ def agents_server(
 
     logger.debug("Creating %s server", name)
     selected_protocols = _normalize_protocols(protocols)
+    if "a2a" in selected_protocols:
+        require_a2a_authentication(a2a_authentication)
     lifespan = _create_lifespan(
         hub=hub,
         logger=logger,
@@ -502,6 +501,7 @@ def agents_server(
         flow_prefix=flow_prefix,
         mcp_prefix=mcp_prefix,
         a2a_prefix=a2a_prefix,
+        a2a_authentication=a2a_authentication,
         a2a_tool_name=a2a_tool_name,
         a2a_tool_description=a2a_tool_description,
         interaction_configuration=interaction_configuration,

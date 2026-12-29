@@ -19,7 +19,7 @@ from avalan.container import (
     ContainerTrustLevel,
     disabled_required_container_settings,
 )
-from avalan.server import agents_server
+from avalan.server import A2AAuthentication, agents_server
 from avalan.server.container_policy import (
     RemoteContainerRequestPolicy,
     ServerRuntimeEnvelopeStatus,
@@ -550,6 +550,8 @@ async def test_agents_server_lifespan_sets_a2a_description() -> None:
                 openai_prefix="/openai",
                 mcp_name="run",
                 mcp_description=None,
+                protocols={"a2a": set()},
+                a2a_authentication=MagicMock(spec=A2AAuthentication),
                 a2a_tool_name="execute",
                 a2a_tool_description="Execute the orchestrated agent",
                 logger=logger,

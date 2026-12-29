@@ -54,6 +54,8 @@ from verify_patch_types import PatchTypeContractError
 from verify_patch_types import load_manifest as load_type_manifest
 from verify_src_coverage import CoverageVerificationError, verify_src_coverage
 
+from avalan.server import A2AAuthentication
+
 _FEATURE = "patch"
 _CURRENT_PHASE = 15
 _MAX_PHASE = 15
@@ -3157,7 +3159,16 @@ def _runtime_patch_incapability_probe() -> tuple[str, ...]:
         raise PatchAcceptanceError("CLI selector advertises patch")
     app = FastAPI()
     app.include_router(create_router(), prefix="/mcp")
-    install_a2a_routes(app, prefix="/a2a", name="run", description=None)
+    install_a2a_routes(
+        app,
+        prefix="/a2a",
+        name="run",
+        description=None,
+        a2a_authentication=A2AAuthentication(
+            namespace="patch.route-inventory",
+            principal_resolver=_deny_a2a_probe_request,
+        ),
+    )
     route_paths = tuple(
         route.path for route in app.routes if isinstance(route, Route)
     )
@@ -3176,6 +3187,11 @@ def _runtime_patch_incapability_probe() -> tuple[str, ...]:
         "target_handshake_profile_selectors",
         "provider_capability_catalog",
     )
+
+
+async def _deny_a2a_probe_request(request: object) -> None:
+    """Deny traffic while inspecting the A2A route inventory."""
+    return None
 
 
 def _runtime_probe_tool(value: str) -> str:

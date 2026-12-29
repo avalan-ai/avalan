@@ -2188,3 +2188,40 @@ def test_trigger_execution_transition_keeps_independent_byte_pins(
         _VERIFIER.ConversationAcceptanceError, match="independent byte anchors"
     ):
         _VERIFIER._trigger_execution_provider_transitions(tmp_path)
+
+
+def test_a2a_transition_evidence_collects() -> None:
+    """Collect server registration evidence for authenticated A2A."""
+    assert _VERIFIER._a2a_provider_transitions(_ROOT) == (
+        _VERIFIER._A2A_PROVIDER_BYTE_TRANSITIONS
+    )
+
+
+@pytest.mark.parametrize(
+    "field", ["from_size", "from_sha256", "to_size", "to_sha256"]
+)
+def test_a2a_transition_keeps_independent_byte_pins(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    field: str,
+) -> None:
+    """Reject a re-signed A2A record that replaces an endpoint."""
+    payload = _read("provider_transition.a2a_authentication.json")
+    transitions = payload["transitions"]
+    assert isinstance(transitions, list)
+    transition = transitions[0]
+    assert isinstance(transition, dict)
+    transition[field] = 0 if field.endswith("size") else "0" * 64
+    _resign(payload, "canonical_sha256")
+    monkeypatch.setattr(
+        _VERIFIER,
+        "_A2A_PROVIDER_TRANSITION_CANONICAL_SHA256",
+        payload["canonical_sha256"],
+    )
+    destination = tmp_path / _VERIFIER._A2A_PROVIDER_TRANSITION_PATH
+    destination.parent.mkdir(parents=True)
+    _write(destination, payload)
+    with pytest.raises(
+        _VERIFIER.ConversationAcceptanceError, match="independent byte anchors"
+    ):
+        _VERIFIER._a2a_provider_transitions(tmp_path)

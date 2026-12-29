@@ -1313,6 +1313,10 @@ shell tool settings:
 
 ### avalan agent serve
 
+A2A requires explicit selection and a credential binding. See
+[A2A authentication and migration](TOOLS.md#a2a-authentication-and-migration)
+for multi-user, proxy and Python examples.
+
 ```
 usage: avalan agent serve [-h] [--cache-dir CACHE_DIR] [--subfolder SUBFOLDER] [--tokenizer-subfolder TOKENIZER_SUBFOLDER]
                           [--device DEVICE]
@@ -1326,6 +1330,7 @@ plicate}]
                           [--version] [--weight-type {auto,bool,bf16,f16,f32,f64,fp16,fp32,i8,i16,i32,i64,ui8}] [--id ID]
                           [--participant PARTICIPANT] [--host HOST] [--port PORT] [--mcp-prefix MCP_PREFIX]
                           [--mcp-name MCP_NAME] [--mcp-description MCP_DESCRIPTION] [--openai-prefix OPENAI_PREFIX]
+                          [--a2a-bearer-env TENANT:USER=ENV_VAR]
                           [--a2a-prefix A2A_PREFIX] [--a2a-name A2A_NAME] [--a2a-description A2A_DESCRIPTION]
                           [--protocol PROTOCOL] [--reload] [--cors-origin CORS_ORIGIN] [--cors-origin-regex CORS_ORIGIN_REGEX]
                           [--cors-method CORS_METHOD] [--cors-header CORS_HEADER] [--cors-credentials]
@@ -1414,6 +1419,8 @@ plicate}
                         MCP tool description for tools/list
   --openai-prefix OPENAI_PREFIX
                         URL prefix for OpenAI endpoints (defaults to /v1)
+  --a2a-bearer-env TENANT:USER=ENV_VAR
+                        Bind an A2A caller to a bearer token environment variable. Repeat for additional callers.
   --a2a-prefix A2A_PREFIX
                         URL prefix for A2A endpoints (defaults to /a2a)
   --a2a-name A2A_NAME   A2A tool name for task execution (defaults to run)
@@ -1526,6 +1533,7 @@ plicate}]
                           [--version] [--weight-type {auto,bool,bf16,f16,f32,f64,fp16,fp32,i8,i16,i32,i64,ui8}] [--id ID]
                           [--participant PARTICIPANT] [--host HOST] [--port PORT] [--mcp-prefix MCP_PREFIX]
                           [--mcp-name MCP_NAME] [--mcp-description MCP_DESCRIPTION] [--openai-prefix OPENAI_PREFIX]
+                          [--a2a-bearer-env TENANT:USER=ENV_VAR]
                           [--a2a-prefix A2A_PREFIX] [--a2a-name A2A_NAME] [--a2a-description A2A_DESCRIPTION]
                           [--protocol PROTOCOL] [--reload] [--cors-origin CORS_ORIGIN] [--cors-origin-regex CORS_ORIGIN_REGEX]
                           [--cors-method CORS_METHOD] [--cors-header CORS_HEADER] [--cors-credentials]
@@ -1614,6 +1622,8 @@ plicate}
                         MCP tool description for tools/list
   --openai-prefix OPENAI_PREFIX
                         URL prefix for OpenAI endpoints (defaults to /v1)
+  --a2a-bearer-env TENANT:USER=ENV_VAR
+                        Bind an A2A caller to a bearer token environment variable. Repeat for additional callers.
   --a2a-prefix A2A_PREFIX
                         URL prefix for A2A endpoints (defaults to /a2a)
   --a2a-name A2A_NAME   A2A tool name for task execution (defaults to run)

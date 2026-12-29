@@ -532,7 +532,11 @@ async def _unavailable_observation(surface_id: str) -> _Observation:
         provider = contract.server_support._FakeProviderOrchestrator()
         app.state.orchestrator = provider
         contract.install_a2a_routes(
-            app, prefix="/a2a", name="run", description="Run the test agent."
+            app,
+            prefix="/a2a",
+            name="run",
+            description="Run the test agent.",
+            a2a_authentication=contract._AUTHENTICATION,
         )
         context, _broker = contract._client_context(
             stream_event=cast(Any, contract._unused_handler)

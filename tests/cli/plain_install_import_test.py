@@ -148,7 +148,10 @@ from uuid import uuid4
 
 from avalan.agent.loader import OrchestratorLoader
 from avalan.entities import OrchestratorSettings
-from avalan.server import agents_server
+from avalan.server import A2AAuthentication, agents_server
+
+async def resolve(request):
+    return None
 
 settings = OrchestratorSettings(
     agent_id=uuid4(),
@@ -184,6 +187,9 @@ server = agents_server(
     openai_prefix="/v1",
     mcp_name="run",
     logger=getLogger("test"),
+    a2a_authentication=A2AAuthentication(
+        namespace="test", principal_resolver=resolve,
+    ),
     protocols={
         "a2a": set(),
         "mcp": set(),

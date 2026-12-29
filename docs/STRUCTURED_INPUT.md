@@ -246,6 +246,11 @@ receives a typed unavailable outcome.
 
 ## A2A
 
+[Authenticate A2A requests](TOOLS.md#a2a-authentication-and-migration)
+even for peers without the structured-input extension. The verified
+actor owns the task and is reused for interaction authorization. A
+follow-up from another owner receives the same error as an unknown task.
+
 A2A 1.0 negotiation uses the extension URI:
 
 ```text

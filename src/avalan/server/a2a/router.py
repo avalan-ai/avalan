@@ -16,6 +16,7 @@ from ...interaction.entities import (
     CancelledResolution,
     InputCandidateResolution,
     InputRequest,
+    PrincipalScope,
     RequestState,
     ResolutionIdempotencyKey,
     ResolutionStatus,
@@ -51,6 +52,11 @@ from ...model.stream import (
     StreamTerminalOutcome,
     StreamValidationError,
     canonical_item_from_consumer_projection,
+)
+from ..a2a_auth import (
+    A2AAuthentication,
+    A2AIdentity,
+    require_a2a_authentication,
 )
 from ..authority import (
     REMOTE_CONTAINER_PROFILE_SELECTOR_KEYS,
@@ -111,6 +117,7 @@ from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
+from starlette.authentication import SimpleUser
 
 A2A_FILE_MODES = [
     "text/plain",
@@ -161,7 +168,7 @@ _A2A_TOOL_RESOURCE_CATEGORIES = frozenset(
         "stdout",
     }
 )
-_A2A_HTTP_REQUEST_STATE_KEY = "avalan.a2a.http_request"
+_A2A_IDENTITY_KEY = "avalan.a2a.identity"
 _A2A_RESOLUTION_STATE_KEY = "avalan.a2a.input_resolution"
 _A2A_REFRESH_STATE_KEY = "avalan.a2a.input_refresh"
 _A2A_ERROR_HTTP_STATUSES = {
@@ -206,6 +213,11 @@ class _A2APendingInput:
     seen_message_ids: set[str] = field(default_factory=set)
     seen_transport_ids: set[str] = field(default_factory=set)
     lock: Lock = field(default_factory=Lock, repr=False)
+
+    @property
+    def key(self) -> tuple[PrincipalScope, str]:
+        """Keep background cleanup scoped to the original principal."""
+        return self.actor.principal, self.task_id
 
 
 class _A2AInputHandler:
@@ -252,13 +264,34 @@ class _A2AInputHandler:
         return event
 
 
+def _a2a_owner(context: Any) -> str:
+    """Reject SDK calls without the exact authenticated owner binding."""
+    identity = context.state.get(_A2A_IDENTITY_KEY)
+    if (
+        not isinstance(identity, A2AIdentity)
+        or not identity.owner
+        or not context.user.is_authenticated
+        or context.user.user_name != identity.owner
+    ):
+        raise PermissionError("Missing A2A task owner")
+    return identity.owner
+
+
 class _A2AServerCallContextBuilder:
     def __init__(self, delegate: Any) -> None:
         self._delegate = delegate
 
     def build(self, request: Any) -> Any:
+        identity = request.scope[_A2A_IDENTITY_KEY]
         context = self._delegate.build(request)
-        context.state[_A2A_HTTP_REQUEST_STATE_KEY] = request
+        # SDK tasks can retain and log this context after HTTP completion.
+        context.state = {
+            _A2A_IDENTITY_KEY: identity,
+            "headers": {"a2a-version": request.headers.get("a2a-version")},
+        }
+        context.user = import_module("a2a.server.routes.common").StarletteUser(
+            SimpleUser(identity.owner)
+        )
         return context
 
 
@@ -303,7 +336,24 @@ class _A2ARequestHandler:
     def __getattr__(self, name: str) -> Any:
         return getattr(self._delegate, name)
 
+    async def _require_owned_task(self, task_id: str, context: Any) -> None:
+        # SDK 1.1 reuses active tasks by ID before it consults the store.
+        if await self._delegate.task_store.get(task_id, context) is None:
+            raise import_module("a2a.utils.errors").TaskNotFoundError()
+
+    async def _prepare_message(self, params: Any, context: Any) -> Any:
+        if params.message.task_id:
+            await self._require_owned_task(params.message.task_id, context)
+        return await self._executor.prepare_follow_up(params, context)
+
+    async def on_list_tasks(self, params: Any, context: Any) -> Any:
+        result = await self._delegate.on_list_tasks(params, context)
+        for task in result.tasks:
+            self._executor.deactivate_result(context, task)
+        return result
+
     async def on_cancel_task(self, params: Any, context: Any) -> Any:
+        await self._require_owned_task(params.id, context)
         result = await self._delegate.on_cancel_task(params, context)
         self._executor.deactivate_result(context, result)
         return result
@@ -314,7 +364,7 @@ class _A2ARequestHandler:
         return result
 
     async def on_message_send(self, params: Any, context: Any) -> Any:
-        replay = await self._executor.prepare_follow_up(params, context)
+        replay = await self._prepare_message(params, context)
         if replay is not None:
             return replay
         result = await self._delegate.on_message_send(params, context)
@@ -326,7 +376,7 @@ class _A2ARequestHandler:
         params: Any,
         context: Any,
     ) -> AsyncIterator[Any]:
-        replay = await self._executor.prepare_follow_up(params, context)
+        replay = await self._prepare_message(params, context)
         if replay is not None:
             yield replay
             return
@@ -342,6 +392,7 @@ class _A2ARequestHandler:
         params: Any,
         context: Any,
     ) -> AsyncIterator[Any]:
+        await self._require_owned_task(params.id, context)
         async for event in self._delegate.on_subscribe_to_task(
             params,
             context,
@@ -368,6 +419,7 @@ def install_a2a_routes(
     prefix: str,
     name: str,
     description: str | None,
+    a2a_authentication: A2AAuthentication | None = None,
     input_extension_required: bool = False,
 ) -> None:
     """Install A2A SDK v1 routes on ``app``."""
@@ -395,6 +447,7 @@ def install_a2a_routes(
     except ImportError as exc:
         raise ImportError("A2A router requires the a2a-sdk package") from exc
 
+    authentication = require_a2a_authentication(a2a_authentication)
     card = _build_agent_card(
         a2a_pb2=a2a_pb2,
         constants=constants,
@@ -404,7 +457,7 @@ def install_a2a_routes(
         input_extension_required=input_extension_required,
         advertise_input=True,
     )
-    task_store = task_store_module.InMemoryTaskStore()
+    task_store = task_store_module.InMemoryTaskStore(owner_resolver=_a2a_owner)
     executor = AvalanA2AAgentExecutor(app, task_store=task_store)
     request_handler = _A2ARequestHandler(
         handler_module.DefaultRequestHandlerV2(
@@ -426,6 +479,7 @@ def install_a2a_routes(
             context_builder=call_context_builder,
         ),
         route_class=routing_module.Route,
+        authentication=authentication,
         jsonrpc=True,
         interaction_app=app,
         input_extension_required=input_extension_required,
@@ -438,6 +492,7 @@ def install_a2a_routes(
             enable_v0_3_compat=False,
         ),
         route_class=routing_module.Route,
+        authentication=authentication,
         interaction_app=app,
         input_extension_required=input_extension_required,
     )
@@ -532,72 +587,64 @@ def _validated_a2a_routes(
     routes: Sequence[Any],
     *,
     route_class: Any,
+    authentication: A2AAuthentication,
     jsonrpc: bool = False,
-    required_extensions: frozenset[str] = frozenset(),
-    supported_extensions: frozenset[str] = frozenset(),
-    interaction_app: Any = None,
-    input_extension_required: bool = False,
+    interaction_app: Any,
+    input_extension_required: bool,
+    path_prefix: str = "",
 ) -> list[Any]:
-    return [
-        _validated_a2a_route(
-            route,
-            route_class=route_class,
-            jsonrpc=jsonrpc,
-            required_extensions=required_extensions,
-            supported_extensions=supported_extensions,
-            interaction_app=interaction_app,
-            input_extension_required=input_extension_required,
-        )
-        for route in routes
-    ]
+    """Wrap every SDK leaf, including tenant routes and non-POST methods."""
+    wrapped = []
+    for route in routes:
+        nested = getattr(route, "routes", None)
+        if _is_sequence(nested):
+            # A broad /{tenant} mount would shadow other server protocols.
+            wrapped.extend(
+                _validated_a2a_routes(
+                    cast(Sequence[Any], nested),
+                    route_class=route_class,
+                    authentication=authentication,
+                    jsonrpc=jsonrpc,
+                    interaction_app=interaction_app,
+                    input_extension_required=input_extension_required,
+                    path_prefix=path_prefix + route.path,
+                )
+            )
+        elif isinstance(route, route_class) and route.methods:
+            endpoint = route.endpoint
+            if "POST" in route.methods:
+                endpoint = _validated_a2a_endpoint(
+                    endpoint,
+                    jsonrpc=jsonrpc,
+                    interaction_app=interaction_app,
+                    input_extension_required=input_extension_required,
+                )
+            wrapped.append(
+                route_class(
+                    path=path_prefix + route.path,
+                    endpoint=_authenticated_a2a_endpoint(
+                        endpoint, authentication
+                    ),
+                    methods=list(route.methods),
+                    name=route.name,
+                    include_in_schema=route.include_in_schema,
+                )
+            )
+        else:
+            raise ValueError("Unsupported A2A route")
+    return wrapped
 
 
-def _validated_a2a_route(
-    route: Any,
-    *,
-    route_class: Any,
-    jsonrpc: bool = False,
-    required_extensions: frozenset[str] = frozenset(),
-    supported_extensions: frozenset[str] = frozenset(),
-    interaction_app: Any = None,
-    input_extension_required: bool = False,
+def _authenticated_a2a_endpoint(
+    endpoint: Any, authentication: A2AAuthentication
 ) -> Any:
-    nested_routes = getattr(route, "routes", None)
-    if _is_sequence(nested_routes):
-        wrapped_routes = _validated_a2a_routes(
-            cast(Sequence[Any], nested_routes),
-            route_class=route_class,
-            jsonrpc=jsonrpc,
-            required_extensions=required_extensions,
-            supported_extensions=supported_extensions,
-            interaction_app=interaction_app,
-            input_extension_required=input_extension_required,
+    async def _endpoint(request: Any) -> Any:
+        request.scope[_A2A_IDENTITY_KEY] = await authentication.authenticate(
+            request
         )
-        if isinstance(nested_routes, list):
-            nested_routes[:] = wrapped_routes
-        return route
+        return await endpoint(request)
 
-    endpoint = getattr(route, "endpoint", None)
-    methods = getattr(route, "methods", None)
-    path = getattr(route, "path", None)
-    if endpoint is None or path is None or methods is None:
-        return route
-    if "POST" not in methods:
-        return route
-    return route_class(
-        path=path,
-        endpoint=_validated_a2a_endpoint(
-            endpoint,
-            jsonrpc=jsonrpc,
-            required_extensions=required_extensions,
-            supported_extensions=supported_extensions,
-            interaction_app=interaction_app,
-            input_extension_required=input_extension_required,
-        ),
-        methods=list(methods),
-        name=getattr(route, "name", None),
-        include_in_schema=getattr(route, "include_in_schema", True),
-    )
+    return _endpoint
 
 
 def _validated_a2a_endpoint(
@@ -618,6 +665,13 @@ def _validated_a2a_endpoint(
                     request, exc.detail
                 )
             raise
+        params = (
+            payload.get("params")
+            if jsonrpc and isinstance(payload, Mapping)
+            else payload
+        )
+        if isinstance(params, Mapping) and "tenant" in params:
+            request.scope[_A2A_IDENTITY_KEY].check_tenant(params["tenant"])
         if jsonrpc:
             _inject_a2a_jsonrpc_tenant(request, payload)
         requested = _requested_a2a_extensions(request)
@@ -1055,6 +1109,10 @@ def _build_agent_card(
         name=name,
         description=skill_description,
         version="1.0.0",
+        security_schemes={
+            "bearer": {"http_auth_security_scheme": {"scheme": "bearer"}},
+        },
+        security_requirements=[{"schemes": {"bearer": {}}}],
         supported_interfaces=[
             a2a_pb2.AgentInterface(
                 url=interface_url,
@@ -1722,7 +1780,7 @@ class AvalanA2AAgentExecutor:
     def __init__(self, app: FastAPI, *, task_store: Any = None) -> None:
         self._app = app
         self._task_store = task_store
-        self._pending: dict[str, _A2APendingInput] = {}
+        self._pending: dict[tuple[PrincipalScope, str], _A2APendingInput] = {}
         self._pending_lock = Lock()
 
     async def execute(self, context: Any, event_queue: Any) -> None:
@@ -1878,8 +1936,13 @@ class AvalanA2AAgentExecutor:
         task_id = _string_field(params.message, "task_id", "taskId")
         if task_id is None:
             return None
+        if actor is None:
+            actor = await self._actor(context)
+        if actor is None:
+            raise _a2a_authentication_required()
+        key = (actor.principal, task_id)
         async with self._pending_lock:
-            pending = self._pending.get(task_id)
+            pending = self._pending.get(key)
         if pending is None:
             await self._raise_stored_terminal_error(task_id, context)
             return None
@@ -1893,12 +1956,6 @@ class AvalanA2AAgentExecutor:
             and explicit_context_id != pending.context_id
         ):
             raise _a2a_invalid_params("bad context id")
-        if actor is None:
-            actor = await self._actor(context)
-        if actor is None:
-            raise _a2a_authentication_required()
-        if actor.principal != pending.actor.principal:
-            raise _a2a_unauthorized()
         message_ids = _a2a_message_ids(params.message)
         transport_ids = _a2a_transport_ids(context)
         state = getattr(context, "state", None)
@@ -1914,7 +1971,7 @@ class AvalanA2AAgentExecutor:
             )
         async with pending.lock:
             async with self._pending_lock:
-                if self._pending.get(task_id) is not pending:
+                if self._pending.get(key) is not pending:
                     await self._raise_stored_terminal_error(task_id, context)
                     return None
             if (
@@ -2000,10 +2057,10 @@ class AvalanA2AAgentExecutor:
         previous: _A2APendingInput | None = None,
     ) -> None:
         async with self._pending_lock:
-            current = self._pending.get(pending.task_id)
+            current = self._pending.get(pending.key)
             if current is not previous:
                 raise RuntimeError("A2A task already has pending input")
-            self._pending[pending.task_id] = pending
+            self._pending[pending.key] = pending
         try:
             await self._emit_pending_status(pending, updater, a2a_pb2)
             pending.auto_resume_task = create_task(
@@ -2012,11 +2069,11 @@ class AvalanA2AAgentExecutor:
             )
         except BaseException:
             async with self._pending_lock:
-                if self._pending.get(pending.task_id) is pending:
+                if self._pending.get(pending.key) is pending:
                     if previous is None:
-                        del self._pending[pending.task_id]
+                        del self._pending[pending.key]
                     else:
-                        self._pending[pending.task_id] = previous
+                        self._pending[pending.key] = previous
             raise
 
     async def _emit_pending_status(
@@ -2058,7 +2115,7 @@ class AvalanA2AAgentExecutor:
             pending = refresh
             async with pending.lock:
                 async with self._pending_lock:
-                    if self._pending.get(pending.task_id) is not pending:
+                    if self._pending.get(pending.key) is not pending:
                         raise _a2a_invalid_params(
                             "input request is no longer pending"
                         )
@@ -2076,7 +2133,7 @@ class AvalanA2AAgentExecutor:
             )
         async with pending.lock:
             async with self._pending_lock:
-                if self._pending.get(pending.task_id) is not pending:
+                if self._pending.get(pending.key) is not pending:
                     raise _a2a_invalid_params(
                         "input request is no longer pending"
                     )
@@ -2171,8 +2228,8 @@ class AvalanA2AAgentExecutor:
                     convergence_errors.append(cleanup_error)
                 finally:
                     async with self._pending_lock:
-                        if self._pending.get(pending.task_id) is pending:
-                            del self._pending[pending.task_id]
+                        if self._pending.get(pending.key) is pending:
+                            del self._pending[pending.key]
         _raise_a2a_convergence_errors(
             "A2A continuation convergence failed",
             convergence_errors,
@@ -2194,7 +2251,7 @@ class AvalanA2AAgentExecutor:
             request, status = terminal
             async with pending.lock:
                 async with self._pending_lock:
-                    if self._pending.get(pending.task_id) is not pending:
+                    if self._pending.get(pending.key) is not pending:
                         return
                 if pending.continuation_claimed:
                     return
@@ -2224,8 +2281,8 @@ class AvalanA2AAgentExecutor:
         owns_pending = False
         async with pending.lock:
             async with self._pending_lock:
-                if self._pending.get(pending.task_id) is pending:
-                    del self._pending[pending.task_id]
+                if self._pending.get(pending.key) is pending:
+                    del self._pending[pending.key]
                     owns_pending = True
         convergence_errors: list[BaseException] = []
         if owns_pending:
@@ -2423,23 +2480,9 @@ class AvalanA2AAgentExecutor:
             )
 
     async def _actor(self, context: Any) -> InteractionActor | None:
-        service = getattr(self._app.state, "interaction_service", None)
-        if not isinstance(service, ServerInteractionService):
-            return None
         call_context = getattr(context, "call_context", context)
-        state = getattr(call_context, "state", {})
-        request = (
-            state.get(_A2A_HTTP_REQUEST_STATE_KEY)
-            if isinstance(state, Mapping)
-            else None
-        )
-        if request is None:
-            return None
-        try:
-            actor = await service.configuration.principal_resolver(request)
-        except Exception:
-            return None
-        return actor if isinstance(actor, InteractionActor) else None
+        identity = getattr(call_context, "state", {}).get(_A2A_IDENTITY_KEY)
+        return identity.actor if isinstance(identity, A2AIdentity) else None
 
     def _extension_activated(self, context: Any) -> bool:
         call_context = getattr(context, "call_context", context)
@@ -2548,15 +2591,16 @@ class AvalanA2AAgentExecutor:
         updater = updater_module.TaskUpdater(
             event_queue, task_id=task_id, context_id=context_id
         )
+        actor = await self._actor(context)
+        if actor is None:
+            raise _a2a_authentication_required()
+        key = (actor.principal, task_id)
         async with self._pending_lock:
-            pending = self._pending.get(task_id)
+            pending = self._pending.get(key)
         if pending is None:
             await updater.cancel()
             return
         async with pending.lock:
-            actor = await self._actor(context)
-            if actor is None or actor.principal != pending.actor.principal:
-                raise _a2a_unauthorized()
             resolution = CancelledResolution(
                 request_id=pending.request.request_id,
                 provenance=AnswerProvenance.EXTERNAL_CONTROLLER,
@@ -2581,8 +2625,8 @@ class AvalanA2AAgentExecutor:
                 convergence_errors.append(cleanup_error)
             finally:
                 async with self._pending_lock:
-                    if self._pending.get(task_id) is pending:
-                        del self._pending[task_id]
+                    if self._pending.get(key) is pending:
+                        del self._pending[key]
             try:
                 metadata = {
                     A2A_INPUT_EXTENSION_URI: {
