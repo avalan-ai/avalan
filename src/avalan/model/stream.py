@@ -23,6 +23,7 @@ from inspect import isawaitable
 from json import dumps, loads
 from math import isfinite
 from re import Pattern, compile
+from sys import maxsize
 from types import MappingProxyType
 from typing import Any, AsyncIterator, cast
 
@@ -3523,6 +3524,12 @@ class StreamReasoningSegmentAccumulator:
         return StreamReasoningSegmentStatus.IN_PROGRESS, False
 
 
+def _retained_history(limit: int) -> deque[CanonicalStreamItem]:
+    """Evict in constant time, even after a long stream fills the window."""
+    # Policy limits are Python integers. deque requires a Py_ssize_t.
+    return deque(maxlen=min(limit, maxsize))
+
+
 class CanonicalStreamAccumulator:
     def __init__(
         self,
@@ -3533,7 +3540,9 @@ class CanonicalStreamAccumulator:
             retention_policy = StreamRetentionPolicy()
         assert isinstance(retention_policy, StreamRetentionPolicy)
         self._retention_policy = retention_policy
-        self._items: list[CanonicalStreamItem] = []
+        self._items = _retained_history(
+            retention_policy.accumulator_item_limit
+        )
         self._answer_text: list[str] = []
         self._reasoning = StreamReasoningSegmentAccumulator(
             segment_limit=retention_policy.reasoning_segment_limit,
@@ -3542,10 +3551,18 @@ class CanonicalStreamAccumulator:
         )
         self._tool_call_arguments: dict[str, list[str]] = {}
         self._tool_execution_outputs: dict[str, list[str]] = {}
-        self._diagnostics: list[CanonicalStreamItem] = []
-        self._flow_items: list[CanonicalStreamItem] = []
-        self._usage_items: list[CanonicalStreamItem] = []
-        self._control_items: list[CanonicalStreamItem] = []
+        self._diagnostics = _retained_history(
+            retention_policy.replay_history_item_limit
+        )
+        self._flow_items = _retained_history(
+            retention_policy.flow_history_item_limit
+        )
+        self._usage_items = _retained_history(
+            retention_policy.metrics_history_item_limit
+        )
+        self._control_items = _retained_history(
+            retention_policy.replay_history_item_limit
+        )
         self._final_usage: LooseJsonValue | None = None
         self._session_id: str | None = None
         self._run_id: str | None = None
@@ -3649,11 +3666,7 @@ class CanonicalStreamAccumulator:
     def add(self, item: CanonicalStreamItem) -> None:
         assert isinstance(item, CanonicalStreamItem)
         self._validate_next(item)
-        self._append_retained(
-            self._items,
-            item,
-            self._retention_policy.accumulator_item_limit,
-        )
+        self._items.append(item)
         self._accumulate(item)
 
     def add_many(
@@ -3793,23 +3806,11 @@ class CanonicalStreamAccumulator:
             )
 
         if item.kind is StreamItemKind.STREAM_DIAGNOSTIC:
-            self._append_retained(
-                self._diagnostics,
-                item,
-                self._retention_policy.replay_history_item_limit,
-            )
+            self._diagnostics.append(item)
         if item.channel is StreamChannel.FLOW:
-            self._append_retained(
-                self._flow_items,
-                item,
-                self._retention_policy.flow_history_item_limit,
-            )
+            self._flow_items.append(item)
         if item.channel is StreamChannel.USAGE:
-            self._append_retained(
-                self._usage_items,
-                item,
-                self._retention_policy.metrics_history_item_limit,
-            )
+            self._usage_items.append(item)
             self._final_usage = item.usage
         if (
             item.kind is StreamItemKind.STREAM_COMPLETED
@@ -3817,27 +3818,9 @@ class CanonicalStreamAccumulator:
         ):
             self._final_usage = item.usage
         if item.channel is StreamChannel.CONTROL:
-            self._append_retained(
-                self._control_items,
-                item,
-                self._retention_policy.replay_history_item_limit,
-            )
+            self._control_items.append(item)
         if item.kind is StreamItemKind.STREAM_CLOSED:
             self._closed = True
-
-    def _append_retained(
-        self,
-        items: list[CanonicalStreamItem],
-        item: CanonicalStreamItem,
-        limit: int,
-    ) -> None:
-        assert limit >= 0
-        if limit == 0:
-            return
-        items.append(item)
-        overflow = len(items) - limit
-        if overflow > 0:
-            del items[:overflow]
 
 
 @dataclass(slots=True)

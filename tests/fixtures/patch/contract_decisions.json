@@ -2093,7 +2093,7 @@
       },
       {
         "path": "src/avalan/model/stream.py",
-        "source_sha256": "cfabd3b208c82bfe89d2e5bba78b028a592a49184f98dbec07e812b367cc9568"
+        "source_sha256": "1c15fb08a22e4fd587c4315da6e15acf07883d06b9f7620bf27bae28c5ee54dd"
       },
       {
         "path": "src/avalan/model/transformer.py",
@@ -2249,7 +2249,7 @@
       },
       {
         "path": "src/avalan/patch/sandbox_commit.py",
-        "source_sha256": "6820c18d2bd052a59a8b6c6311000f81096e50260d2385f5dc17e9e668cad430"
+        "source_sha256": "3abb172c45d438d1f17abf75a1ee86d392b1add75e38c8d14e833eac2102baab"
       },
       {
         "path": "src/avalan/patch/sandbox_wire.py",
@@ -3541,6 +3541,6 @@
       "sandbox"
     ]
   },
-  "inventory_sha256": "1beb82f6240fc992d360bb0630f20328b6dfa759f7015e39d0f0d3ecec7882cc",
-  "record_sha256": "744a8a8b20c32edb5b52ddc4025772e9c435b09baa3c9c217c250ec9001d68f7"
+  "inventory_sha256": "7eafd493fdd890c32b94ef81b0e7c624082706a51235ebc1162c9dbb55af74a0",
+  "record_sha256": "650e5c5a988a5a83db0337639024551f8d62d19b3d443f0d881c5acb342be752"
 }
