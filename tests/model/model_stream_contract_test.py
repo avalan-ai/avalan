@@ -4324,15 +4324,59 @@ class StreamContractTestCase(TestCase):
         self.assertIs(accumulator.terminal_item, items[10])
         self.assertEqual(accumulator.validate_complete(), items[-3:])
 
+    def test_full_history_rejects_invalid_items_before_eviction(self) -> None:
+        """Keep the newest valid items through repeated window rotations."""
+        accumulator = CanonicalStreamAccumulator()
+        limit = accumulator.retention_policy.accumulator_item_limit
+        accumulator.add(_item(StreamItemKind.STREAM_STARTED, 0))
+        for sequence in range(1, limit):
+            accumulator.add(
+                _item(StreamItemKind.REASONING_DELTA, sequence, text_delta="x")
+            )
+        snapshot = accumulator.items
+        self.assertEqual(len(snapshot), limit)
+        with self.assertRaisesRegex(StreamValidationError, "must increase"):
+            accumulator.add(snapshot[-1])
+        self.assertEqual(accumulator.items, snapshot)
+
+        for sequence in range(limit, 2 * limit + 1):
+            accumulator.add(
+                _item(StreamItemKind.REASONING_DELTA, sequence, text_delta="x")
+            )
+        self.assertEqual(
+            tuple(item.sequence for item in accumulator.items),
+            tuple(range(limit + 1, 2 * limit + 1)),
+        )
+        self.assertEqual(snapshot[0].sequence, 0)
+        self.assertEqual(accumulator.reasoning_text, "x" * (2 * limit))
+
+    def test_history_accepts_limits_larger_than_platform_indices(self) -> None:
+        """Preserve large policy limits without preallocating storage."""
+        policy = StreamRetentionPolicy(accumulator_item_limit=2**64)
+        accumulator = CanonicalStreamAccumulator(retention_policy=policy)
+        item = _item(StreamItemKind.STREAM_STARTED, 0)
+        accumulator.add(item)
+        self.assertEqual(accumulator.items, (item,))
+        self.assertEqual(
+            accumulator.retention_policy.accumulator_item_limit, 2**64
+        )
+
     def test_accumulator_allows_disabled_retained_views(self) -> None:
         items = (
             _item(StreamItemKind.STREAM_STARTED, 0),
+            _item(StreamItemKind.FLOW_EVENT, 1, data={"node": "disabled"}),
+            _item(
+                StreamItemKind.STREAM_DIAGNOSTIC,
+                2,
+                text_delta="disabled",
+                visibility=StreamVisibility.DIAGNOSTIC,
+            ),
             _item(
                 StreamItemKind.USAGE_COMPLETED,
-                1,
+                3,
                 usage={"output_tokens": 0},
             ),
-            _stream_completed(2),
+            _stream_completed(4),
         )
         accumulator = CanonicalStreamAccumulator(
             retention_policy=StreamRetentionPolicy(
@@ -4345,6 +4389,8 @@ class StreamContractTestCase(TestCase):
         accumulator.add_many(items)
 
         self.assertEqual(accumulator.items, items)
+        self.assertEqual(accumulator.flow_items, ())
+        self.assertEqual(accumulator.diagnostics, ())
         self.assertEqual(accumulator.usage_items, ())
         self.assertEqual(accumulator.control_items, ())
         self.assertEqual(accumulator.final_usage, {"output_tokens": 0})

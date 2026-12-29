@@ -266,7 +266,7 @@
       "path": "src/avalan/patch/sandbox_commit.py",
       "symbol": "SandboxPatchRuntimeBinder",
       "artifact_class": "patch_sandbox_target",
-      "source_sha256": "6820c18d2bd052a59a8b6c6311000f81096e50260d2385f5dc17e9e668cad430"
+      "source_sha256": "3abb172c45d438d1f17abf75a1ee86d392b1add75e38c8d14e833eac2102baab"
     },
     {
       "id": "PATCH-SYM-039",
@@ -402,5 +402,5 @@
       "source_sha256": "ee1e0ec7aa67e8bbcaf36d1545947a1846368a7660b7d6fdfb2f465701b9e420"
     }
   ],
-  "inventory_sha256": "04a30409108e57e3e3b5ff14e40f979b1040a67b814ab1bdc1a57c0a3b428cd4"
+  "inventory_sha256": "e4f018679c8643e267c5b3496ddeab6084347687bf83d892107817fd00c13bc9"
 }
