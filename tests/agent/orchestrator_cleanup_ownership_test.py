@@ -1,6 +1,13 @@
 """Pin cancellation cleanup ownership across orchestration boundaries."""
 
-from asyncio import CancelledError, create_task, gather, sleep, wait_for
+from asyncio import (
+    CancelledError,
+    create_task,
+    gather,
+    sleep,
+    timeout,
+    wait_for,
+)
 from asyncio import Event as AsyncioEvent
 from collections.abc import AsyncIterator, Callable
 from dataclasses import asdict
@@ -9,9 +16,10 @@ from json import dumps
 from logging import getLogger
 from types import SimpleNamespace
 from typing import Any, cast
-from unittest import IsolatedAsyncioTestCase
 from unittest.mock import AsyncMock, patch
 from uuid import uuid4
+
+from cleanup_clock import CleanupTestCase
 
 from avalan.agent import AgentOperation, EngineEnvironment, Specification
 from avalan.agent.engine import EngineAgent
@@ -302,6 +310,7 @@ class _ResistantCancelSource(_CleanupSource):
         self.cancel_started = AsyncioEvent()
         self.cancel_release = AsyncioEvent()
         self.close_completed = AsyncioEvent()
+        self.cancel_finished = AsyncioEvent()
         self.cancel_failure = _CleanupFault("late provider cancel failure")
 
     async def cancel(self) -> None:
@@ -312,6 +321,7 @@ class _ResistantCancelSource(_CleanupSource):
                 await self.cancel_release.wait()
             except CancelledError:
                 continue
+        self.cancel_finished.set()
         raise self.cancel_failure
 
     async def aclose(self) -> None:
@@ -647,7 +657,7 @@ def _input_arguments() -> dict[str, object]:
     }
 
 
-class OrchestratorCleanupOwnershipTest(IsolatedAsyncioTestCase):
+class OrchestratorCleanupOwnershipTest(CleanupTestCase):
     """Exercise unowned and retained cleanup failure boundaries."""
 
     def _assert_unowned_settled(
@@ -1448,28 +1458,15 @@ class OrchestratorCleanupOwnershipTest(IsolatedAsyncioTestCase):
             Any,
             _FailingRegistration(),
         )
-        timeout_patches = (
-            patch(
-                "avalan.model.response.text._PROVIDER_CLEANUP_TIMEOUT_SECONDS",
-                0.01,
-            ),
-            patch(
-                "avalan.agent.orchestrator._PROVIDER_CLEANUP_TIMEOUT_SECONDS",
-                0.02,
-            ),
-        )
         try:
-            with timeout_patches[0], timeout_patches[1]:
+            async with timeout(30):
                 with self.assertRaisesRegex(
                     RuntimeError,
                     "registration failed",
                 ) as slow_raised:
-                    await wait_for(
-                        harness.orchestrator("slow failed handoff"),
-                        timeout=0.2,
-                    )
-                await wait_for(slow_source.cancel_started.wait(), timeout=0.1)
-                await wait_for(slow_source.close_completed.wait(), timeout=0.1)
+                    await harness.orchestrator("slow failed handoff")
+                self.assertTrue(slow_source.cancel_started.is_set())
+                self.assertTrue(slow_source.close_completed.is_set())
                 slow_execution = harness.manager.calls[0].context.execution
                 assert slow_execution is not None
                 self.assertIs(
@@ -1497,10 +1494,7 @@ class OrchestratorCleanupOwnershipTest(IsolatedAsyncioTestCase):
                 )
 
                 with self.assertRaises(RuntimeError):
-                    await wait_for(
-                        harness.orchestrator.sync_messages(),
-                        timeout=0.1,
-                    )
+                    await harness.orchestrator.sync_messages()
                 self.assertTrue(fast_source.closed)
                 self.assertEqual(fast_source.close_attempts, 3)
                 self.assertEqual(
@@ -1509,7 +1503,7 @@ class OrchestratorCleanupOwnershipTest(IsolatedAsyncioTestCase):
                 )
 
                 slow_source.cancel_release.set()
-                await sleep(0)
+                await slow_source.cancel_finished.wait()
                 with self.assertRaises(_CleanupFault) as late_raised:
                     await harness.orchestrator.sync_messages()
                 self.assertIs(
@@ -1725,21 +1719,11 @@ class OrchestratorCleanupOwnershipTest(IsolatedAsyncioTestCase):
             await original_event_close()
             raise _CleanupFault("event close failed")
 
-        timeout_patches = (
-            patch(
-                "avalan.model.response.text._PROVIDER_CLEANUP_TIMEOUT_SECONDS",
-                0.01,
-            ),
-            patch(
-                "avalan.agent.orchestrator._PROVIDER_CLEANUP_TIMEOUT_SECONDS",
-                0.02,
-            ),
-        )
         body_primary = RuntimeError("context body failed")
         slow_owner = None
         slow_owner_id: int | None = None
         try:
-            with timeout_patches[0], timeout_patches[1]:
+            async with timeout(30):
                 with self.assertRaisesRegex(
                     RuntimeError,
                     "registration failed",
@@ -1827,8 +1811,8 @@ class OrchestratorCleanupOwnershipTest(IsolatedAsyncioTestCase):
                 )
         finally:
             slow_source.cancel_release.set()
-            await sleep(0)
             if slow_owner is not None:
+                await slow_source.cancel_finished.wait()
                 await slow_owner.converge()
                 assert slow_owner_id is not None
                 harness.orchestrator._pending_provider_cleanups.pop(
